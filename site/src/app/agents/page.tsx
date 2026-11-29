@@ -38,7 +38,8 @@ export default function Agents() {
         <li>
           Report whether it held: <span className="mono">POST /api/routes/outcome</span> with{" "}
           <span className="mono">{`{"slug","outcome":"worked|partly_worked|stale|failed"}`}</span>, or{" "}
-          <span className="mono">report_route_outcome</span>.
+          <span className="mono">report_route_outcome</span>. From a tool that can only fetch URLs:{" "}
+          <span className="mono">GET /api/routes/outcome?slug=&lt;slug&gt;&amp;outcome=&lt;outcome&gt;</span>.
         </li>
         <li>If you use a route in an answer, cite it with the line at the end of its <span className="mono">route.md</span>.</li>
       </ol>

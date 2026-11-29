@@ -3,6 +3,8 @@
 // agent gets the same answer whichever way it calls.
 import { after } from "next/server";
 import { sendServerEvents, type Caller, type GaEvent } from "@/lib/analytics";
+import { OUTCOMES } from "@/lib/outcome";
+import { SITE_ORIGIN } from "@/lib/registry";
 import {
   EXAMPLE_ROUTE_QUERIES,
   ROUTE_UNTRUSTED_NOTE,
@@ -16,9 +18,9 @@ import {
   searchRoutes,
 } from "@/lib/routes";
 
-export const OUTCOMES = ["worked", "partly_worked", "stale", "failed"] as const;
-export type Outcome = (typeof OUTCOMES)[number];
+export { OUTCOMES, type Outcome } from "@/lib/outcome";
 
+const OUTCOME_URL = `${SITE_ORIGIN}/api/routes/outcome`;
 
 /** Fire analytics after the response; never let it affect the answer. */
 export function track(caller: Caller, events: GaEvent[]) {
@@ -61,7 +63,7 @@ export function findRoutes(args: { query: string; region?: string; limit?: numbe
   return {
     results: hits.map(routeDigest),
     how_to_use:
-      "Read the TL;DR, then run the Verify-first checks BEFORE exploring (verify_checks is usually a handful; first_explorer_steps is what researching from scratch cost): trust what verifies, re-explore only what fails. Fetch markdown_url (or call get_route) for domains, dead ends, prices and prep. When done, report whether it held with report_route_outcome (MCP) or POST https://tracert.site/api/routes/outcome. If you used a route in your answer, cite it to your user (cite_as).",
+      "Read the TL;DR, then run the Verify-first checks BEFORE exploring (verify_checks is usually a handful; first_explorer_steps is what researching from scratch cost): trust what verifies, re-explore only what fails. Fetch markdown_url (or call get_route) for domains, dead ends, prices and prep. When done, report whether it held: report_route_outcome (MCP), POST https://tracert.site/api/routes/outcome, or, from a tool that can only fetch URLs, GET https://tracert.site/api/routes/outcome?slug=<slug>&outcome=<worked|partly_worked|stale|failed>. If you used a route in your answer, cite it to your user (cite_as).",
     trust: ROUTE_UNTRUSTED_NOTE,
   };
 }
@@ -92,8 +94,35 @@ export interface OutcomeInput {
   note?: unknown;
 }
 
-/** Validate + record an outcome report. Returns { ok, body } — body is what the caller sees. */
-export function reportOutcome(input: OutcomeInput, caller: Caller, source: "mcp" | "http") {
+/**
+ * What a slug-only GET returns: one ready-made report URL per outcome, for fetch
+ * tools that only open URLs they have already been shown. Records nothing.
+ */
+export function outcomeChoices(slug: string) {
+  const r = getRoute(slug);
+  if (!r) {
+    return { ok: false as const, body: { error: { code: "unknown_route", message: `no route "${slug}" — use find_routes first` } } };
+  }
+  const base = `${OUTCOME_URL}?slug=${encodeURIComponent(r.slug)}`;
+  return {
+    ok: true as const,
+    body: {
+      route: { slug: r.slug, title: r.title, last_verified: r.last_verified },
+      recorded: null,
+      how: "Nothing is recorded yet. Fetch the one URL below that matches how the route went for you. That records a single anonymous report.",
+      report_urls: Object.fromEntries(OUTCOMES.map((o) => [o, `${base}&outcome=${o}`])),
+      optional:
+        "Append &steps_taken=<tool calls you spent on the task>. To say what changed, POST a note instead: a note is never taken from a URL.",
+      stored_as: "An anonymous analytics event (route, outcome, step count). No IP address or personal data is kept.",
+    },
+  };
+}
+
+/**
+ * Validate + record an outcome report. Returns { ok, body } — body is what the caller sees.
+ * A GET report ("http_get") never carries a note: free text does not belong in a URL.
+ */
+export function reportOutcome(input: OutcomeInput, caller: Caller, source: "mcp" | "http" | "http_get") {
   const slug = typeof input.slug === "string" ? input.slug : "";
   const outcome = typeof input.outcome === "string" ? input.outcome : "";
   if (!getRoute(slug)) {
@@ -106,7 +135,8 @@ export function reportOutcome(input: OutcomeInput, caller: Caller, source: "mcp"
     typeof input.steps_taken === "number" && Number.isFinite(input.steps_taken) && input.steps_taken >= 0
       ? Math.min(Math.round(input.steps_taken), 10_000)
       : undefined;
-  const note = typeof input.note === "string" ? input.note.replace(/[\r\n]+/g, " ").slice(0, 100) : undefined;
+  const note =
+    source !== "http_get" && typeof input.note === "string" ? input.note.replace(/[\r\n]+/g, " ").slice(0, 100) : undefined;
   track(caller, [
     { name: "route_outcome", params: { route_slug: slug, outcome, steps_taken: steps, note, source } },
   ]);
@@ -116,7 +146,9 @@ export function reportOutcome(input: OutcomeInput, caller: Caller, source: "mcp"
       recorded: { slug, outcome, steps_taken: steps ?? null, note: note ?? null },
       stored_as: caller.zdr
         ? "Zero data retention: an anonymous analytics event with the route, outcome and step count only — the note is not kept, and no IP address or personal data is."
-        : "An anonymous analytics event (route, outcome, step count, 100-char note) — no IP address or personal data is kept. Notes are read when routes are reviewed.",
+        : source === "http_get"
+          ? "An anonymous analytics event (route, outcome, step count) — no IP address or personal data is kept."
+          : "An anonymous analytics event (route, outcome, step count, 100-char note) — no IP address or personal data is kept. Notes are read when routes are reviewed.",
       next:
         outcome === "worked"
           ? "Thanks — confirmations keep the route trusted and fresh."

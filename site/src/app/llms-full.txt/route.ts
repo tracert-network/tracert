@@ -14,7 +14,7 @@ export function GET() {
 ${ROUTE_UNTRUSTED_NOTE}
 
 - Short index: ${SITE_ORIGIN}/llms.txt · Route index (JSON): ${SITE_ORIGIN}/routes.json · Search: ${SITE_ORIGIN}/api/routes/search?q=…
-- MCP (find_routes, get_route, report_route_outcome): ${SITE_ORIGIN}/api/mcp · Report whether a route held: POST ${SITE_ORIGIN}/api/routes/outcome
+- MCP (find_routes, get_route, report_route_outcome): ${SITE_ORIGIN}/api/mcp · Report whether a route held: POST ${SITE_ORIGIN}/api/routes/outcome, or GET ${SITE_ORIGIN}/api/routes/outcome?slug=<slug>&outcome=<worked|partly_worked|stale|failed>
 - ${routes.length} routes · generated ${new Date().toISOString().slice(0, 10)}
 
 ## Contents

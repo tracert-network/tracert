@@ -182,6 +182,20 @@ test("real_tool_call: use, not inspection", () => {
   assert.equal(real(script, [fetch({ endpoint_type: "routes_search", path: "/api/routes/search", method: "GET" })]).length, 0);
   assert.equal(real(script, [fetch({ endpoint_type: "route_outcome_api", path: "/api/routes/outcome", method: "POST" })]).length, 1);
   assert.equal(real(script, [fetch({ endpoint_type: "route_outcome_api", path: "/api/routes/outcome", method: "GET" })]).length, 0);
+  // A GET report: the proxy passes on an outcome only when it is one of the four,
+  // so its presence is what separates a report from a read of the endpoint.
+  const outcomeGet = (extra) => fetch({ endpoint_type: "route_outcome_api", path: "/api/routes/outcome", method: "GET", ...extra });
+  const reported = real({ ip: "203.0.113.7", ua: "curl/8.7.1" }, [outcomeGet({ route_slug: "llm-api-free-tiers", outcome: "worked" })]);
+  assert.equal(reported.length, 1);
+  assert.deepEqual(
+    [reported[0].params.tool, reported[0].params.source, reported[0].params.route_slug, reported[0].params.outcome],
+    ["report_route_outcome", "http", "llm-api-free-tiers", "worked"],
+  );
+  // A slug alone asks for the report URLs. HEAD is a link checker.
+  assert.equal(real(script, [outcomeGet({ route_slug: "llm-api-free-tiers" })]).length, 0);
+  assert.equal(real(script, [outcomeGet({ method: "HEAD", route_slug: "llm-api-free-tiers", outcome: "worked" })]).length, 0);
+  // A crawler that follows a report URL is not reporting.
+  assert.equal(real({ ip: "", ua: "Mozilla/5.0 (compatible; MJ12bot/v1.4.8; http://mj12bot.com/)" }, [outcomeGet({ route_slug: "llm-api-free-tiers", outcome: "worked" })]).length, 0);
   assert.equal(real(script, [fetch({ endpoint_type: "llms_txt", path: "/llms.txt", method: "GET" })]).length, 0);
   // POST search (query in the body, so not in a URL) counts the same as GET.
   const post = fetch({ endpoint_type: "routes_search", path: "/api/routes/search", method: "POST", query: "llm api free tiers" });
