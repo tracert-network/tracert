@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ hub: stri
     title: { absolute: `${hub.title} (verified ${verified}) · Tracert` },
     description: `Verified ${verified}: ${hub.summary}`,
     alternates: { canonical: `/routes/topics/${hub.slug}`, types: { "application/atom+xml": "/routes/feed.xml" } },
-    openGraph: { type: "article", title: hub.title, description: hub.summary, url: `${SITE_ORIGIN}/routes/topics/${hub.slug}` },
+    openGraph: { type: "article", title: hub.title, description: hub.summary, url: `${SITE_ORIGIN}/routes/topics/${hub.slug}`, images: ["/opengraph-image"] },
   };
 }
 

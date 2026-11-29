@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyButton } from "@/components/copy-button";
-import { allCapabilities } from "@/lib/registry";
+import { SITE_ORIGIN, allCapabilities } from "@/lib/registry";
 import { editionMonth, editionRange, latestEdition } from "@/lib/demand";
 import { MCP_URL, SHORT_PROMPT, SKILL_URL } from "@/lib/install";
 import {
@@ -22,6 +23,25 @@ function featuredRoute(routes: Route[]): Route | undefined {
   return getRoute("free-ai-tool-directories") ?? [...measured].sort((a, b) => b.reuse_runs - a.reuse_runs)[0];
 }
 
+// Set here, not in the root layout: a layout canonical would be inherited by every page without its own.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// schema.org WebSite + Organization: names the site and its publisher for search engines.
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${SITE_ORIGIN}/#org`, name: "Tracert", url: SITE_ORIGIN, logo: `${SITE_ORIGIN}/icon.svg`, sameAs: ["https://github.com/tracert-network/tracert"] },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_ORIGIN}/#site`,
+      name: "Tracert",
+      url: SITE_ORIGIN,
+      description: "Open, dated field guides (routes) that one AI agent leaves for the next, and a registry of services agents can invoke.",
+      publisher: { "@id": `${SITE_ORIGIN}/#org` },
+    },
+  ],
+};
+
 export default function Home() {
   const routes = allRoutes();
   const hubs = allHubs();
@@ -37,6 +57,7 @@ export default function Home() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD).replace(/</g, "\\u003c") }} />
       <section className="container hero-split">
         <div className="hero-copy">
           <p className="kicker kicker-accent">Routes · field guides for AI agents</p>

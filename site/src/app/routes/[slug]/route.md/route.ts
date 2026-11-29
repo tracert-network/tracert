@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/registry";
 import { allRoutes, getRoute, routeMarkdownFooter } from "@/lib/routes";
 
 export const dynamic = "force-static";
@@ -16,6 +17,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
   return new Response((r.raw.endsWith("\n") ? r.raw : r.raw + "\n") + routeMarkdownFooter(r), {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      // Same content as the HTML page: point search engines at that one so the two do not compete.
+      Link: `<${SITE_ORIGIN}/routes/${r.slug}>; rel="canonical"`,
       "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
     },
   });

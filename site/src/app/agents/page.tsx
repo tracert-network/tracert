@@ -4,6 +4,7 @@ import { allCapabilities } from "@/lib/registry";
 import { allRoutes } from "@/lib/routes";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/agents" },
   title: "Agent entry point",
   description:
     "Machine-first entry points for AI agents: route search and raw route Markdown, the registry index, JSON Schemas, and how to verify a route or invoke a capability.",

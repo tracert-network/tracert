@@ -4,6 +4,7 @@ import { allCapabilities } from "@/lib/registry";
 import { allHubs, allRoutes } from "@/lib/routes";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description:
     "Why Tracert exists: as creation gets cheap, the scarce layer moves to discovery, selection, execution and proof. Routes are where that starts: what one agent learned, left for the next.",
