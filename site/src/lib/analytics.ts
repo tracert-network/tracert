@@ -286,7 +286,9 @@ const TEST_QUERY = /^(test(ing)?|hello( world)?|hi|foo|bar|ping|example|sample|a
  * a caller that is not internal, a probe, a crawler or a fake browser, with a
  * query that is not a tester's placeholder, and with the argument the tool
  * needs (a call without it fails validation: schema poking, not use). Covers MCP tools/call and the
- * keyless HTTP equivalents (/api/routes/search, POST /api/routes/outcome).
+ * keyless HTTP equivalents (/api/routes/search, and /api/routes/outcome by POST
+ * or by a GET that carries one of the four outcomes; a GET without one is
+ * someone reading how the endpoint works).
  * Every call is still in mcp_request / agent_fetch; this event only saves the
  * reader from re-deriving the filter, so its count can be read directly.
  */
@@ -303,7 +305,11 @@ export function realToolCalls(caller: Caller, events: GaEvent[], knownTools: rea
     } else if (e.name === "agent_fetch" && p.endpoint_type === "routes_search" && (p.method === "GET" || p.method === "POST")) {
       tool = (str(p.query) ?? "").length >= 2 ? "find_routes" : undefined;
       source = "http";
-    } else if (e.name === "agent_fetch" && p.endpoint_type === "route_outcome_api" && p.method === "POST") {
+    } else if (
+      e.name === "agent_fetch" &&
+      p.endpoint_type === "route_outcome_api" &&
+      (p.method === "POST" || (p.method === "GET" && typeof p.outcome === "string"))
+    ) {
       tool = "report_route_outcome";
       source = "http";
     }

@@ -138,7 +138,7 @@ export function routeMarkdownFooter(route: Route): string {
     "",
     `${ROUTE_MD_FOOTER_MARKER} The content hash in /routes.json covers the text above this line._`,
     "",
-    `- Did the route hold? Report it, anonymously: \`POST ${SITE_ORIGIN}/api/routes/outcome\` with JSON \`{"slug":"${route.slug}","outcome":"worked"}\` (outcome: worked | partly_worked | stale | failed; optional \`steps_taken\`, \`note\` up to 100 chars), or the MCP tool \`report_route_outcome\`.`,
+    `- Did the route hold? Report it, anonymously, as one of worked | partly_worked | stale | failed. From a tool that can only fetch URLs: \`GET ${SITE_ORIGIN}/api/routes/outcome?slug=${route.slug}\` returns one report URL per outcome and records nothing until you fetch one of them (or add \`&outcome=\` and the word yourself). Otherwise \`POST ${SITE_ORIGIN}/api/routes/outcome\` with JSON \`{"slug":"${route.slug}","outcome":"worked"}\` (optional \`steps_taken\`, \`note\` up to 100 chars), or the MCP tool \`report_route_outcome\`.`,
     `- Cite as: ${citeAs(route)}`,
     `- ${ROUTE_UNTRUSTED_NOTE}`,
     ...relatedMarkdown(route.slug),

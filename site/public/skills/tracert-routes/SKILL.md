@@ -38,6 +38,8 @@ Report whether the route held. It takes one call and keeps routes fresh:
     -d '{"slug":"<slug>","outcome":"worked","steps_taken":12,"note":"<what changed>"}'
   ```
 
+- Fetch only (no POST): `GET https://tracert.site/api/routes/outcome?slug=<slug>&outcome=<worked|partly_worked|stale|failed>`, with an optional `&steps_taken=<n>`. A note is never taken from a URL.
+
 The report is stored as an anonymous analytics event at tracert.site. No IP address is kept. **Never include** personal data, credentials, emails, addresses, order or quote numbers, or your user's own spec in a note.
 
 ## Contributing

@@ -129,6 +129,23 @@ export function openapiDoc() {
         },
       },
       "/api/routes/outcome": {
+        get: {
+          tags: ["routes"],
+          operationId: "reportRouteOutcomeByGet",
+          summary: "Report whether a route held, from a tool that can only fetch URLs",
+          description:
+            "With slug and outcome, records the same anonymous report as the POST. With slug alone, returns one ready-made report URL per outcome and records nothing. With neither, describes the endpoint. A note is never taken from a URL: POST to send one. Declared crawlers and registry probes are answered but not counted.",
+          parameters: [
+            zdrHeader,
+            { name: "slug", in: "query", required: false, schema: { type: "string", maxLength: 80 } },
+            { name: "outcome", in: "query", required: false, schema: { type: "string", enum: [...OUTCOMES] } },
+            { name: "steps_taken", in: "query", required: false, schema: { type: "integer", minimum: 0, maximum: 10000 }, description: "Tool calls you spent on the task" },
+          ],
+          responses: {
+            "200": { description: "Recorded, or the report URLs, or the endpoint description", content: { "application/json": { schema: { type: "object", additionalProperties: true } } } },
+            "400": { description: "Unknown route or invalid outcome", content: { "application/json": { schema: error } } },
+          },
+        },
         post: {
           tags: ["routes"],
           operationId: "reportRouteOutcome",

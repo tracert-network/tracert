@@ -21,6 +21,7 @@ import {
   type GaEvent,
 } from "@/lib/analytics";
 import { TOOL_META } from "@/lib/gateway/tool-catalog";
+import { isOutcomeReport, isSlug, readOutcomeQuery } from "@/lib/outcome";
 
 const TOOL_NAMES = Object.keys(TOOL_META);
 
@@ -70,7 +71,13 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
         query = request.nextUrl.searchParams.get("q")?.trim() || undefined;
       }
     }
-    events = [{ name: "agent_fetch", params: { endpoint_type: kind, path, method: request.method, query } }];
+    // A GET outcome report names its route and outcome in the URL: a slug and
+    // one of four fixed words, never free text. Keep them only when they have
+    // that shape, so a crawled template or a typo is not counted as a report.
+    const asked = kind === "route_outcome_api" && request.method === "GET" ? readOutcomeQuery(request.nextUrl.searchParams) : undefined;
+    const route_slug = asked && isSlug(asked.slug) ? asked.slug : undefined;
+    const outcome = isOutcomeReport(asked) ? asked.outcome : undefined;
+    events = [{ name: "agent_fetch", params: { endpoint_type: kind, path, method: request.method, query, route_slug, outcome } }];
   } else if (!isLikelyBrowser(caller.ua)) {
     events = [{ name: "agent_fetch", params: { endpoint_type: "page", path, method: request.method } }];
   } else if (isDocumentLoad(request)) {
