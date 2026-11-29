@@ -8,11 +8,13 @@ import {
   ROUTE_UNTRUSTED_NOTE,
   allRoutes,
   citeAs,
+  firstSentence,
   freshness,
   getRoute,
   hubShortTitle,
   hubsForRoute,
   monthYear,
+  relatedRoutes,
   renderInline,
   renderRouteSections,
   routeQuestions,
@@ -62,6 +64,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   const sections = renderRouteSections(r);
   const hubs = hubsForRoute(r.slug);
   const pos = sequencePosition(r.slug);
+  const related = relatedRoutes(r.slug);
   // schema.org Article: freshness (dateModified) and provenance for search engines.
   const article = {
     "@type": "TechArticle",
@@ -176,6 +179,34 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               ))}
             </dl>
           </section>
+
+          {/* Most readers land on one route and never see its hub: name the rest of the topic here. */}
+          {related.map(({ hub, position, sections: groups }) => (
+            <section key={hub.slug} className="route-related" aria-labelledby={`related-${hub.slug}`}>
+              <h2 id={`related-${hub.slug}`}>More on this topic</h2>
+              <p>
+                {position ? `This route is step ${position.step} of ${position.total} in ` : "This route is part of "}
+                <Link href={`/routes/topics/${hub.slug}`}>{hubShortTitle(hub)}</Link>. Each route below has its own
+                Verify-first plan.
+              </p>
+              {groups.map((group) => (
+                <div key={group.heading}>
+                  <h3>{group.heading}</h3>
+                  <ul className="hops">
+                    {group.routes.map((x) => (
+                      <li key={x.slug}>
+                        {group.sequence && <span className="hop-n" aria-hidden>{x.step}</span>}
+                        <div className="hop-main">
+                          <Link href={`/routes/${x.slug}`}>{getRoute(x.slug)?.title ?? x.slug}</Link>
+                          <p>{firstSentence(x.why)}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          ))}
 
           {pos && (pos.prev || pos.next) && (
             <nav className="seq-nav" aria-label={hubShortTitle(pos.hub)}>

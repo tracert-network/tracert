@@ -7,6 +7,7 @@ import snapshot from "@/generated/routes.json";
 import hubSnapshot from "@/generated/route-hubs.json";
 import { SITE_ORIGIN, REPO_URL } from "@/lib/registry";
 import { EXAMPLE_ROUTE_QUERIES, buildIndex, rankRoutes, type RouteHit as SearchHit } from "@/lib/route-search";
+import { relatedInHubs, type RelatedGroup } from "@/lib/route-related";
 
 export interface Route {
   slug: string;
@@ -101,10 +102,34 @@ export function citeAs(route: Route): string {
 /** First line of the note the site appends to /routes/<slug>/route.md. Clients that want the exact registry file cut at this marker. */
 export const ROUTE_MD_FOOTER_MARKER = "_Site note from tracert.site, not part of the route.";
 
+/** The rest of each topic hub a route belongs to: cross-links for the page and route.md. */
+export function relatedRoutes(slug: string): RelatedGroup<Hub>[] {
+  return relatedInHubs(HUBS, slug, (s) => !!getRoute(s), isSequence);
+}
+
+/** The cross-links as Markdown, pointing at each route's route.md (the reader is an agent reading Markdown). */
+function relatedMarkdown(slug: string): string[] {
+  return relatedRoutes(slug).flatMap(({ hub, position, sections }) => [
+    "",
+    `More routes on this topic, [${hubShortTitle(hub)}](${SITE_ORIGIN}/routes/topics/${hub.slug})${
+      position ? ` (this route is step ${position.step} of ${position.total} in "${position.heading}")` : ""
+    }. Each has its own Verify-first plan:`,
+    "",
+    ...sections.flatMap((section) =>
+      section.routes.map((r) => {
+        const title = (getRoute(r.slug)?.title ?? r.slug).replace(/[[\]]/g, "\\$&");
+        const label = r.step ? `${section.heading}, step ${r.step}` : section.heading;
+        return `- ${label}: [${title}](${SITE_ORIGIN}/routes/${r.slug}/route.md). ${firstSentence(r.why)}`;
+      }),
+    ),
+  ]);
+}
+
 /**
  * Appended to the served route.md, the copy most agents read. It carries what the
  * HTML page already says below the route: how to report the outcome, how to cite,
- * and the untrusted-data note. route.sha256 covers only the text above it.
+ * the untrusted-data note, and the other routes in the same topic hub.
+ * route.sha256 covers only the text above it.
  */
 export function routeMarkdownFooter(route: Route): string {
   return [
@@ -116,6 +141,7 @@ export function routeMarkdownFooter(route: Route): string {
     `- Did the route hold? Report it, anonymously: \`POST ${SITE_ORIGIN}/api/routes/outcome\` with JSON \`{"slug":"${route.slug}","outcome":"worked"}\` (outcome: worked | partly_worked | stale | failed; optional \`steps_taken\`, \`note\` up to 100 chars), or the MCP tool \`report_route_outcome\`.`,
     `- Cite as: ${citeAs(route)}`,
     `- ${ROUTE_UNTRUSTED_NOTE}`,
+    ...relatedMarkdown(route.slug),
     "",
   ].join("\n");
 }

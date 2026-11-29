@@ -375,6 +375,12 @@ a.panel:hover { text-decoration: none; border-color: var(--accent); }
 .seq-nav a { padding: 0.6rem 0; }
 .seq-nav .is-prev { color: var(--muted); }
 .seq-nav .is-next { font-weight: 500; margin-left: auto; }
+/* Cross-links from a route to the rest of its topic hub */
+.route-related { margin-top: 3rem; }
+.route-related h2 { font-size: 1.25rem; margin: 0 0 0.4rem; }
+.route-related > p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+.route-related h3 { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 400; color: var(--muted); margin: 1.5rem 0 0; }
+.route-related .hop-main p { margin: 0.15rem 0 0; font-size: 0.94rem; color: var(--muted); }
 .flag { display: inline-block; font-size: 0.75rem; font-weight: 500; color: var(--flag); background: var(--flag-bg); border-radius: 4px; padding: 0.05rem 0.4rem; }
 
 /* Route body sections */
