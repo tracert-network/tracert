@@ -3,6 +3,7 @@ import Link from "next/link";
 import { allCapabilities } from "@/lib/registry";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/capabilities" },
   title: "Capabilities",
   description: "Every capability in the Tracert registry: promise, status, price and contract.",
 };

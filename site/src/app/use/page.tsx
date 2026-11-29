@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/use" },
   title: "Connect the capability router",
   description:
     "One MCP connection gives your agent discovery, exact quotes, execution and portable receipts across every capability in the network.",

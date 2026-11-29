@@ -46,6 +46,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: `${SITE_ORIGIN}/routes/${r.slug}`,
       publishedTime: r.first_observed,
       modifiedTime: r.last_verified,
+      // A page that sets openGraph drops the site-wide share image unless it names it again.
+      images: ["/opengraph-image"],
     },
   };
 }

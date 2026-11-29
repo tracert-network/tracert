@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     siteName: "Tracert",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

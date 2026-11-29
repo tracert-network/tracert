@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/publish" },
   title: "Publish a capability",
   description:
     "Publish once, reach every agent: describe a bounded promise in a TRACE Manifest and open a pull request. No wallet required; free capabilities are first-class.",

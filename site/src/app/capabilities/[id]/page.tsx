@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: `${c.id} — ${c.pricing.free ? "free" : "pay-per-use"} capability`,
     description: c.promise,
+    alternates: { canonical: `/capabilities/${c.id}`, types: { "application/json": `/capabilities/${c.id}/manifest.json` } },
   };
 }
 
