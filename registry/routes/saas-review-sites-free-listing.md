@@ -7,7 +7,7 @@ region: global
 tags: g2, capterra, getapp, software advice, gartner digital markets, trustradius, alternativeto, saashub, sourceforge, slashdot, product hunt, saas directory, software review site, free listing, claim profile, vendor portal, b2b software listing, launch directories, pre-launch
 hosts: sell.g2.com, research.g2.com, documentation.g2.com, legal.g2.com, company.g2.com, saascity.io, alternativeto.net, www.saashub.com, sourceforge.net, www.producthunt.com
 first_observed: 2026-11-07
-last_verified: 2026-11-07
+last_verified: 2026-11-30
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 34
@@ -17,8 +17,8 @@ explorer_steps: 34
 
 ## TL;DR — fastest path
 - **Start with G2.** It is free. Submit at `g2.com/products/new`. The research team verifies the product (about 3–5 business days), then you claim the profile (1–3 business days). G2 rejects B2C, alpha and beta products, integrations or plug-ins of another product, and sites that are unreachable at review time.
-- **Capterra, GetApp and Software Advice:** a free basic profile exists. G2 announced on 2026-01-29 that it had agreed to acquire all three (first-party, company.g2.com); completion is reported only by third parties. A third party reports that the "Get your product listed" button on `capterra.com/vendors` now opens G2's product form, so one G2 seller login may cover all four. All three sites return 403 to automated fetches, so a human must confirm this in a browser.
-- **AlternativeTo and SaaSHub are free and fit tiny products.** AlternativeTo is community moderated, has a long queue and accepts released products only (no waitlist, closed beta or invite-only). Its only paid option is a priority review, which speeds up the queue but does not buy approval. SaaSHub is free to list and verify. Its only paid product is a "featured" slot at $99/month.
+- **Capterra, GetApp and Software Advice:** a free basic profile exists. G2 announced on 2026-01-29 that it had agreed to acquire all three (first-party, company.g2.com); completion is reported only by third parties, but Capterra's vendor page now calls itself "part of the G2 ecosystem". Its "Get Your Product Listed" button links to G2's product request form and lands on G2's seller login (observed in a browser, 2026-11-30), so one G2 seller login covers all four. All three sites return 403 to automated fetches, so a human does this step in a browser.
+- **AlternativeTo and SaaSHub are free, and SaaSHub fits tiny products.** AlternativeTo is community moderated and accepts released products only (no waitlist, closed beta or invite-only). Its FAQ now says most apps in the free queue "will not be looked at for a very long time", and it declines simple online tools, thin wrappers around someone else's model and directories of AI tools (observed in a browser, 2026-11-30). Its only paid option is a priority review, which speeds up the queue but does not buy approval. SaaSHub is free to list and verify. Its only paid product is a "featured" slot at $99/month.
 - **SourceForge (which also lists on Slashdot):** you can add a product at `sourceforge.net/software/vendors/new`. The pricing page shows only paid plans and no free tier. Paid plans "remove advertising from your profile", and placement is "determined by the price of your plan". Treat sales outreach from them as expected.
 - **TrustRadius (owned by HG Insights since June 2025):** TrustRadius says claiming a profile is free. It asks for a LinkedIn company page and a product sold to businesses. The site blocks automated fetches, so a human must check it.
 - **Product Hunt** is free, but company accounts are banned, so a maker submits from a personal account. It is a one-day launch event rather than a standing review listing. Do it after the product is publicly usable.
@@ -60,7 +60,7 @@ explorer_steps: 34
   - Badges can only be reused with a backlink and must not be altered.
   - G2 announced on 2026-01-29 that it would acquire Capterra, Software Advice and GetApp, and said it plans "pay-per-lead offerings" (observed, company.g2.com). Expect upsells across the four sites.
 
-### capterra.com / getapp.com / softwareadvice.com — free basic profile; sale to G2 agreed (completion third-party reported); blocked to automated fetch
+### capterra.com / getapp.com / softwareadvice.com — free basic profile; vendor page says "part of the G2 ecosystem"; blocked to automated fetch
 - **Access** (2026-11-07, observed): `capterra.com/vendors/sign-up`, `capterra.com/legal/listing-guidelines/`, `getapp.com/listing_guidelines/` and `softwareadvice.com/vendor-listing-faq/` all returned **HTTP 403**. The old Gartner vendor hosts (`digitalmarkets.gartner.com`, `digital-markets.gartner.com`) returned **DNS not found**.
 - **Ownership** (third-party, news reports seen 2026-11-07): G2 announced the deal on 2026-01-29. Gartner's 10-K reportedly shows the sale completed on 2026-02-05 for about $110 million. G2's own announcement (observed 2026-11-07, dated 2026-01-29) still says only "has formally agreed to acquire" and gives no closing date. No first-party G2 or Gartner completion notice was found, so treat completion as unverified.
 - **Offers** (first-party claim, search snippet of the capterra.com glossary): a basic listing is "free-of-charge" and "does not generate conversions, clicks, or leads". Capterra may create listings itself "from publicly available information", so your product may already exist unclaimed.
@@ -68,6 +68,8 @@ explorer_steps: 34
   - `capterra.com/vendors`, then "Get your product listed", which opens G2's product form.
   - The seller login validates through LinkedIn or a business email.
   - "Manage this product listing" on an existing profile opens a claim request on G2.
+- **How** (2026-11-30, observed in a browser): on `capterra.com/vendors`, "Get Your Product Listed" links to `g2.com/add_product_requests/new` and lands on `g2.com/seller_login`, which says it manages profiles "across G2 marketplaces: G2, Capterra, Software Advice, and GetApp". The vendor "Log In" link goes to `app.g2digitalmarkets.com/login`. Nothing was submitted.
+- **Ownership** (2026-11-30, observed in a browser): `capterra.com/vendors` is headed "Capterra, part of the G2 ecosystem", and its cookie notice links to G2's privacy policy at `legal.g2.com`. This is the first first-party sign of completion seen. No closing date is given.
   - Approval time: "Not published".
 - **Rules** (third-party, saascity.io, 2026-10-07):
   - Requires "Packaged software on public sale with a trial, demo or request-for-information offer".
@@ -85,16 +87,17 @@ explorer_steps: 34
 - **Ownership** (third-party plus first-party snippet): HG Insights acquired TrustRadius on 2025-06-19/20. The site now brands itself "TrustRadius: an HG Insights company" and has a product called "HG Customer Voice". Expect upsells for intent data and leads.
 
 ### alternativeto.net — free and community moderated; released products only; paid queue-skip
-- **Access** (2026-11-07, observed): the FAQ fetched fine.
+- **Access** (2026-11-07, observed): the FAQ fetched fine. On 2026-11-17 and 2026-11-27 it returned HTTP 403 (a Cloudflare challenge) to a plain fetch. On 2026-11-30 it loaded in a browser.
 - **How** (observed): sign up and verify your email ("You need to verify your email address before you can submit a new app"). Then use the User icon, choose "Suggest new application", and fill in platforms, license, descriptions and tags.
-- **Moderation** (observed): admins check every submission. The standard queue holds "several thousand apps" and has no promised timeframe. A paid **priority review** is usually done in 1–2 business days, or up to a week in busy periods. The FAQ says "Paying moves you up the queue — it does not buy approval." The fee is refundable until the review is complete, then non-refundable. The amount is shown only before payment and is not in the FAQ.
+- **Moderation** (observed): admins check every submission. The standard queue holds "several thousand apps" and has no promised timeframe. On 2026-11-30 the FAQ said the queue "is growing faster than we can review it, so most apps in it will not be looked at for a very long time". Some submissions are moved up free, "for example those from power users and long-time contributors". A paid **priority review** is usually done in 1–2 business days, or up to a week in busy periods. The FAQ says "Paying moves you up the queue — it does not buy approval." The fee is refundable until the review is complete, then non-refundable. The amount is shown only before payment and is not in the FAQ.
 - **Rules** (observed):
   - The product must be released. Coming Soon, closed or private beta, invite-only and Early Access apps are not accepted. Open or public betas will "probably" be accepted.
   - The app must support English.
   - No hardware, no adult content, and nothing limited to a single city or country (all of Europe or the USA is fine).
-  - Simple online tools, thin wrappers around AI models, clones and low-quality games are often declined.
+  - Declined (2026-11-30, observed in a browser): simple online tools (converters, calculators, generators, resume builders, QR tools and the like, even bundled as a suite); thin wrappers around someone else's model, which the FAQ spells out as AI humanizers, headshot generators, general image, video or music generators, AI companions, "other basic tools built on an LLM, and directories of AI tools"; content sites; services; clones; and low-quality games.
   - Descriptions must not contain addresses, phone numbers, emails or links.
 - **Ownership** (observed): developers can request developer access to their app page, after which their edits go live immediately. Changing an app's name or official website needs admin verification.
+- **Links** (2026-11-30, observed in a browser): links to an app's website are "usually not" dofollow, and a followed link cannot be bought. UTM tags on the official website link are generally refused; the FAQ suggests reading the HTTP referer instead.
 - **Paid** (observed): priority review only. It does not affect rank, likes, placement in alternatives lists or whether the link is followed. Long-time contributors may get a free priority review.
 - **Gotchas:** the FAQ does not say whether apps with zero likes appear in alternatives lists. Ranking uses several factors, and users vote on suggested alternatives.
 
@@ -166,3 +169,4 @@ explorer_steps: 34
 - 2026-11-07 — reviewed (independent): G2 ownership of Capterra/GetApp/Software Advice removed from summary and TL;DR (first-party source confirms only the 2026-01-29 agreement; completion third-party); spot-checked G2 free-profile timings.
 - 2026-11-17 — verification attempted (routine, read-only): 3/5 checks held (G2 free claim, 3–5 and 1–3 business days; G2 excludes B2C and alpha/beta, form at g2.com/products/new; SaaSHub featured $99 / month, cancel anytime). Check 3: alternativeto.net/faq returned HTTP 403 to a plain fetch. Check 5 needs a human browser (Capterra). last_verified left at 2026-11-07.
 - 2026-11-27 — verification attempted (routine, read-only): 3/5 checks held (G2 free claim, 3–5 and 1–3 business days; G2 excludes B2C and alpha/beta, form at g2.com/products/new; SaaSHub featured $99 / month, cancel anytime, flat fee, no PPC). Check 3: alternativeto.net/faq returned HTTP 403 (Cloudflare challenge) to a plain fetch again. Check 5 needs a human browser (capterra.com/vendors 403). last_verified left at 2026-11-07.
+- 2026-11-30 — verification (browser-assisted): 5/5 checks held. Checks 1, 2 and 4 by plain fetch (G2 free claim, 3-5 and 1-3 business days; G2 excludes B2C and alpha or beta products, form at g2.com/products/new; SaaSHub featured "$99 / Month · cancel anytime", flat fee, no PPC). Checks 3 and 5 in a browser, the first time either has been run since 2026-11-07: AlternativeTo still refuses Coming Soon, closed beta, invite-only and Early Access apps and priority review is still its only paid option; Capterra's "Get Your Product Listed" links to G2's product request form and lands on G2's seller login. Facts added: AlternativeTo's queue wording, its declined categories and its link policy; Capterra's "part of the G2 ecosystem" heading. Nothing was submitted. last_verified moved to 2026-11-30.
