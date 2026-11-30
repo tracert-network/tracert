@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "surface": {
+      "type": "string"
+    },
+    "conventions": {
+      "type": "object",
+      "properties": {
+        "base_url": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "cors": {
+          "type": "string"
+        },
+        "auth": {
+          "type": "string"
+        },
+        "versioning": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "fair_use": {
+          "type": "string"
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "auth": {
+            "type": "string"
+          },
+          "cache": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "developer_portal": {
+      "type": "string"
+    },
+    "observed_at": {
+      "type": "string"
+    }
+  }
+}
