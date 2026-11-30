@@ -83,7 +83,9 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
         {hub.example ? (
           <details>
             <summary>See what an agent returned for {hub.example.product}</summary>
-            <p>{hub.example.note}</p>
+            <p>
+              {hub.example.note} Run on {hub.example.run_date}.
+            </p>
             <ol>
               {hub.example.checklist.map((line) => (
                 <li key={line}>{line}</li>
