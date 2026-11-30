@@ -1,15 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import "./globals.css";
 
 // GA4 browser tag — production deployments only (VERCEL_ENV is set at build).
 // Agent traffic that never runs JS is tracked server-side (src/proxy.ts).
-// Self-hosted at build time by next/font: browsers make no request to Google for type.
-const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans", display: "swap" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
+// IBM Plex, committed in src/fonts (SIL OFL 1.1; see src/fonts/README.md), so neither
+// the build nor browsers make a request to Google for type. next/font/google fetched the
+// fonts during `next build`, which failed at random when Google answered with font URLs
+// Turbopack can't parse. The metric-matched fallback faces are declared in globals.css.
+const plexSans = localFont({
+  src: [
+    { path: "../fonts/ibm-plex-sans-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ibm-plex-sans-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/ibm-plex-sans-600.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-plex-sans",
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["IBM Plex Sans Fallback"],
+});
+const plexMono = localFont({
+  src: [
+    { path: "../fonts/ibm-plex-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ibm-plex-mono-500.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-plex-mono",
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["IBM Plex Mono Fallback"],
+});
 
 const GA_ENABLED = process.env.VERCEL_ENV === "production";
 
