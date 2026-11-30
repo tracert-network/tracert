@@ -2,7 +2,7 @@
 
 The public face of [Tracert](../README.md) — human routes, an agent entry point, capability pages and machine exports, **all generated from the [registry](../registry/) at build time.** No hand-maintained marketing for a capability: every fact on a capability page comes from its TRACE Manifest.
 
-Next.js (App Router), fully static. Zero UI dependencies; a small hand-rolled design system that adapts to light and dark. Type is IBM Plex Sans and Mono, self-hosted at build time by `next/font`.
+Next.js (App Router), fully static. Zero UI dependencies; a small hand-rolled design system that adapts to light and dark. Type is IBM Plex Sans and Mono, committed in [`src/fonts/`](src/fonts/) and loaded with `next/font/local`, so the build needs no network for fonts.
 
 ## Develop
 

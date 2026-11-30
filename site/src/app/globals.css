@@ -1,6 +1,26 @@
 /* Tracert design system — typography-led, machine-honest.
    Light and dark from one variable set; teal accent = the route.
-   Type: IBM Plex Sans + Mono, self-hosted by next/font (layout.tsx). */
+   Type: IBM Plex Sans + Mono, committed in src/fonts, loaded by next/font/local (layout.tsx). */
+
+/* Arial, scaled to Plex's metrics: used while Plex loads and for characters Plex lacks
+   (→, ●, emoji). The numbers are the ones next/font/google generated for these fonts;
+   next/font/local's own estimate differs slightly (Mono size-adjust 131.49%). */
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local(Arial);
+  ascent-override: 101.32%;
+  descent-override: 27.18%;
+  line-gap-override: 0%;
+  size-adjust: 101.17%;
+}
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local(Arial);
+  ascent-override: 76.16%;
+  descent-override: 20.43%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
 
 :root {
   --bg: #fafaf9;
