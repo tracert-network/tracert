@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "validate": "node tools/validate.mjs && node tools/validate-routes.mjs",
+    "validate": "node tools/validate.mjs && node tools/validate-routes.mjs && node tools/validate-skills.mjs",
     "build-index": "node tools/build-index.mjs",
     "build-pages": "node tools/build-pages.mjs",
     "build": "npm run validate && npm run build-index && npm run build-pages",

@@ -24,6 +24,16 @@ A monorepo of three independently-runnable parts. Everything the site serves is 
 
 Additional docs: [`docs/capabilities/`](docs/capabilities/) — normative execution contracts per capability.
 
+## Agent skill: launch and list a product
+
+[`skills/launch-and-list/`](skills/launch-and-list/SKILL.md) is an agent skill for one job: launching a software product and getting it listed. It points the agent at Tracert's launch [routes](https://tracert.site/routes/topics/launch-a-software-product) (dated field guides to directories, launch platforms, review sites, registries and stores), has it run each route's "Verify first" checks, and keeps every submission behind the user's approval.
+
+```bash
+npx skills add tracert-network/tracert --skill launch-and-list
+```
+
+It follows the [Agent Skills](https://agentskills.io) format, so any agent that reads `SKILL.md` can use it. It calls only `tracert.site`, and the skill says what it sends. `npm run validate` in `registry/` checks that every route the skill names still exists.
+
 ## The loop
 
 ```
