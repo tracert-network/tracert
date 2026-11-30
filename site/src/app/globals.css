@@ -391,6 +391,13 @@ a.panel:hover { text-decoration: none; border-color: var(--accent); }
 .rail-card .codebox { margin-bottom: 0.75rem; }
 .rail-card .btn { width: 100%; min-height: 44px; text-align: center; }
 .rail-card > :last-child { margin-bottom: 0; }
+/* The agent prompt on a topic hub: a full-width card above the list, so it comes first on a phone too. */
+.handoff { max-width: 51rem; margin-top: 2rem; }
+.handoff .btn { width: auto; min-width: 12rem; }
+.handoff details { margin: 1rem 0 0; background: var(--bg); }
+.handoff details ol { margin: 0; padding-left: 1.25rem; font-size: 0.88rem; }
+.handoff details li { margin-bottom: 0.45rem; }
+@media (max-width: 560px) { .handoff .btn { width: 100%; } }
 .seq-nav { border-top: 1px solid var(--border); margin-top: 3rem; padding-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; }
 .seq-nav a { padding: 0.6rem 0; }
 .seq-nav .is-prev { color: var(--muted); }

@@ -7,7 +7,7 @@ region: global
 tags: index new website, submit site to google, google search console, request indexing, url inspection, sitemap submission, bing webmaster tools, indexnow, api.indexnow.org, yandex webmaster, seznam, naver search advisor, brave search, duckduckgo, chatgpt search, oai-searchbot, perplexitybot, claude-searchbot, robots.txt, get indexed fast, ai search visibility
 hosts: developers.google.com, support.google.com, indexnow.org, www.indexnow.org, www.bing.com, yandex.com, platform.openai.com, developers.openai.com, docs.perplexity.ai, support.claude.com, search.brave.com, duckduckgo.com
 first_observed: 2026-11-07
-last_verified: 2026-11-07
+last_verified: 2026-11-30
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 34
@@ -20,7 +20,7 @@ explorer_steps: 34
 - **Google:** verify a **Domain property** through a DNS TXT record (DNS is the only method for a Domain property), then submit the sitemap in the Sitemaps report. Use URL Inspection and then "Request indexing" for the homepage and a few key pages only, because the daily quota exists but Google publishes no number. Google's sitemap "ping" endpoint stopped working after June 2023, and its Indexing API is only for JobPosting and BroadcastEvent pages. Skip both.
 - **Everyone else, in one call:** set up IndexNow. Host the `{key}.txt` file at the site root, then POST up to 10,000 URLs to `https://api.indexnow.org/indexnow`. That one call is shared with Bing, Yandex, Seznam, Naver and Yep. As of 2026-11-07, indexnow.org/searchengines.json also lists the Internet Archive and Amazonbot. Google does not take part. Submit only new, changed or deleted URLs (observed 2026-11-07).
 - **Bing Webmaster Tools:** add the site by importing it from Google Search Console. This brings over the verified sites and sitemaps (third-party). Bing now treats IndexNow as its main route for submissions, and the old "URL Submission API" page now shows IndexNow content (observed 2026-11-07).
-- **AI search:** ChatGPT search may send de-identified queries to **Bing** (first-party claim: OpenAI's help article on ChatGPT search for Enterprise and Edu; OpenAI's launch post says it uses "third-party search providers"), so Bing/IndexNow coverage matters there. It also needs `OAI-SearchBot` allowed. Perplexity needs `PerplexityBot` allowed. Claude needs `Claude-SearchBot` allowed. Claude's search is *reported* to use Brave Search's index (third-party, March 2025). Brave and DuckDuckGo take no IndexNow submissions. DuckDuckGo's links come "largely" from Bing (observed).
+- **AI search:** ChatGPT search may send de-identified queries to **Bing** (first-party claim: OpenAI's help article on ChatGPT search for Enterprise and Edu; OpenAI's launch post says it uses "third-party search providers"), so Bing/IndexNow coverage matters there. It also needs `OAI-SearchBot` allowed. Perplexity needs `PerplexityBot` allowed. Claude needs `Claude-SearchBot` allowed. Anthropic's subprocessor list names Brave Search under Web Search (observed in a browser, 2026-11-30), so being in Brave's index matters for Claude's search. Brave and DuckDuckGo take no IndexNow submissions. DuckDuckGo's links come "largely" from Bing (observed).
 - **Needs a human:** every webmaster console (Google, Bing, Yandex, Naver, Seznam) needs a signed-in account plus a DNS or HTML change on the site.
 
 ## Verify first
@@ -28,7 +28,7 @@ explorer_steps: 34
 2. **IndexNow response codes and limits** — fetch `https://indexnow.org/documentation` — expect 200, 202, 400, 403, 422 and 429, with up to 10,000 URLs per POST — if not → re-explore the IndexNow section.
 3. **Google request-indexing behaviour** — fetch `https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl` — expect the quota to be mentioned with no number, plus "a few days to a few weeks" and a statement that repeat requests don't speed things up — if changed → re-explore the Google section.
 4. **AI crawler tokens** — fetch `https://developers.openai.com/api/docs/bots`, `https://docs.perplexity.ai/guides/bots` and `https://support.claude.com/en/articles/8896518` — expect OAI-SearchBot, PerplexityBot and Claude-SearchBot as the search crawlers — if renamed → re-explore the AI search section.
-5. **Claude's search provider (unconfirmed)** — check Anthropic's current subprocessor list for "Brave Search" under web search — this run did not open that list; the claim rests on third-party reports from March 2025 — if Brave isn't listed → mark the Brave claim stale in the support.claude.com and search.brave.com sections.
+5. **Claude's search provider** — open `https://trust.anthropic.com/subprocessors` in a browser (the list renders by script, so a plain fetch shows nothing) — expect "Brave Search" listed under Web Search (observed 2026-11-30) — if Brave isn't listed → mark the Brave claim stale in the support.claude.com and search.brave.com sections.
 
 ## Domains
 
@@ -142,9 +142,9 @@ explorer_steps: 34
   - **ClaudeBot** is the training crawler.
   - All three honour robots.txt and the non-standard `Crawl-delay`. Blocking by IP "may not work reliably". IP list: `claude.com/crawling/bots.json`.
   - The page adds support for an IETF aipref "no AI training" signal, being rolled out.
-- **Index dependency:** the help page does **not** name a search provider (observed). **Third-party (March 2025: TechCrunch, Simon Willison):** Brave Search was added to Anthropic's subprocessor list under web search, and Claude's citations matched Brave results in a test. Not re-verified first-party today. **Implication:** being crawlable by Brave (and so by Googlebot rules) plus allowing Claude-SearchBot are the levers.
+- **Index dependency:** the help page does **not** name a search provider (observed). **Third-party (March 2025: TechCrunch, Simon Willison):** Brave Search was added to Anthropic's subprocessor list under web search, and Claude's citations matched Brave results in a test. **First-party (2026-11-30, observed in a browser):** trust.anthropic.com/subprocessors lists Brave Search under Web Search for all products. It also lists Parallel Web Systems and TurboPuffer under Web Search. **Implication:** being crawlable by Brave (and so by Googlebot rules) plus allowing Claude-SearchBot are the levers.
 
-### search.brave.com — Brave Search (independent index; also reportedly behind Claude search)
+### search.brave.com — Brave Search (independent index; also a listed web-search subprocessor for Claude)
 - **Access** (2026-11-07, observed): the help page was readable.
 - **Rules** (observed):
   - Brave runs its own crawler with **no distinct user agent**.
@@ -192,3 +192,4 @@ explorer_steps: 34
 - 2026-11-08 — reviewed (independent): re-confirmed the 7 IndexNow participants; scoped the ChatGPT-uses-Bing claim to OpenAI's Enterprise/Edu help article plus the launch post's "third-party search providers", and softened the summary to match; added an "if not" pointer to Verify-first step 5.
 - 2026-11-13 — verification (routine): 4/5 checks held (IndexNow's 7 participants unchanged; response codes 200/202/400/403/422/429 and 10,000 URLs per POST; Google: quota with no number, "a few days to a few weeks", repeat requests don't speed things up; OAI-SearchBot, PerplexityBot and Claude-SearchBot unchanged, the Perplexity bots page now at docs.perplexity.ai/docs/resources/perplexity-crawlers). Check 5 inconclusive again: trust.anthropic.com/subprocessors renders by script, so a plain fetch shows no list, and the Brave claim stays third-party and unverified. last_verified left at 2026-11-07.
 - 2026-11-24 — verification (routine): 4/5 checks held (IndexNow's 7 participants unchanged; 200/202/400/403/422/429 and up to 10,000 URLs per POST; Google: quota with no number, "a few days to a few weeks", repeat requests won't crawl faster; OAI-SearchBot, PerplexityBot and Claude-SearchBot unchanged). Check 5 inconclusive again: trust.anthropic.com/subprocessors renders by script (about 7 KB, no "Brave"). Brave claim stays unverified. last_verified left at 2026-11-07.
+- 2026-11-30 — verification (browser-assisted): 5/5 checks held. Checks 1 to 4 by plain fetch (IndexNow's 7 participants; 200/202/400/403/422/429 and up to 10,000 URLs per POST; Google: a quota with no number, "a few days to a few weeks", and repeat requests "won't get it crawled any faster"; OAI-SearchBot, PerplexityBot and Claude-SearchBot unchanged). Check 5 resolved in a browser: Anthropic's subprocessor list names Brave Search under Web Search. The check now says to use a browser, and the Brave claim is no longer marked unconfirmed. last_verified moved to 2026-11-30.

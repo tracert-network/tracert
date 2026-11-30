@@ -3,6 +3,9 @@
 # (order, when/why), not just list links; facts stay in the routes themselves,
 # so hubs never go stale on their own. Validated by tools/validate-routes.mjs
 # (every slug must be an existing route).
+# A hub may carry one optional `example`: a real, dated run of the prompt the hub
+# page shows (product, run_date, note, checklist of 3–10 lines). It is evidence,
+# so it is dated and does go stale: rerun it when the routes change a lot.
 hubs:
   - slug: launch-a-software-product
     title: "How to launch a software product: where to list it, and in what order"
@@ -13,6 +16,24 @@ hubs:
       long wait or a link back, review sites take days to verify, and communities want
       something people can try right now and posts written by a human. Each step below
       links to a route: a dated field guide with a short Verify-first plan.
+    # One real run of the hub's prompt, abridged by deletion only (the agent's own
+    # words; route dates dropped). Replace it with a newer run rather than editing it.
+    example:
+      product: "tracert.site"
+      run_date: "2026-11-30"
+      note: >-
+        One real run, abridged. A fresh agent was given the prompt above for this site, so
+        the product is ours. It ran 40 Verify-first checks across 8 routes: 32 held, 2 failed
+        and 6 could not be run by a plain fetch. Nothing was submitted.
+      checklist:
+        - "Get the site indexed. You: verify tracert.site in Google Search Console (DNS record), submit the sitemap, request indexing for key pages, and add Bing Webmaster Tools. An agent can prepare the IndexNow key file and request for your OK. Route: Google publishes no request quota; crawling takes a few days to a few weeks."
+        - "Claim review-site profiles. You: sign in and submit. Route: G2 is free, takes 3-5 plus 1-3 business days, and refuses B2C, alpha and beta products; SaaSHub is free, featured is $99/month. Could not run: AlternativeTo's rules (403) and Capterra (403; needs your browser)."
+        - "Join launch-directory queues now. You: accounts, forms, any badge or link on your site. Route: Uneed's free line is at least 50 days out; StartupBase free takes about 4-5 weeks and needs its badge; Fazier free needs a homepage or footer link; BetaList is paid-only. All checks held."
+        - "Add AI-tool directories. An agent can prepare listing text and API payloads; you approve each submission and supply a contact email. Route: NeuronFeed takes free API submissions with 48-hour review; Dang.ai's free tier needs a backlink and up to 4 weeks. All checks held."
+        - "List the MCP server. You: submit mcpservers.org's form (free, review within 2 weeks; $39 for 24 hours) and, with a paid Claude plan, Anthropic's connector directory. Could not run: PulseMCP's paused notice (403)."
+        - "List the skill. An agent can prepare a public repo with plugin and marketplace manifests. You: submit at claude.ai/directory/manage; free Claude accounts can't submit. Failed: the skills.sh README still doesn't say how a skill gets listed."
+        - "List the API. An agent can draft the pull-request rows. You: open the pull requests from your GitHub and submit freepublicapis.com's form. Failed: Jentic's four newest bot imports were still open, the oldest about 14 hours old (route: about an hour)."
+        - "Post in communities last. You alone write and post. Route: Hacker News bans generated or AI-edited text and automated posting; Lobsters bars self-promotion in an account's first 70 days. Could not run: Product Hunt's launch rules (403); Reddit (read each subreddit's rules yourself)."
     sections:
       - heading: "The launch sequence"
         routes:

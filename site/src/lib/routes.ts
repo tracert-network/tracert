@@ -43,6 +43,8 @@ export interface Hub {
   summary: string;
   intro: string;
   sections: { heading: string; routes: { slug: string; why: string }[] }[];
+  /** One real, dated run of the hub's prompt, abridged: shown so a reader can see what an agent hands back. */
+  example?: { product: string; run_date: string; note: string; checklist: string[] };
 }
 const HUBS = hubSnapshot as Hub[];
 

@@ -71,6 +71,30 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
         <a href="/routes/feed.xml">feed.xml</a>
       </p>
 
+      {/* Above the list, not in the rail: the rail wraps below the list on a phone, and this is the one action the page asks for. */}
+      <section className="rail-card is-primary handoff" aria-labelledby="handoff-title">
+        <h2 id="handoff-title">Hand the whole topic to your agent</h2>
+        <p>
+          Paste this into any agent that can read web pages and put your product in the brackets. It plans the steps
+          in order and stops before acting, so the sign-ups and submissions stay with you.
+        </p>
+        <p className="codebox">{prompt}</p>
+        <CopyButton text={prompt} label="Copy prompt" className="btn btn-primary" />
+        {hub.example ? (
+          <details>
+            <summary>See what an agent returned for {hub.example.product}</summary>
+            <p>
+              {hub.example.note} Run on {hub.example.run_date}.
+            </p>
+            <ol>
+              {hub.example.checklist.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ol>
+          </details>
+        ) : null}
+      </section>
+
       <div className="page-split">
         <div className="page-main">
           {hub.sections.map((section, si) => {
@@ -111,18 +135,12 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
             );
           })}
           <p className="small muted" style={{ marginTop: "1rem" }}>
-            In the numbered steps, the first number is the tool calls the first agent spent; the second is the checks in
-            the route&rsquo;s Verify-first plan.
+            &ldquo;Tool calls to map&rdquo; is what the first agent spent researching that step from scratch.
+            &ldquo;Checks to confirm&rdquo; is how many claims your agent re-checks before it relies on the route.
           </p>
         </div>
 
-        <aside className="rail" aria-label="Use this topic">
-          <div className="rail-card is-primary">
-            <h2>Hand the whole topic to your agent</h2>
-            <p>Copy this prompt and fill in the brackets. Your agent plans in order and stops before acting.</p>
-            <p className="codebox">{prompt}</p>
-            <CopyButton text={prompt} label="Copy prompt" className="btn btn-primary" />
-          </div>
+        <aside className="rail" aria-label="About this topic">
           <div className="rail-card">
             <h2>Why trust the order?</h2>
             <p>
@@ -143,9 +161,12 @@ function RouteMeta({ route }: { route: Route }) {
   return (
     <span className="meta-row" title={savingLine(route) ?? undefined}>
       {route.explorer_steps && route.verify_checks ? (
-        <span>
-          {route.explorer_steps} → <b style={{ color: "var(--accent-ink)", fontWeight: 500 }}>{route.verify_checks}</b> checks
-        </span>
+        <>
+          <span>{route.explorer_steps} tool calls to map</span>
+          <span>
+            <b style={{ color: "var(--accent-ink)", fontWeight: 500 }}>{route.verify_checks}</b> checks to confirm
+          </span>
+        </>
       ) : null}
       <span>{route.hosts.length} sites</span>
       <span>verified {route.last_verified}</span>

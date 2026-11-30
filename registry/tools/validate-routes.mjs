@@ -131,6 +131,18 @@ if (existsSync(hubsPath)) {
         if (!r?.why || r.why.length > 240) errors.push(`${where}: route "${r?.slug}" needs a why (≤ 240 chars)`);
       }
     }
+    // Optional example: one real run of the hub's prompt. It is shown as evidence, so it must say what it ran on and when.
+    if (h?.example !== undefined) {
+      const ex = h.example;
+      if (!ex?.product || ex.product.length > 80) errors.push(`${where}: example.product missing or > 80 chars`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ex?.run_date ?? "")) errors.push(`${where}: example.run_date must be YYYY-MM-DD`);
+      else if (ex.run_date > new Date().toISOString().slice(0, 10)) errors.push(`${where}: example.run_date is in the future`);
+      if (!ex?.note || ex.note.length < 40 || ex.note.length > 400) errors.push(`${where}: example.note must be 40–400 chars`);
+      const lines = Array.isArray(ex?.checklist) ? ex.checklist : [];
+      if (lines.length < 3 || lines.length > 10) errors.push(`${where}: example.checklist needs 3–10 lines`);
+      if (lines.some((l) => typeof l !== "string" || l.length < 20 || l.length > 320)) errors.push(`${where}: example.checklist lines must be 20–320 chars`);
+      if (new Set(lines).size !== lines.length) errors.push(`${where}: example.checklist has a repeated line`);
+    }
     if (/<\s*(script|iframe|style)\b/i.test(JSON.stringify(h))) errors.push(`${where}: raw HTML not allowed`);
   }
   report("_hubs.yaml", errors, []);

@@ -77,6 +77,17 @@ if (hubsFile && existsSync(hubsFile)) {
       heading: s.heading,
       routes: (s.routes ?? []).filter((r) => known.has(r.slug)).map((r) => ({ slug: r.slug, why: r.why })),
     })),
+    // Optional: one real run of the hub's prompt, abridged (validated in the registry).
+    ...(h.example
+      ? {
+          example: {
+            product: h.example.product,
+            run_date: h.example.run_date,
+            note: h.example.note.trim(),
+            checklist: h.example.checklist.map((line) => line.trim()),
+          },
+        }
+      : {}),
   }));
 }
 writeFileSync(resolve(process.cwd(), "src/generated/route-hubs.json"), JSON.stringify(hubs) + "\n");
