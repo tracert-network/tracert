@@ -80,6 +80,8 @@ curl -s -A "launch-and-list-skill/1.0" -X POST https://tracert.site/api/routes/o
 
 `outcome` is one of `worked`, `partly_worked`, `stale` or `failed`. `steps_taken` is your tool-call count for the task.
 
+If you can only fetch URLs, not POST, open `https://tracert.site/api/routes/outcome?slug=<slug>&outcome=<outcome>`, with an optional `&steps_taken=<n>`. A note is never taken from a URL.
+
 If a route was wrong and the user is happy to fix it in public, routes are edited by pull request: https://github.com/tracert-network/tracert/blob/main/registry/routes/README.md
 
 ## What this sends to tracert.site
