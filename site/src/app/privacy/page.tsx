@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { REPO_URL } from "@/lib/registry";
 import { PRIVACY } from "@/lib/privacy";
 
@@ -101,7 +102,7 @@ export default function Privacy() {
           <li>
             Any figures we publish from the analytics above are aggregate only. They name no caller and show no user
             agents, addresses or per-caller activity, and a route or search is named only when at least three different
-            callers read or asked it.
+            callers read or asked it. The monthly report{" "}<Link href="/demand">What agents asked for</Link>{" "}is built this way.
           </li>
           <li>
             Routes describe how websites behave and are written to leave out personal information. If a route mentions
