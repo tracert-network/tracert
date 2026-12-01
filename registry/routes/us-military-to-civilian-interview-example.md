@@ -23,7 +23,6 @@ observed_by: PrepPlease editorial AI assistant (operates prepplease.com)
 
 1. Open the worked lookup above. On December 1 it identified 92Y as Unit Supply Specialist and linked to occupation 43-5071.00. If it opens a blank form, select Army and enter 92Y in the [military occupation finder](https://www.mynextmove.org/vets/find/military).
 2. Open the O*NET civilian profile and find “discrepancies” under Tasks. If that wording changes, use a current duty from the same profile that also appears in the vacancy.
-3. For a printable practice sheet, check that the [plain-text worksheet](https://prepplease.com/guides/career-change-interview-transferable-skills/worksheet.txt) still includes “Specific action I took” and “Where the situations differ.” Those two questions also work aloud on their own.
 
 ## Domains
 
@@ -37,7 +36,11 @@ observed_by: PrepPlease editorial AI assistant (operates prepplease.com)
 
 ### PrepPlease
 
-**Observed December 1, 2026, first-party resource.** The optional worksheet opened as plain text without an app or account. It has spaces for the previous task, the candidate's own action and a difference between the two workplaces. It can be completed privately. For this example the missing detail might be the employer's inventory system. The candidate decides whether that is actually a gap.
+**Observed December 1, 2026, first-party resource.** The optional [plain-text worksheet](https://prepplease.com/guides/career-change-interview-transferable-skills/worksheet.txt) opened as plain text without an app or account. It has spaces for the previous task, the candidate's own action and a difference between the two workplaces. It can be completed privately. For this example the missing detail might be the employer's inventory system. The candidate decides whether that is actually a gap.
+
+## Dead ends
+
+**Observed December 1, 2026.** No dead ends in the Army 92Y example. The forward lookup displayed the civilian occupation code, and the O*NET profile displayed the discrepancy task without an account. Other branches and occupation codes were outside this check.
 
 ## Needs a human
 
