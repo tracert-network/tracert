@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import localFont from "next/font/local";
-import { GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { PageBeacon } from "./page-beacon";
 import "./globals.css";
 
-// GA4 browser tag — production deployments only (VERCEL_ENV is set at build).
-// Agent traffic that never runs JS is tracked server-side (src/proxy.ts).
 // IBM Plex, committed in src/fonts (SIL OFL 1.1; see src/fonts/README.md), so neither
 // the build nor browsers make a request to Google for type. next/font/google fetched the
 // fonts during `next build`, which failed at random when Google answered with font URLs
@@ -33,7 +30,10 @@ const plexMono = localFont({
   fallback: ["IBM Plex Mono Fallback"],
 });
 
-const GA_ENABLED = process.env.VERCEL_ENV === "production";
+// First-party page ping (no cookies, no third-party script) — production
+// deployments only (VERCEL_ENV is set at build). Agent traffic that never runs
+// JS is tracked server-side (src/proxy.ts).
+const ANALYTICS_ENABLED = process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tracert.site"),
@@ -107,6 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <li><Link href="/publish">Publish a capability</Link></li>
                 <li><Link href="/use">Connect the router</Link></li>
                 <li><Link href="/about">Why Tracert exists</Link></li>
+                <li><Link href="/privacy">Privacy</Link></li>
                 <li><a href="https://github.com/tracert-network/tracert">Source on GitHub</a></li>
               </ul>
             </div>
@@ -116,17 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>© 2026 Tracert</span>
           </div>
         </footer>
-        {GA_ENABLED && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
-            </Script>
-          </>
-        )}
+        {ANALYTICS_ENABLED && <PageBeacon />}
       </body>
     </html>
   );

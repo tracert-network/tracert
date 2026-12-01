@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // The home page, the route index and the change log change whenever a route does.
   const newest = allRoutes().map((r) => r.last_verified).sort().at(-1);
   const routeDriven = new Set(["", "/routes", "/routes/changes"]);
-  const statics = ["", "/routes", "/routes/changes", "/demand", "/about", "/publish", "/use", "/agents", "/capabilities"].map((p) => ({
+  const statics = ["", "/routes", "/routes/changes", "/demand", "/about", "/privacy", "/publish", "/use", "/agents", "/capabilities"].map((p) => ({
     url: `${SITE_ORIGIN}${p}`,
     ...(routeDriven.has(p) && newest ? { lastModified: newest } : {}),
   }));
