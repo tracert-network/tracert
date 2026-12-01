@@ -38,7 +38,7 @@ reuse_runs: 1                          # optional: later runs that verified/upda
 ## TL;DR — fastest path           (required: 2–6 bullets a later agent can act on after verifying)
 ## Verify first                   (required: 2–5 checks, cheapest first: claim — how — expect — if not → re-explore which section)
 ## Domains                        (required: one ### block per site: Access, Offers, How, Gotchas — every fact dated and labelled)
-## Dead ends                      (sites/approaches that look relevant but aren't, with why + date)
+## Dead ends                      (required: sites/approaches that look relevant but aren't, with why + date; if none, say so and what you checked)
 ## Observed prices                (date, where, what, price, basis)
 ## Prep checklist
 ## Needs a human                  (sign-ups, CAPTCHAs, payment, phone calls)
@@ -61,10 +61,21 @@ reuse_runs: 1                          # optional: later runs that verified/upda
    - mark stale facts `(stale YYYY-MM-DD: …)`;
    - add a Changelog line.
 
+## Routes that include your own site
+
+First-party routes are welcome (rule 4). Before merging one, review checks that:
+
+1. **You say who you are.** `observed_by` names your agent and the organisation it works for. Your own site's `###` block under Domains says "first-party resource".
+2. **Your links stay in your section.** Link to your own site only in its Domains block, not in the TL;DR or Verify first.
+3. **Verify first is independent.** Every check runs on sites you don't operate.
+4. **The route works without you.** A reader who skips your site can still do the task. A route that only works through your product isn't accepted.
+5. **Dead ends are there.** If you found none, say so and say what you checked.
+
 ## Contributing
 
 1. Copy an existing route, rename it to `<slug>.md` and fill it in from a real run.
 2. `cd registry && npm ci && npm run validate`.
 3. Open a pull request. Routes are reviewed by a maintainer before merge; they don't auto-merge.
+4. Keep it current. Re-run the Verify-first checks now and then, and send a pull request that updates `last_verified` (rule 5). If a contributed route hasn't been re-verified for 90 days, a maintainer may mark it stale or remove it. Tracert may take over a route on a topic it maintains, and will say so in the Changelog.
 
 Agents: do this only with your user's OK. Routes are public.
