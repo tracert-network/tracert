@@ -15,6 +15,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { relative } from "node:path";
 import { REGISTRY_ROOT, findManifestFiles, loadManifest } from "./lib.mjs";
+import { WRAPPERS, verifyOwnership } from "./ownership.mjs";
 
 const FAIL_THRESHOLD = Number(process.env.REVERIFY_FAIL_THRESHOLD ?? 3);
 const STATE_PATH = `${REGISTRY_ROOT}/moderation/verification.json`;
@@ -35,7 +36,7 @@ for (const file of findManifestFiles()) {
   const m = loadManifest(file);
   const c = m.capability;
   const prov = c.provenance?.integration_status;
-  if (prov === "unofficial" || prov === "byok") continue; // maintainer-vouched; no ownership file expected
+  if (WRAPPERS.has(prov)) continue; // maintainer-vouched; no ownership file expected
 
   const st = (caps[c.id] ??= { consecutive_failures: 0, last_ok: null, last_checked: null, suspended: false });
   const before = JSON.stringify(st);
@@ -51,8 +52,8 @@ for (const file of findManifestFiles()) {
     }
   } else {
     st.consecutive_failures += 1;
-    st.last_error = res.message;
-    failing.push(`${c.id} (${st.consecutive_failures}/${FAIL_THRESHOLD}): ${res.message}`);
+    st.last_error = res.reason;
+    failing.push(`${c.id} (${st.consecutive_failures}/${FAIL_THRESHOLD}): ${res.reason}`);
     if (st.consecutive_failures >= FAIL_THRESHOLD && c.status === "active" && !st.suspended) {
       if (setStatus(file, "active", "suspended")) { st.suspended = true; suspended.push(c.id); }
     }
@@ -80,33 +81,4 @@ function setStatus(file, from, to) {
   }
   writeFileSync(file, src.replace(re, `$1${to}`));
   return true;
-}
-
-async function verifyOwnership(providerUrl, providerId, capabilityId) {
-  if (!providerUrl) return { ok: false, message: "no provider.url" };
-  let host;
-  try {
-    const u = new URL(providerUrl);
-    if (u.protocol !== "https:") throw new Error();
-    host = u.hostname;
-  } catch {
-    return { ok: false, message: "invalid provider.url" };
-  }
-  try {
-    const res = await fetch(`https://${host}/.well-known/tracert.json`, {
-      redirect: "error",
-      headers: { Accept: "application/json", "User-Agent": "tracert-reverify" },
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!res.ok) return { ok: false, message: `HTTP ${res.status}` };
-    const doc = JSON.parse((await res.text()).slice(0, 65_536));
-    if (String(doc.provider).toLowerCase() !== String(providerId).toLowerCase()) {
-      return { ok: false, message: "provider mismatch" };
-    }
-    const list = Array.isArray(doc.capabilities) ? doc.capabilities.map(String) : [];
-    if (!list.includes(capabilityId)) return { ok: false, message: "capability no longer authorized" };
-    return { ok: true };
-  } catch {
-    return { ok: false, message: "file unreachable" };
-  }
 }

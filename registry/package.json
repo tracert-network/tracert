@@ -12,7 +12,8 @@
     "build-index": "node tools/build-index.mjs",
     "build-pages": "node tools/build-pages.mjs",
     "build": "npm run validate && npm run build-index && npm run build-pages",
-    "validate-routes": "node tools/validate-routes.mjs"
+    "validate-routes": "node tools/validate-routes.mjs",
+    "test": "node --test tools/ownership.test.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
