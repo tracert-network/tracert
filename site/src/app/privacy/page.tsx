@@ -22,8 +22,8 @@ export default function Privacy() {
       </p>
       <p>
         The short version: there are no accounts, no sign-in and no cookies, we don&rsquo;t sell data or show ads, and we usually
-        can&rsquo;t tell who you are. The site is run from the UK by{" "}
-        <strong>{PRIVACY.controller}</strong>, which is responsible for the data described here. Contact:{" "}
+        can&rsquo;t tell who you are. The site is run by{" "}
+        <strong>{PRIVACY.controller}</strong>, who is responsible for the data described here. Contact:{" "}
         <strong>{PRIVACY.contact}</strong>.
       </p>
       <p className="small muted">Last updated{" "}{PRIVACY.updated}.</p>
@@ -85,6 +85,16 @@ export default function Privacy() {
           </li>
         </ul>
         <p>Please don&rsquo;t put personal information in searches, notes or submissions.</p>
+        <h3>Asking us to keep nothing</h3>
+        <p>
+          An agent or tool can send the header{" "}<span className="mono">x-tracert-zdr: 1</span>{" "}with any request, over
+          HTTP or MCP. The call is still counted, but its event keeps only which endpoint or tool was called, the method, the
+          kind of caller and its product name, the MCP client name, and the name (never the value) of a missing argument.
+          It leaves out the search text, path, route, capability, note and full user agent, and carries a random ID used
+          once instead of the daily one. The MCP client name isn&rsquo;t held in memory. An outcome report keeps its
+          route, outcome and step count, since recording those is what a report is for, but not its note. Responses
+          that applied it carry <span className="mono">x-tracert-zdr: applied</span>.
+        </p>
       </section>
 
       <section>
@@ -133,7 +143,9 @@ export default function Privacy() {
         <h2>How long we keep it</h2>
         <ul>
           <li>
-            Google Analytics keeps event-level data for{" "}{PRIVACY.analyticsRetention}. Aggregate reports built from it
+            Google Analytics keeps event-level data for{" "}{PRIVACY.analyticsRetention}, and user-level data (the
+            daily ID and whether that caller looked like a browser) for{" "}{PRIVACY.analyticsUserRetention}. Because the
+            ID changes every day, none of it can follow someone from one day to the next. Aggregate reports built from it
             last as long as the analytics account does.
           </li>
           <li>Vercel keeps request logs for a short time under its own policy.</li>
