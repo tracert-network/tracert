@@ -18,6 +18,9 @@ jobs:
         working-directory: registry
       - run: npm run build
         working-directory: registry
+      # Ownership rules (shared by the PR check and the daily re-check); no network.
+      - run: npm test
+        working-directory: registry
 
   router:
     name: router — build + end-to-end smoke test

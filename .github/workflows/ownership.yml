@@ -1,0 +1,50 @@
+name: ownership
+
+# Domain-ownership check for pull requests that add or change capability
+# manifests (registry/CONTRIBUTING.md, "Prove you control the domain"). The
+# submission API checks this before it opens a PR; a PR opened by hand, usually
+# from a fork, is checked here.
+#
+# pull_request_target, not pull_request: the workflow and the checker come from
+# the base branch, so a PR can't edit the check away, and outside contributors'
+# runs don't wait for approval. That trigger is only safe because nothing from
+# the PR is executed or installed: its commits are fetched and its manifests
+# are read as data with `git show`. Keep it that way. No secrets are used and
+# the token is read-only.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ownership-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ownership:
+    name: ownership — domain check for capability changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the PR's commits (as data; nothing from the PR runs)
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: git fetch --no-tags origin "+refs/pull/${PR}/head:refs/remotes/pr/head"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: registry
+      - name: Check domain ownership of changed manifests
+        working-directory: registry
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          AUTHOR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
+        run: node tools/check-pr-ownership.mjs

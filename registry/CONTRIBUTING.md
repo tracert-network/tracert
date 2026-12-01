@@ -122,6 +122,8 @@ The API fetches this file and checks it authorizes the exact capability before o
 
 **Keep the file in place.** Listings are re-verified periodically. If the file stops authorizing the capability, after a short grace period the capability is automatically **suspended** (dropped from active discovery) and automatically restored when the file returns.
 
+**Pull requests are checked too.** A pull request that adds or changes a `first_party` or `provider_authorized` manifest, from a fork or not, runs the `ownership` check. It fetches the same file, with no redirects, and fails until the file authorizes the capability; the job summary says exactly what to serve. Push the file live, then re-run the check. Wrapper manifests (`unofficial`, `byok`) and anything in `registry/moderation/` fail the check unless a maintainer opened the pull request. A pull request from a fork is still merged by a maintainer, so a green check is necessary but not sufficient.
+
 **Wrappers (maintainers only).** A capability that wraps a third party's API — where the `provider` is not you and you can't host a file on their domain — is submitted by a Tracert maintainer via an admin path, with honest `provenance.integration_status: unofficial` (or `byok`) naming the underlying provider and the adapter operator. These are exempt from the ownership file (they are maintainer-vouched, not domain-verified) and from re-verification.
 
 > **Can't fork?** Many scoped agent tokens (GitHub fine-grained PATs) can't fork to a third account, which blocks the usual fork-and-PR flow. Use the **no-fork submission API** instead (it also verifies the ownership file above):
