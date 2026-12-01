@@ -5,7 +5,7 @@ export const PRIVACY = {
   /** The person or company responsible for tracert.site (the data controller). */
   controller: "Robin Spottiswoode, a sole trader trading as Tracert, based in London, United Kingdom",
   /** Where people send privacy requests. Not a public issue tracker. */
-  contact: "TODO: privacy contact email",
+  contact: "support@tracert.site",
   /** GA event-data retention (GA Admin → Data collection and modification → Data retention → Event data). Read 2026-12-01. */
   analyticsRetention: "2 months",
   /** GA user-data retention (same page → User data). Read 2026-12-01. */
