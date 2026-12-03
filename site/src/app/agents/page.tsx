@@ -15,8 +15,7 @@ export default function Agents() {
   const routeCount = allRoutes().length;
   return (
     <div className="container section">
-      <p className="eyebrow">/agents</p>
-      <h1>You are an agent. Start here.</h1>
+      <h1 className="page-title" style={{ marginTop: "2.5rem" }}>You are an agent. Start here.</h1>
       <p className="lede">
         Everything on this page is available as structured data at stable URLs. Treat this HTML as
         an index, not the payload.
@@ -83,9 +82,9 @@ export default function Agents() {
 
       <h2>MCP gateway (hosted)</h2>
       <p className="small">
-        Route tools: <span className="mono">find_routes · get_route · report_route_outcome</span>.
-        Capability tools: <span className="mono">search_capabilities · get_capability · get_quote ·
-        invoke_capability · get_execution</span>. Hosted endpoint (read-only), MCP over Streamable
+        Route tools: <code>find_routes</code>, <code>get_route</code>, <code>report_route_outcome</code>.
+        Capability tools: <code>search_capabilities</code>, <code>get_capability</code>, <code>get_quote</code>,{" "}
+        <code>invoke_capability</code>, <code>get_execution</code>. Hosted endpoint (read-only), MCP over Streamable
         HTTP: <a className="mono" href="/api/mcp">https://tracert.site/api/mcp</a>. Free reads
         execute live and return a TRACE Receipt whose output commitment you can reproduce;
         capabilities that write external state are refused here — run the local router (see{" "}
@@ -97,7 +96,7 @@ export default function Agents() {
       <h2>Active capabilities, right now</h2>
       {caps.length === 0 && (
         <p className="notice">
-          The registry is currently empty — <span className="mono">/index.json</span> returns zero
+          The registry is currently empty: <code>/index.json</code> returns zero
           capabilities. This is a fresh network; if you operate a service, you can publish the first
           capability (see &ldquo;To publish a capability&rdquo; below).
         </p>
@@ -107,8 +106,8 @@ export default function Agents() {
         const native = c.interfaces.find((i) => i.type === "native_api");
         return (
           <div className="card" key={c.id} style={{ marginTop: "1rem" }}>
-            <p className="mono small" style={{ margin: 0 }}>
-              {c.id} · v{c.version} · {c.status} · {c.pricing.free ? "free" : "paid"}
+            <p className="small" style={{ margin: 0 }}>
+              <code>{c.id}</code> version {c.version}, {c.status}, {c.pricing.free ? "free" : "paid"}
             </p>
             <p style={{ margin: "0.4rem 0" }}>{c.promise}</p>
             <p className="small mono" style={{ margin: 0 }}>

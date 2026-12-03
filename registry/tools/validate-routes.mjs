@@ -129,6 +129,9 @@ if (existsSync(hubsPath)) {
       for (const r of s?.routes ?? []) {
         if (!slugs.has(r?.slug)) errors.push(`${where}: unknown route "${r?.slug}"`);
         if (!r?.why || r.why.length > 240) errors.push(`${where}: route "${r?.slug}" needs a why (≤ 240 chars)`);
+        // Optional short name for a step, shown where the why is too long (the home page's launch sign).
+        if (r?.label !== undefined && (typeof r.label !== "string" || !r.label.trim() || r.label.length > 40))
+          errors.push(`${where}: route "${r?.slug}" label must be 1–40 chars`);
       }
     }
     // Optional example: one real run of the hub's prompt. It is shown as evidence, so it must say what it ran on and when.

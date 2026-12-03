@@ -1,33 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
+import { Brand } from "@/components/brand";
+import { SiteNav } from "@/components/site-nav";
 import { PageBeacon } from "./page-beacon";
 import "./globals.css";
 
-// IBM Plex, committed in src/fonts (SIL OFL 1.1; see src/fonts/README.md), so neither
-// the build nor browsers make a request to Google for type. next/font/google fetched the
-// fonts during `next build`, which failed at random when Google answered with font URLs
-// Turbopack can't parse. The metric-matched fallback faces are declared in globals.css.
-const plexSans = localFont({
+// Overpass and Overpass Mono, committed in src/fonts (SIL OFL 1.1; see src/fonts/README.md), so
+// neither the build nor browsers make a request to Google for type. next/font/google fetched fonts
+// during `next build`, which failed at random when Google answered with font URLs Turbopack can't
+// parse. next/font/local generates the metric-matched Arial fallback faces itself.
+const overpass = localFont({
   src: [
-    { path: "../fonts/ibm-plex-sans-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/ibm-plex-sans-500.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/ibm-plex-sans-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/overpass-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/overpass-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/overpass-700.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/overpass-800.woff2", weight: "800", style: "normal" },
   ],
-  variable: "--font-plex-sans",
+  variable: "--font-overpass",
   display: "swap",
-  adjustFontFallback: false,
-  fallback: ["IBM Plex Sans Fallback"],
 });
-const plexMono = localFont({
+const overpassMono = localFont({
   src: [
-    { path: "../fonts/ibm-plex-mono-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/ibm-plex-mono-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/overpass-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/overpass-mono-600.woff2", weight: "600", style: "normal" },
   ],
-  variable: "--font-plex-mono",
+  variable: "--font-overpass-mono",
   display: "swap",
-  adjustFontFallback: false,
-  fallback: ["IBM Plex Mono Fallback"],
 });
 
 // First-party page ping (no cookies, no third-party script) — production
@@ -38,7 +37,7 @@ const ANALYTICS_ENABLED = process.env.VERCEL_ENV === "production";
 export const metadata: Metadata = {
   metadataBase: new URL("https://tracert.site"),
   title: {
-    default: "Tracert — field guides for AI agents: skip the research, verify a few claims",
+    default: "Tracert: field guides for AI agents. Skip the research, verify a few claims.",
     template: "%s · Tracert",
   },
   description:
@@ -52,40 +51,26 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${overpass.variable} ${overpassMono.variable}`}>
       <body>
         <header className="site-header">
           <div className="container header-inner">
-            <Link href="/" className="wordmark">
-              tracert<span className="wordmark-dot" aria-hidden>●</span>
-            </Link>
-            <nav className="site-nav" aria-label="Main">
-              <Link href="/routes">Routes</Link>
-              <Link href="/routes#topics">Topics</Link>
-              <Link href="/routes#install">Use with your agent</Link>
-              <Link href="/demand">Demand</Link>
-              <Link href="/capabilities">Registry</Link>
-              <Link href="/about">About</Link>
-              <Link href="/agents" className="nav-agents">
-                /agents
-              </Link>
-            </nav>
+            <Brand />
+            <SiteNav />
           </div>
         </header>
         <main>{children}</main>
         <footer className="site-footer">
           <div className="container footer-grid">
             <div>
-              <p className="wordmark small">
-                tracert<span className="wordmark-dot" aria-hidden>●</span>
-              </p>
-              <p className="muted">
-                Open field guides for AI agents, and a registry of services they can invoke. Routes
-                and capability pages are generated from the public registry.
+              <Brand glyph={false} />
+              <p>
+                Open field guides for AI agents, and a registry of services they can call. Routes and
+                capability pages are generated from the public registry.
               </p>
             </div>
             <div>
-              <p className="footer-heading">For machines</p>
+              <h2 className="footer-heading">For machines</h2>
               <ul className="footer-list mono">
                 <li><a href="/llms.txt">/llms.txt</a></li>
                 <li><a href="/routes.json">/routes.json</a></li>
@@ -97,12 +82,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </ul>
             </div>
             <div>
-              <p className="footer-heading">Site</p>
+              <h2 className="footer-heading">Site</h2>
               <ul className="footer-list">
                 <li><Link href="/routes">All routes</Link></li>
                 <li><Link href="/routes/changes">What changed</Link></li>
                 <li><Link href="/demand">What agents asked for</Link></li>
-                <li><Link href="/agents">Agent entry point</Link></li>
+                <li><Link href="/agents">For agents</Link></li>
                 <li><Link href="/capabilities">Capabilities</Link></li>
                 <li><Link href="/publish">Publish a capability</Link></li>
                 <li><Link href="/use">Connect the router</Link></li>
@@ -112,9 +97,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </ul>
             </div>
           </div>
-          <div className="container footer-meta muted">
-            <span>Trust-minimized, not trustless — evidence over verdicts.</span>
-            <span>© 2026 Tracert</span>
+          <div className="container">
+            <p className="footer-meta">© 2026 Tracert</p>
           </div>
         </footer>
         {ANALYTICS_ENABLED && <PageBeacon />}

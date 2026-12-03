@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/copy-button";
 import { SITE_ORIGIN } from "@/lib/registry";
-import { allHubs, getHub, getRoute, hubLastVerified, isSequence, monthYear, savingLine, type Route } from "@/lib/routes";
+import { allHubs, getHub, getRoute, hubLastVerified, isSequence, monthYear, savingLine, shortDate, type Route } from "@/lib/routes";
 
 export const dynamicParams = false;
 
@@ -55,20 +55,17 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
   return (
     <div className="container section">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <nav className="crumbs" aria-label="Breadcrumb" style={{ marginTop: "1.5rem" }}>
+      <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/routes">Routes</Link>
         <span aria-hidden>/</span>
         <Link href="/routes#topics">Topics</Link>
       </nav>
       <h1 className="page-title">{hub.title}</h1>
       <p className="lede">{hub.summary}</p>
-      <p style={{ maxWidth: "51rem" }}>{hub.intro}</p>
-      <p className="meta-row">
-        <span>{items.length} routes</span>
-        <span>newest check {verified}</span>
-        <span>oldest {oldest}</span>
-        <a href="/routes/changes">what changed</a>
-        <a href="/routes/feed.xml">feed.xml</a>
+      <p style={{ maxWidth: "62ch" }}>{hub.intro}</p>
+      <p className="meta-line">
+        {items.length} routes, checked between {shortDate(oldest)} and {shortDate(verified)}.{" "}
+        <a href="/routes/changes">What changed</a>, or subscribe to the <a href="/routes/feed.xml">Atom feed</a>.
       </p>
 
       {/* Above the list, not in the rail: the rail wraps below the list on a phone, and this is the one action the page asks for. */}
@@ -84,7 +81,7 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
           <details>
             <summary>See what an agent returned for {hub.example.product}</summary>
             <p>
-              {hub.example.note} Run on {hub.example.run_date}.
+              {hub.example.note} Run on {shortDate(hub.example.run_date)}.
             </p>
             <ol>
               {hub.example.checklist.map((line) => (
@@ -103,17 +100,17 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
               .filter((x): x is { slug: string; why: string; route: Route } => !!x.route);
             return (
               <section key={section.heading} style={{ marginTop: si === 0 ? 0 : "3.5rem" }}>
-                <h2 style={{ fontSize: "1.6rem", margin: "0 0 1.25rem" }}>{section.heading}</h2>
+                <h2 style={{ fontSize: "1.6rem", margin: "0 0 0.75rem" }}>{section.heading}</h2>
                 {isSequence(section.heading) ? (
-                  <ol className="hops hops-boxed">
+                  <ol className="hops">
                     {rows.map(({ slug: s, why, route }, i) => (
                       <li key={s}>
                         <span className="hop-n" aria-hidden>{i + 1}</span>
                         <div className="hop-main">
                           <Link className="hop-title" href={`/routes/${s}`}>{route.title}</Link>
                           <p>{why}</p>
-                          <p className="small">
-                            <strong style={{ color: "var(--fg)" }}>Now:</strong> {route.summary ?? route.intent}
+                          <p className="now">
+                            <strong>Now:</strong> {route.summary ?? route.intent}
                           </p>
                           <RouteMeta route={route} />
                         </div>
@@ -124,8 +121,8 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
                   <div className="cards-grid">
                     {rows.map(({ slug: s, why, route }) => (
                       <Link className="panel" key={s} href={`/routes/${s}`}>
-                        <span className="panel-title" style={{ fontSize: "1rem" }}>{route.title}</span>
-                        <span className="panel-text" style={{ marginBottom: "0.6rem" }}>{why}</span>
+                        <span className="panel-title">{route.title}</span>
+                        <span className="panel-text">{why}</span>
                         <RouteMeta route={route} />
                       </Link>
                     ))}
@@ -164,12 +161,12 @@ function RouteMeta({ route }: { route: Route }) {
         <>
           <span>{route.explorer_steps} tool calls to map</span>
           <span>
-            <b style={{ color: "var(--accent-ink)", fontWeight: 500 }}>{route.verify_checks}</b> checks to confirm
+            <b>{route.verify_checks}</b> checks to confirm
           </span>
         </>
       ) : null}
       <span>{route.hosts.length} sites</span>
-      <span>verified {route.last_verified}</span>
+      <span>verified {shortDate(route.last_verified)}</span>
     </span>
   );
 }

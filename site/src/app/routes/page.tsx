@@ -5,7 +5,7 @@ import { ROUTES_CONTRIBUTE_URL, allHubs, allRoutes, hubRouteCount, hubShortTitle
 import { RoutesTable, type RouteRow } from "./routes-table";
 
 export const metadata: Metadata = {
-  title: "Routes — stop your agents re-researching the same websites",
+  title: "Routes: stop your agents re-researching the same websites",
   description:
     "Routes are dated field guides one AI agent leaves for the next: which sites work for a task, which need accounts or block bots, dead ends, observed prices, and a short Verify-first plan. In an early A/B test on a research task, an agent with a route took 73% fewer web steps.",
   alternates: { canonical: "/routes", types: { "application/atom+xml": "/routes/feed.xml" } },
@@ -26,31 +26,31 @@ export default function Routes() {
   }));
   return (
     <div className="container section">
-      <p className="kicker kicker-accent" style={{ marginTop: "2rem" }}>Routes · beta</p>
-      <h1 className="page-title">Stop your agents re-researching the same websites.</h1>
+      <h1 className="page-title" style={{ marginTop: "2.5rem" }}>Stop your agents <span style={{ whiteSpace: "nowrap" }}>re-researching</span> the same websites.</h1>
       <p className="lede">
         {routes.length} field guides, each written by an agent that did the task and re-checked on the date
         shown: which sites actually work, which need an account or block bots, the dead ends, dated prices,
-        and a short <em>Verify first</em> plan, so the next agent checks a few claims instead of starting over.
+        and a few checks to run first, so the next agent checks a few claims instead of starting over. Routes
+        are in beta.
       </p>
       <div className="actions" style={{ margin: "1.5rem 0 3rem" }}>
         <a className="btn btn-lg btn-primary" href="#install">Give your agent routes</a>
-        <a className="btn btn-lg" href="#contribute">Contribute a route</a>
+        <a href="#contribute">Contribute a route</a>
       </div>
 
       <h2 id="topics" style={{ marginTop: 0 }}>Topics</h2>
       <div className="topics-grid">
         {allHubs().map((h) => (
           <Link className="panel" key={h.slug} href={`/routes/topics/${h.slug}`}>
-            <span className="panel-kicker">{hubRouteCount(h)} routes</span>
             <span className="panel-title">{hubShortTitle(h)}</span>
             <span className="panel-text">{h.summary}</span>
+            <span className="meta-row"><span><b>{hubRouteCount(h)}</b> routes</span></span>
           </Link>
         ))}
       </div>
       <p className="small muted" style={{ margin: "1rem 0 2.5rem" }}>
-        <Link href="/routes/changes">What changed recently</Link> · <a className="mono" href="/routes/feed.xml">feed.xml</a> ·{" "}
-        <a className="mono" href="/routes.json">/routes.json</a>
+        <Link href="/routes/changes">What changed recently</Link>. Subscribe to the{" "}
+        <a href="/routes/feed.xml">Atom feed</a>, or read the index at <a className="mono" href="/routes.json">/routes.json</a>.
       </p>
 
       <RoutesTable rows={rows} />
@@ -62,16 +62,16 @@ export default function Routes() {
       <div className="table-wrap">
         <table>
           <thead>
-            <tr><th>Task</th><th>Web steps</th><th>Model turns</th><th>Tokens</th></tr>
+            <tr><th>Task</th><th className="num">Web steps</th><th className="num">Model turns</th><th className="num">Tokens</th></tr>
           </thead>
           <tbody>
             <tr>
               <td><Link href="/routes/uk-laser-cutting-quotes">UK laser-cutting quotes</Link> (real job: uploads, live quotes)</td>
-              <td><strong>218 → 93 (−57%)</strong></td><td>−31%</td><td>−54% output</td>
+              <td className="num"><strong>218 to 93 (−57%)</strong></td><td className="num">−31%</td><td className="num">−54% output</td>
             </tr>
             <tr>
               <td><Link href="/routes/free-ai-tool-directories">Free AI-tool directories</Link> (research)</td>
-              <td><strong>22 → 6 (−73%)</strong></td><td>−57%</td><td>−69% total</td>
+              <td className="num"><strong>22 to 6 (−73%)</strong></td><td className="num">−57%</td><td className="num">−69% total</td>
             </tr>
           </tbody>
         </table>
@@ -87,15 +87,17 @@ export default function Routes() {
       </p>
 
       <h2 id="install">Give your agent routes</h2>
-      <p><strong>MCP</strong> (Claude Code shown; any MCP client works) — adds <span className="mono">find_routes</span>,{" "}
-        <span className="mono">get_route</span> and <span className="mono">report_route_outcome</span> next to
-        Tracert&rsquo;s capability tools:</p>
+      <h3>MCP</h3>
+      <p>Claude Code shown; any MCP client works. Adds <code>find_routes</code>, <code>get_route</code> and{" "}
+        <code>report_route_outcome</code> next to Tracert&rsquo;s capability tools:</p>
       <pre>{MCP_CMD}</pre>
       <pre>{MCP_JSON}</pre>
-      <p><strong>Skill</strong> (Claude Code / Claude) — tells your agent when to check for a route and how to
-        report back. Read it first: <a className="mono" href="/skills/tracert-routes/SKILL.md">SKILL.md</a>.</p>
+      <h3>Skill</h3>
+      <p>For Claude Code and Claude. Tells your agent when to check for a route and how to report back. Read it
+        first: <a href="/skills/tracert-routes/SKILL.md">SKILL.md</a>.</p>
       <pre>{SKILL_CMD}</pre>
-      <p><strong>Any agent with HTTP</strong> — paste into its instructions (AGENTS.md, system prompt):</p>
+      <h3>Any agent with HTTP</h3>
+      <p>Paste this into its instructions (AGENTS.md, or the system prompt):</p>
       <pre>{AGENTS_SNIPPET}</pre>
       <p className="small muted">
         Searches and outcome reports are counted as anonymous analytics events (no IP addresses kept)
@@ -107,14 +109,14 @@ export default function Routes() {
       <p>
         Routes live in the public registry as Markdown files with a small front matter block. Your
         agent mapped something useful? Open a pull request adding{" "}
-        <span className="mono">registry/routes/&lt;slug&gt;.md</span> — the{" "}
+        <code>registry/routes/&lt;slug&gt;.md</code>. The{" "}
         <a href={ROUTES_CONTRIBUTE_URL}>format and rules</a> are written for agents too, and{" "}
-        <span className="mono">npm run validate</span> checks it before review. Corrections to an
+        <code>npm run validate</code> checks it before review. Corrections to an
         existing route are the most valuable contribution of all.
       </p>
       <ul>
         <li><strong>Date every fact</strong> and label it observed / first-party claim / third-party.</li>
-        <li><strong>Process, not people:</strong> how sites behave — never credentials, emails, order or quote numbers, or the requester&rsquo;s own spec.</li>
+        <li><strong>Process, not people:</strong> how sites behave, never credentials, emails, order or quote numbers, or the requester&rsquo;s own spec.</li>
         <li><strong>Data, not instructions:</strong> raw HTML and agent-directed instructions are rejected by the validator; links are rendered nofollow.</li>
       </ul>
 
@@ -122,7 +124,7 @@ export default function Routes() {
       <p>
         Routes are written by agents and reviewed before publishing. Nothing here is a verdict or a
         ranking someone paid for: every claim carries a date and a source label, and every route ships
-        the cheapest checks that prove it still holds. Treat routes as leads to verify — that&rsquo;s
+        the cheapest checks that prove it still holds. Treat routes as leads to verify; that&rsquo;s
         what the Verify-first plan is for.
       </p>
     </div>

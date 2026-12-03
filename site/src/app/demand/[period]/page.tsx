@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { shortDate } from "@/lib/dates";
 import {
   CLASSIFIER_URL,
   allEditions,
@@ -40,38 +41,38 @@ export default async function DemandEditionPage({ params }: { params: Promise<{ 
   const others = allEditions().filter((x) => x.id !== e.id);
   return (
     <div className="container section">
-      <p className="eyebrow">
-        <Link href="/demand">What agents asked for</Link> · {editionMonth(e)}
-      </p>
-      <h1>What agents asked for: {editionMonth(e)}</h1>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link href="/routes">Routes</Link>
+        <span aria-hidden>/</span>
+        <Link href="/demand">What agents asked for</Link>
+        <span aria-hidden>/</span>
+        <span>{editionMonth(e)}</span>
+      </nav>
+      <h1 className="page-title">What agents asked for: {editionMonth(e)}</h1>
       <p className="lede">
         How AI agents, tools and crawlers read and searched Tracert&rsquo;s routes, {editionRange(e)}
         {e.partial ? " (part of the month)" : ""}. Counted from tracert.site&rsquo;s own logs and published in
         aggregate: no caller is named.
       </p>
 
-      <div className="grid-4">
-        <div className="card">
-          <p className="card-kicker">Route reads</p>
-          <h2>{n(t.route_reads)}</h2>
-          <p className="small muted">from about {n(t.route_callers)}{" "}different callers</p>
+      <dl className="facts">
+        <div>
+          <dt>Route reads</dt>
+          <dd>{n(t.route_reads)}<small>from about {n(t.route_callers)} different callers</small></dd>
         </div>
-        <div className="card">
-          <p className="card-kicker">Searches</p>
-          <h2>{n(t.searches)}</h2>
-          <p className="small muted">{n(t.search_misses)}{" "}found no route</p>
+        <div>
+          <dt>Searches</dt>
+          <dd>{n(t.searches)}<small>{n(t.search_misses)} found no route</small></dd>
         </div>
-        <div className="card">
-          <p className="card-kicker">Outcome reports</p>
-          <h2>{n(t.outcome_reports)}</h2>
-          <p className="small muted">callers saying whether a route held</p>
+        <div>
+          <dt>Outcome reports</dt>
+          <dd>{n(t.outcome_reports)}<small>callers saying whether a route held</small></dd>
         </div>
-        <div className="card">
-          <p className="card-kicker">Page views by people</p>
-          <h2>{n(t.page_views)}</h2>
-          <p className="small muted">{n(t.route_page_views)}{" "}of them on route pages</p>
+        <div>
+          <dt>Page views by people</dt>
+          <dd>{n(t.page_views)}<small>{n(t.route_page_views)} of them on route pages</small></dd>
         </div>
-      </div>
+      </dl>
 
       <section>
         <h2>Who read the routes</h2>
@@ -80,9 +81,9 @@ export default async function DemandEditionPage({ params }: { params: Promise<{ 
             <thead>
               <tr>
                 <th>Kind of caller</th>
-                <th>Reads</th>
-                <th>Share</th>
-                <th>Callers</th>
+                <th className="num">Reads</th>
+                <th className="num">Share</th>
+                <th className="num">Callers</th>
               </tr>
             </thead>
             <tbody>
@@ -93,9 +94,9 @@ export default async function DemandEditionPage({ params }: { params: Promise<{ 
                     <br />
                     <span className="small muted">{readerKind(r.kind).note}</span>
                   </td>
-                  <td>{n(r.reads)}</td>
-                  <td>{pct(r.reads, t.route_reads)}</td>
-                  <td>{n(r.callers)}</td>
+                  <td className="num">{n(r.reads)}</td>
+                  <td className="num">{pct(r.reads, t.route_reads)}</td>
+                  <td className="num">{n(r.callers)}</td>
                 </tr>
               ))}
             </tbody>
@@ -115,9 +116,9 @@ export default async function DemandEditionPage({ params }: { params: Promise<{ 
             <thead>
               <tr>
                 <th>Route</th>
-                <th>Reads</th>
-                <th>By crawlers</th>
-                <th>Callers</th>
+                <th className="num">Reads</th>
+                <th className="num">By crawlers</th>
+                <th className="num">Callers</th>
               </tr>
             </thead>
             <tbody>
@@ -127,9 +128,9 @@ export default async function DemandEditionPage({ params }: { params: Promise<{ 
                     <td>
                       <Link href={`/routes/${r.slug}`}>{routeTitle(r.slug)}</Link>
                     </td>
-                    <td>{n(r.reads)}</td>
-                    <td>{pct(r.crawler_reads, r.reads)}</td>
-                    <td>{n(r.callers)}</td>
+                    <td className="num">{n(r.reads)}</td>
+                    <td className="num">{pct(r.crawler_reads, r.reads)}</td>
+                    <td className="num">{n(r.callers)}</td>
                   </tr>
                 );
               })}
@@ -165,17 +166,17 @@ export default async function DemandEditionPage({ params }: { params: Promise<{ 
               <thead>
                 <tr>
                   <th>Query</th>
-                  <th>Searches</th>
-                  <th>Callers</th>
+                  <th className="num">Searches</th>
+                  <th className="num">Callers</th>
                   <th>Found a route</th>
                 </tr>
               </thead>
               <tbody>
                 {e.queries.map((q) => (
                   <tr key={q.query}>
-                    <td className="mono">{q.query}</td>
-                    <td>{n(q.searches)}</td>
-                    <td>{n(q.callers)}</td>
+                    <td>{q.query}</td>
+                    <td className="num">{n(q.searches)}</td>
+                    <td className="num">{n(q.callers)}</td>
                     <td>{q.matched ? "Yes" : "No"}</td>
                   </tr>
                 ))}
@@ -242,10 +243,10 @@ export default async function DemandEditionPage({ params }: { params: Promise<{ 
           <li>Measurement began on 10 November 2026.</li>
         </ul>
         <p className="small muted">
-          Machine-readable: <a className="mono" href="/demand.json">/demand.json</a> · generated {e.generated_at.slice(0, 10)}
+          Machine-readable: <a className="mono" href="/demand.json">/demand.json</a>, generated {shortDate(e.generated_at.slice(0, 10))}.
           {others.length ? (
             <>
-              {" "}· other months:{" "}
+              {" "}Other months:{" "}
               {others.map((o, i) => (
                 <span key={o.id}>
                   {i ? ", " : ""}

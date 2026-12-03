@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { shortDate } from "@/lib/dates";
 
 export interface RouteRow {
   slug: string;
@@ -62,16 +63,16 @@ export function RoutesTable({ rows }: { rows: RouteRow[] }) {
 
       <div className="table-head" id="routes">
         <h2>{q.trim() ? `${shown.length} of ${rows.length} routes` : "All routes"}</h2>
-        <div className="chips" role="group" aria-label="Sort routes">
+        <div className="seg" role="group" aria-label="Sort routes">
           {SORTS.map((s) => (
-            <button key={s.id} type="button" className="chip" aria-pressed={sort === s.id} onClick={() => setSort(s.id)}>
+            <button key={s.id} type="button" aria-pressed={sort === s.id} onClick={() => setSort(s.id)}>
               {s.label}
             </button>
           ))}
         </div>
       </div>
       {shown.length === 0 ? (
-        <div className="panel">
+        <div className="notice">
           <p style={{ margin: 0 }}>
             No route matches &ldquo;{q.trim()}&rdquo; yet. <Link href="/routes#contribute">Contribute one</Link>, or browse
             the topics above.
@@ -85,7 +86,8 @@ export function RoutesTable({ rows }: { rows: RouteRow[] }) {
                 <th scope="col">Route</th>
                 <th scope="col">Type</th>
                 <th scope="col" className="num">Sites</th>
-                <th scope="col" className="num">Tool calls → checks</th>
+                <th scope="col" className="num">First run</th>
+                <th scope="col" className="num">Checks now</th>
                 <th scope="col">Last verified</th>
               </tr>
             </thead>
@@ -98,18 +100,9 @@ export function RoutesTable({ rows }: { rows: RouteRow[] }) {
                   </td>
                   <td className="type">{r.task_type}</td>
                   <td className="num">{r.sites}</td>
-                  <td className="num">
-                    {r.steps ? (
-                      <>
-                        {r.steps} → <b>{r.checks}</b>
-                      </>
-                    ) : (
-                      <>
-                        <b>{r.checks}</b> checks
-                      </>
-                    )}
-                  </td>
-                  <td className="date">{r.last_verified}</td>
+                  <td className="num">{r.steps ? `${r.steps} calls` : ""}</td>
+                  <td className="num">{r.checks} checks</td>
+                  <td className="date"><time dateTime={r.last_verified}>{shortDate(r.last_verified)}</time></td>
                 </tr>
               ))}
             </tbody>

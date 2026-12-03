@@ -10,8 +10,7 @@ export const metadata: Metadata = {
 export default function Publish() {
   return (
     <div className="container section">
-      <p className="eyebrow">For suppliers</p>
-      <h1>Publish once. Let any agent discover, invoke and inspect it.</h1>
+      <h1 className="page-title" style={{ marginTop: "2.5rem" }}>Publish once. Let any agent discover, invoke and inspect it.</h1>
       <p className="lede">
         A Tracert listing is not a company profile — it&rsquo;s a <strong>callable capability</strong>:
         one bounded promise with a clear contract and an inspectable execution trail. Agents select

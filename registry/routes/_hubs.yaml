@@ -6,6 +6,8 @@
 # A hub may carry one optional `example`: a real, dated run of the prompt the hub
 # page shows (product, run_date, note, checklist of 3–10 lines). It is evidence,
 # so it is dated and does go stale: rerun it when the routes change a lot.
+# A route in a section may carry an optional `label` (≤ 40 chars): a short name for the step,
+# used where the `why` sentence is too long, such as the launch sign on the home page.
 hubs:
   - slug: launch-a-software-product
     title: "How to launch a software product: where to list it, and in what order"
@@ -38,14 +40,19 @@ hubs:
       - heading: "The launch sequence"
         routes:
           - slug: new-site-search-indexing
+            label: "Get the site indexed"
             why: "First, make the site findable. Directories and listings point at a site search engines can already crawl, and AI search tools draw on the same indexes."
           - slug: saas-review-sites-free-listing
+            label: "Claim review-site profiles"
             why: "Claim free review-site profiles early, because verification takes days and some sites reject unreleased products."
           - slug: startup-launch-directories
+            label: "Join launch-directory queues"
             why: "Start launch-platform queues now: most free tiers mean waiting weeks or adding a backlink."
           - slug: free-ai-tool-directories
+            label: "Add AI-tool directories"
             why: "For an AI product, add AI-tool directories. A few accept submissions over an API."
           - slug: dev-tool-launch-communities
+            label: "Post in communities, last"
             why: "Communities come last, once there's something people can try. Posts there must be written by a human."
       - heading: "By product type"
         routes:

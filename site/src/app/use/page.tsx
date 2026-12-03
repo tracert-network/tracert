@@ -17,8 +17,7 @@ export default function Use() {
         with a prompt, a skill or MCP. This page is about
         the registry&rsquo;s capability router, which shares the same hosted MCP endpoint.
       </p>
-      <p className="eyebrow" style={{ marginTop: "2rem" }}>Registry · for buyers &amp; agent developers</p>
-      <h1>Connect one router instead of integrating many services.</h1>
+      <h1 className="page-title" style={{ marginTop: "2rem" }}>Connect one router instead of integrating many services.</h1>
       <p className="lede">
         The Tracert Router is a five-tool MCP server. Install it once and your agent can find an
         external service at the moment it needs one — compare real facts, take an exact quote,
@@ -102,7 +101,7 @@ submissions. Do not pay anything, and return proof of the published page."`}</pr
       <p style={{ marginTop: "2rem" }}>
         <Link className="btn btn-primary" href="/capabilities">Browse capabilities</Link>{" "}
         <Link className="btn" href="/routes">Browse routes</Link>{" "}
-        <Link className="btn mono" href="/agents">/agents</Link>
+        <Link className="btn" href="/agents">For agents</Link>
       </p>
     </div>
   );
