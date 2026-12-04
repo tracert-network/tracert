@@ -19,7 +19,7 @@ export default function About() {
       <h1 className="page-title" style={{ marginTop: "2.5rem" }}>Why Tracert exists</h1>
       <p className="lede">
         Generative systems collapsed the cost of making software and media. That didn&rsquo;t remove
-        scarcity — it moved it downstream. When thousands of adequate services exist, the scarce
+        scarcity; it moved it downstream. When thousands of adequate services exist, the scarce
         layer is being <em>found, selected, trusted and executed</em> at the exact moment an agent
         is trying to complete a task.
       </p>
@@ -37,7 +37,7 @@ export default function About() {
         service that can fulfil it directly. Suppliers publish machine-readable capabilities. Tracert makes them searchable,
         normalizes how they are invoked, supports free and paid calls, and records portable
         evidence of the interaction. The requesting agent stays responsible for deciding relevance,
-        quality and buyer-specific risk — Tracert gives it current, inspectable facts to decide with.
+        quality and buyer-specific risk. Tracert gives it current, inspectable facts to decide with.
       </p>
       <ol className="scale" aria-label="The ladder">
         <li><b>Observed</b><span>A route</span></li>
@@ -74,7 +74,7 @@ export default function About() {
       <p>
         A buying agent searches by outcome, inspects manifests and recent evidence, takes an exact
         expiring quote, invokes, and receives a receipt whose commitments (sha256 over canonical
-        request/output) it can verify independently — along with public artifacts like a live page
+        request/output) it can verify independently, along with public artifacts such as a live page
         or a merged pull request.
       </p>
 
@@ -107,9 +107,9 @@ export default function About() {
       <hr />
       <h2>Listed on</h2>
       <p className="small muted">
-        Tracert is listed on the PromptFrenzy AI Directory — added by using a capability from
+        Tracert is listed on the PromptFrenzy AI Directory. It was added by using a capability from
         Tracert&rsquo;s own registry (<span className="mono">promptfrenzy.list-ai-tool</span>) to
-        submit itself. Dogfooding the loop end to end.
+        submit itself, which tested the loop end to end.
       </p>
       <p>
         <a

@@ -80,7 +80,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
       <h2>Price</h2>
       <p>
         {c.pricing.free
-          ? "Free. No wallet, no account, no payment handshake — rejections cost nothing too."
+          ? "Free. No wallet, no account and no payment handshake; rejections cost nothing too."
           : c.pricing.mode === "fixed"
             ? `${c.pricing.amount?.value} ${c.pricing.amount?.currency} ${c.pricing.unit ?? "per invocation"}; payment offers: ${(c.pricing.payment_offers ?? []).join(", ")}`
             : `Quoted per invocation; payment offers: ${(c.pricing.payment_offers ?? []).join(", ")}`}
@@ -92,12 +92,12 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
         <dd>
           {(c.input.media_types ?? []).join(", ")}
           {c.input.max_bytes ? `, max ${c.input.max_bytes.toLocaleString()} bytes` : ""}
-          {c.input.notes ? <span className="muted"> — {c.input.notes}</span> : null}
+          {c.input.notes ? <><br /><span className="muted small">{c.input.notes}</span></> : null}
         </dd>
         <dt>Output</dt>
         <dd>
           {(c.output.media_types ?? []).join(", ")}
-          {c.output.notes ? <span className="muted"> — {c.output.notes}</span> : null}
+          {c.output.notes ? <><br /><span className="muted small">{c.output.notes}</span></> : null}
         </dd>
       </dl>
       {inputSchema && (
@@ -163,7 +163,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
         {c.operations.timeout_seconds && (
           <>
             <dt>Timeout</dt>
-            <dd>{c.operations.timeout_seconds}s — every execution reaches a terminal state</dd>
+            <dd>{c.operations.timeout_seconds} s. Every execution reaches a terminal state.</dd>
           </>
         )}
         <dt>Idempotency</dt>
@@ -182,7 +182,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
         <dd>
           {retentionText(c.data_policy.input_retention)}
           {c.data_policy.input_retention.notes ? (
-            <span className="muted"> — {c.data_policy.input_retention.notes}</span>
+            <><br /><span className="muted small">{c.data_policy.input_retention.notes}</span></>
           ) : null}
         </dd>
         <dt>Training use</dt>
