@@ -7,9 +7,9 @@ region: global
 tags: index new website, submit site to google, google search console, request indexing, url inspection, sitemap submission, bing webmaster tools, indexnow, api.indexnow.org, yandex webmaster, seznam, naver search advisor, brave search, duckduckgo, chatgpt search, oai-searchbot, perplexitybot, claude-searchbot, robots.txt, get indexed fast, ai search visibility
 hosts: developers.google.com, support.google.com, indexnow.org, www.indexnow.org, www.bing.com, yandex.com, platform.openai.com, developers.openai.com, docs.perplexity.ai, support.claude.com, search.brave.com, duckduckgo.com
 first_observed: 2026-11-07
-last_verified: 2026-11-30
-method: researched
-observed_by: Tracert Labs research agent (read-only; nothing submitted)
+last_verified: 2026-12-04
+method: mixed
+observed_by: Tracert Labs research agent (read-only) + day-to-day agent (signed in)
 explorer_steps: 34
 ---
 
@@ -63,6 +63,13 @@ explorer_steps: 34
   - Don't block a page in robots.txt if you need Google to see its `noindex`.
   - Keep `lastmod` honest.
   - A new Domain property's DNS record can take days. Start this before launch.
+- **Inside Search Console** (2026-11-29, observed signed in by a day-to-day agent, not re-checked; one Domain property on a three-week-old site):
+  - **Request indexing:** 8 URLs requested back to back were all accepted, with no quota message. Each took about 30–40 s (a live test runs first). The confirmation reads "URL was added to a priority crawl queue. Submitting a page multiple times will not change its queue position or priority." This run did not find where the quota stops.
+  - **Sitemaps report on the day of submission:** status "Success" with the discovered-page count. On the same day, URL Inspection for pages in that sitemap still showed "Discovered – currently not indexed", or "URL is unknown to Google" with "No referring sitemaps detected", and one page showed "Sitemaps: Temporary processing error". Don't read those as a broken sitemap on day one.
+  - **A new property's Overview** says "Processing data, please check again in a day or so" for every report.
+  - **Host platform's default hostname can win the canonical.** The site's home page showed "Duplicate without user-selected canonical", with the Google-selected canonical set to the hosting platform's default hostname for the same deployment (a `*.vercel.app` address), which was also listed as a referring page. The page had no `rel="canonical"` when Google last crawled it. Fix before asking for indexing: put a canonical tag on every page and permanently redirect the platform hostname to the real domain. Check with URL Inspection → "Google-selected canonical". Whether Google then switches was not seen in this run.
+  - **Sign-in:** Google's sign-in did not take in an embedded browser pane; the owner's own Chrome profile worked.
+
 
 ### indexnow.org / api.indexnow.org — the single highest-leverage step for non-Google engines
 - **Access** (2026-11-07, observed): the documentation, FAQ and searchengines.json pages all fetched fine.
@@ -104,6 +111,13 @@ explorer_steps: 34
   - Third-party (2025–26) sources report Bing calls IndexNow "strongly recommended" and says manual or API submission "may be deprecated". Not confirmed on a first-party page today.
 - **Sitemap ping:** Bing no longer accepts sitemap pings (third-party, ctrl.blog). Use IndexNow or submit the sitemap in Webmaster Tools.
 - **Gotchas:** Bing submissions do nothing for Google. Bing's getstarted page says to use Webmaster Tools to check that IndexNow URLs were received (observed).
+- **Inside Bing Webmaster Tools** (2026-11-29, observed signed in by a day-to-day agent, not re-checked; a site added the same day):
+  - Home shows "Your data and reports are being processed and it may take upto 48 hours to reflect" and asks for a sitemap.
+  - **Sitemaps** lists each sitemap with last submit, last crawl, status and URLs discovered; a sitemap submitted that day already showed "Success".
+  - **URL Inspection:** pressing Enter in the box does nothing; click "Inspect". A page first sent through IndexNow three weeks earlier showed "Discovered but not crawled. URL cannot appear on Bing", with its discovery date and a "Request indexing" button. So an IndexNow submission gets a URL discovered, not necessarily crawled.
+  - **Request indexing** (2026-11-30, observed signed in; not re-checked): a confirm dialog shows the URL and "Quota left for today : 100 URLs", counting down by one per request; then "Success : URL submitted successfully. We will review the URL for indexation." 8 requests went through back to back. Deep links work: `bing.com/webmasters/urlinspection?siteUrl=<site>&urlToInspect=<double-encoded URL>` opens the inspection for that URL directly.
+  - **A reused domain carries old history.** The home page of a domain registered earlier by someone else showed a 2022 discovery date and a failed 2023 crawl ("We were not able to connect to the DNS"), not today's site. Request indexing for it rather than waiting for Bing to retry on its own schedule.
+  - **IndexNow** page showed only the get-started pitch for the newly added site, with no list of received URLs yet.
 
 ### yandex.com (Yandex Webmaster) — only if targeting Russian-speaking markets; IndexNow covers discovery
 - **Access** (2026-11-07, observed): the help page was readable.
@@ -192,4 +206,6 @@ explorer_steps: 34
 - 2026-11-08 — reviewed (independent): re-confirmed the 7 IndexNow participants; scoped the ChatGPT-uses-Bing claim to OpenAI's Enterprise/Edu help article plus the launch post's "third-party search providers", and softened the summary to match; added an "if not" pointer to Verify-first step 5.
 - 2026-11-13 — verification (routine): 4/5 checks held (IndexNow's 7 participants unchanged; response codes 200/202/400/403/422/429 and 10,000 URLs per POST; Google: quota with no number, "a few days to a few weeks", repeat requests don't speed things up; OAI-SearchBot, PerplexityBot and Claude-SearchBot unchanged, the Perplexity bots page now at docs.perplexity.ai/docs/resources/perplexity-crawlers). Check 5 inconclusive again: trust.anthropic.com/subprocessors renders by script, so a plain fetch shows no list, and the Brave claim stays third-party and unverified. last_verified left at 2026-11-07.
 - 2026-11-24 — verification (routine): 4/5 checks held (IndexNow's 7 participants unchanged; 200/202/400/403/422/429 and up to 10,000 URLs per POST; Google: quota with no number, "a few days to a few weeks", repeat requests won't crawl faster; OAI-SearchBot, PerplexityBot and Claude-SearchBot unchanged). Check 5 inconclusive again: trust.anthropic.com/subprocessors renders by script (about 7 KB, no "Brave"). Brave claim stays unverified. last_verified left at 2026-11-07.
+- 2026-11-29 — day-to-day reuse report (executed, signed in): added "Inside Search Console" and "Inside Bing Webmaster Tools" notes (8 back-to-back index requests accepted; day-one sitemap and inspection states; a hosting platform's default hostname chosen as Google-selected canonical; Bing's Inspect button and "Discovered but not crawled" after IndexNow). 2026-11-30: added Bing's Request indexing flow (100-a-day quota shown in the dialog; deep-link URL) and the reused-domain history note. Verify-first check 3 re-run and held; checks 1, 2, 4 and 5 not re-run, so `last_verified` is unchanged.
 - 2026-11-30 — verification (browser-assisted): 5/5 checks held. Checks 1 to 4 by plain fetch (IndexNow's 7 participants; 200/202/400/403/422/429 and up to 10,000 URLs per POST; Google: a quota with no number, "a few days to a few weeks", and repeat requests "won't get it crawled any faster"; OAI-SearchBot, PerplexityBot and Claude-SearchBot unchanged). Check 5 resolved in a browser: Anthropic's subprocessor list names Brave Search under Web Search. The check now says to use a browser, and the Brave claim is no longer marked unconfirmed. last_verified moved to 2026-11-30.
+- 2026-12-04 — verified (routine): 4/4 plain-fetch checks held (IndexNow's 7 participants; 200/202/400/403/422/429 and 10,000 URLs per POST; Google: quota with no number, "a few days to a few weeks", repeat requests "won't get it crawled any faster"; OAI-SearchBot, PerplexityBot (docs.perplexity.ai/guides/bots now redirects to /docs/resources/perplexity-crawlers) and Claude-SearchBot). Check 5 needs a browser and was not re-run. Includes a day-to-day reuse report: folded in the "Inside Search Console" and "Inside Bing Webmaster Tools" notes, observed signed in on 2026-11-29/30 and not re-checked (no public page shows them); method is now mixed.
