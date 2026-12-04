@@ -7,7 +7,7 @@ region: global
 tags: mcp, mcp server, remote mcp, bots, crawlers, probes, mcp registry, mcp directory, grader, trust score, health check, census, agent traffic, user agent, clientInfo, tools/list, opt out, robots.txt, claim listing, owner verification, well-known, glama claim, owners.json
 hosts: registry.modelcontextprotocol.io, glama.ai, protogrid.dev, verifymcp.io, sealkeeper.run, toolvet.app, alalanet.com, brick.blue, wellknown.network, mcpwell.com, lookupd.com, agenttoolindex.com, agentprobe.org, addrbook.com, agentrecord.llpro.ai, mcpcheckup.com
 first_observed: 2026-11-17
-last_verified: 2026-11-30
+last_verified: 2026-12-04
 method: mixed
 observed_by: "Tracert Labs research agent (read-only) + day-to-day agent (signed in; one server's own request logs)"
 explorer_steps: 48
@@ -96,3 +96,4 @@ Labels: **seen in own logs** = one public, no-auth, read-only remote MCP server'
 - 2026-11-17 — created as a day-to-day draft from one server's request logs (8–17 Nov 2026) plus public pages of 67 operator sites. Visit counts are not published; only self-identifying operators are listed.
 - 2026-11-19 — added claim details from claiming one server's listings on Glama, protogrid, SealKeeper and VerifyMCP (observed signed in), plus ToolVet's paid verification.
 - 2026-11-30 — built from a day-to-day draft: re-checked registry API, protogrid, VerifyMCP, SealKeeper, ToolVet, alalanet, brick.blue, wellknown.network, MCPwell, lookupd, agenttoolindex and agentprobe public pages (read-only). Updated protogrid and MCPwell counts and ToolVet prices; SealKeeper /claim no longer renders text to a plain fetch; signed-in claim steps kept with their 2026-11-19 label. Removed the source server's identity and personal GitHub handles.
+- 2026-12-04 — verified (routine): 4/4 fetchable checks held (check 5 is your own logs). Registry v0.1 returned 5 servers, all with `remotes`; VerifyMCP owners.json and protogrid "Claim your servers" pages present; lookupd still says disallow lookupd-crawler in robots.txt; ToolVet Verified owner $19.00 / 365 days, Featured $15.00 / 7 days. Prompted by one "failed" GA outcome report with no note.
