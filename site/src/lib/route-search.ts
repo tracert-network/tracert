@@ -16,7 +16,7 @@ export interface SearchableRoute {
 export interface RouteHit<R extends SearchableRoute = SearchableRoute> {
   route: R;
   score: number;
-  /** Share of the query's weight matched in intent/tags/hosts/title/type/region (0–1). */
+  /** Share of the query's topic weight (QUALIFIERS left out) matched in intent/tags/hosts/title/type/region (0–1). */
   coverage: number;
   matched: string[];
 }
@@ -28,6 +28,25 @@ const STOP = new Set(
     // happens to use ("options", "compare") would count as a missing topic.
     "what who when should would could will there into about using use way ways compare comparing comparison options option online guide tips help steps good top " +
     "so do does did has have had like other around ready after set up"
+  ).split(" "),
+);
+
+/**
+ * Words that say where the task is, or what kind of ask it is, but not what it
+ * is about. Unrelated tasks share them ("hire a plumber quote uk", "laser
+ * cutting quote uk"), and word rarity can't tell them from topics: among a few
+ * dozen routes, four UK quote routes make "quote" and "uk" look rare, and each
+ * new route that doesn't use them makes them look rarer. They still rank the
+ * routes that match the topic, but they never count toward coverage, so a route
+ * that shares only these with the query is not a match (tested). Compared after
+ * stemming, so "quotes" and "prices" are covered.
+ */
+export const QUALIFIERS = new Set(
+  (
+    // where
+    "uk gb britain british england us usa eu europe " +
+    // what kind of ask
+    "quote quotation price pricing cost fee hire hiring buy order service provider supplier company free paid"
   ).split(" "),
 );
 
@@ -79,10 +98,13 @@ export function buildIndex<R extends SearchableRoute>(routes: R[]): RouteIndex<R
 
 /**
  * How much a query word says about the task: ln((N+1)/(df+1)), where df is the
- * number of routes whose fields contain it. "free" or "uk" (in many routes)
- * weigh little; "laser" weighs a lot. A word no route uses ("dentist") weighs
- * most of all: it names something we don't cover, so routes that share only
- * the generic words with the query don't count as matches.
+ * number of routes whose fields contain it. "publish" (in a third of the
+ * routes) weighs little; "laser" weighs a lot. A word no route uses ("dentist") weighs most of
+ * all: it names something we don't cover, so routes that share only the
+ * generic words with the query don't count as matches. A known word's weight
+ * creeps toward an unknown word's as routes are added (ln(N+1) - ln(df+1) vs
+ * ln(N+1)), which is why QUALIFIERS are left out of coverage rather than
+ * trusted to weigh little.
  */
 function weight<R extends SearchableRoute>(index: RouteIndex<R>, word: string): { w: number; known: boolean } {
   const cached = index.weights.get(word);
@@ -104,7 +126,9 @@ export const EXAMPLE_ROUTE_QUERIES = [
 
 /**
  * A route is a match only if it covers at least this share of the query's
- * weight in its own fields. Words no route uses count once in total, however
+ * topic weight in its own fields. Topic words are the query's words that aren't
+ * QUALIFIERS (or all of them, if every word is one: "uk quotes"). Words no
+ * route uses count once in total, however
  * many there are: one of them ("dentist") is usually the missing topic, while
  * many of them ("100mm", "london", "delivery") usually mean a wordy query.
  */
@@ -116,7 +140,7 @@ export const MIN_COVERAGE = 0.5;
  * - it matches nothing in intent/tags/hosts/title/type/region (body-only hits are noise),
  * - its weighted coverage is under MIN_COVERAGE (it matched only the generic words), or
  * - it scores under 30% of the best match.
- * Body matches add to the score but never to coverage.
+ * Body matches and QUALIFIERS add to the score but never to coverage.
  */
 export function rankRoutes<R extends SearchableRoute>(
   index: RouteIndex<R>,
@@ -125,7 +149,8 @@ export function rankRoutes<R extends SearchableRoute>(
 ): { hits: RouteHit<R>[]; dropped_weak: number; weak: RouteHit<R>[] } {
   const q = [...new Set(tokens(query))];
   if (!q.length) return { hits: [], dropped_weak: 0, weak: [] };
-  const w = new Map(q.map((t) => [t, weight(index, t)]));
+  const topic = q.some((t) => !QUALIFIERS.has(t)) ? q.filter((t) => !QUALIFIERS.has(t)) : q;
+  const w = new Map(topic.map((t) => [t, weight(index, t)]));
   const known = [...w.values()].filter((x) => x.known);
   const unknown = [...w.values()].filter((x) => !x.known);
   const total = known.reduce((a, x) => a + x.w, 0) + (unknown.length ? Math.max(...unknown.map((x) => x.w)) : 0);

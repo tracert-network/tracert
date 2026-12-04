@@ -1,5 +1,7 @@
-// Route search tests for src/lib/route-search.ts, run against the committed
-// route snapshot (src/generated/routes.json). Run: npm test (Node strips the TS types).
+// Route search tests for src/lib/route-search.ts, run against the route snapshot
+// (src/generated/routes.json). Run: npm test (Node strips the TS types). npm test
+// rebuilds the snapshot from registry/routes first (pretest), so these see the
+// routes the site will ship, not a committed copy that may be behind.
 // The "no match" cases are real lookups from Robin's agents (2026-11-09/10) that the
 // old search answered with unrelated routes. If a route covering one of them is
 // added later, move that case to the "finds its route" list.
@@ -37,6 +39,44 @@ test("queries that share only generic words with a route find no match", () => {
     const r = rankRoutes(INDEX, q);
     assert.deepEqual(r.hits.map((h) => h.route.slug), [], q);
     assert.ok(r.hits.length === 0 && r.dropped_weak >= 0, q);
+  }
+});
+
+test("qualifier words never carry a match, however many routes there are", () => {
+  // Word weights grow with the number of routes that don't use the word. Until
+  // 2026-12-04, "quote" + "uk" reached half of "hire a plumber quote uk" once the
+  // 29th route (which uses neither) landed, and three UK quote routes matched.
+  // Pad three quote routes with unrelated ones, as new routes do.
+  const quoteRoute = (slug, what) => ({
+    slug,
+    title: `UK ${what} quotes`,
+    intent: `Get ${what} prices delivered in the UK`,
+    tags: [what, "quote", "uk"],
+    hosts: [`${slug}.example`],
+    task_type: "quote-gathering",
+    region: "GB",
+    body: "",
+  });
+  const quoteRoutes = [quoteRoute("laser", "laser cutting"), quoteRoute("pcb", "pcb fabrication"), quoteRoute("print", "3d printing")];
+  for (const pad of [0, 12, 30, 100, 1000]) {
+    const other = Array.from({ length: pad }, (_, i) => ({
+      slug: `other${i}`,
+      title: `Directories for topic${i}`,
+      intent: `List a thing${i} in directories`,
+      tags: [`tag${i}`],
+      hosts: [`other${i}.example`],
+      task_type: "research",
+      region: "global",
+      body: "",
+    }));
+    const idx = buildIndex([...quoteRoutes, ...other]);
+    const found = (q) => rankRoutes(idx, q).hits.map((h) => h.route.slug);
+    for (const q of ["hire a plumber quote uk", "dentist prices uk", "plumber quotes and prices in the uk"]) {
+      assert.deepEqual(found(q), [], `${q} (with ${pad} other routes)`);
+    }
+    assert.deepEqual(found("laser cutting quote uk"), ["laser"], `with ${pad} other routes`);
+    // A query of only qualifiers is about them, so the quote routes still match.
+    assert.deepEqual(found("uk quotes").sort(), ["laser", "pcb", "print"], `with ${pad} other routes`);
   }
 });
 
