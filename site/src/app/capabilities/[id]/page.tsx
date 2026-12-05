@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allCapabilities, getCapability } from "@/lib/registry";
 
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!cap) return {};
   const c = cap.manifest.capability;
   return {
-    title: `${c.id} — ${c.pricing.free ? "free" : "pay-per-use"} capability`,
+    title: `${c.id}: ${c.pricing.free ? "free" : "pay-per-use"} capability`,
     description: c.promise,
     alternates: { canonical: `/capabilities/${c.id}`, types: { "application/json": `/capabilities/${c.id}/manifest.json` } },
   };
@@ -51,21 +52,22 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
 
   return (
     <div className="container section">
-      <p className="eyebrow">
-        {manifest.provider.name} · {manifest.service.name ?? manifest.service.id}
-      </p>
-      <h1>{c.promise}</h1>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link href="/capabilities">Capabilities</Link>
+        <span aria-hidden>/</span>
+        <span>{manifest.provider.name}, {manifest.service.name ?? manifest.service.id}</span>
+      </nav>
+      <h1 className="page-title">{c.promise}</h1>
       <p>
-        <span className="pill mono">{c.id}</span>{" "}
-        <span className="pill mono">v{c.version}</span>{" "}
-        <span className={`pill pill-${c.status === "active" ? "active" : "draft"}`}>{c.status}</span>{" "}
-        {c.pricing.free && <span className="pill pill-free">free — no wallet</span>}
+        <code>{c.id}</code> version {c.version}.{" "}
+        <span className={`pill pill-${c.status === "active" ? "active" : "draft"}`}>{c.status === "active" ? "Active" : c.status}</span>
+        {c.pricing.free && <>, <span className="pill pill-free">free, no wallet</span></>}.
       </p>
       {c.description && <p className="lede small">{c.description}</p>}
 
-      <p className="small mono">
-        machine contract: <a href={`/capabilities/${c.id}/manifest.json`}>manifest.json</a> ·
-        manifest_hash <span className="muted">{manifestHash.slice(0, 23)}…</span>
+      <p className="small">
+        Machine contract: <a href={`/capabilities/${c.id}/manifest.json`}>manifest.json</a>. Manifest hash{" "}
+        <code>{manifestHash.slice(0, 23)}…</code>
       </p>
 
       {c.excludes && (
@@ -78,10 +80,10 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
       <h2>Price</h2>
       <p>
         {c.pricing.free
-          ? "Free. No wallet, no account, no payment handshake — rejections cost nothing too."
+          ? "Free. No wallet, no account and no payment handshake; rejections cost nothing too."
           : c.pricing.mode === "fixed"
-            ? `${c.pricing.amount?.value} ${c.pricing.amount?.currency} ${c.pricing.unit ?? "per invocation"} · offers: ${(c.pricing.payment_offers ?? []).join(", ")}`
-            : `Quoted per invocation · offers: ${(c.pricing.payment_offers ?? []).join(", ")}`}
+            ? `${c.pricing.amount?.value} ${c.pricing.amount?.currency} ${c.pricing.unit ?? "per invocation"}; payment offers: ${(c.pricing.payment_offers ?? []).join(", ")}`
+            : `Quoted per invocation; payment offers: ${(c.pricing.payment_offers ?? []).join(", ")}`}
       </p>
 
       <h2>Contract</h2>
@@ -89,13 +91,13 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
         <dt>Input</dt>
         <dd>
           {(c.input.media_types ?? []).join(", ")}
-          {c.input.max_bytes ? ` · max ${c.input.max_bytes.toLocaleString()} bytes` : ""}
-          {c.input.notes ? <span className="muted"> — {c.input.notes}</span> : null}
+          {c.input.max_bytes ? `, max ${c.input.max_bytes.toLocaleString()} bytes` : ""}
+          {c.input.notes ? <><br /><span className="muted small">{c.input.notes}</span></> : null}
         </dd>
         <dt>Output</dt>
         <dd>
           {(c.output.media_types ?? []).join(", ")}
-          {c.output.notes ? <span className="muted"> — {c.output.notes}</span> : null}
+          {c.output.notes ? <><br /><span className="muted small">{c.output.notes}</span></> : null}
         </dd>
       </dl>
       {inputSchema && (
@@ -137,11 +139,11 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
       <ul>
         {c.interfaces.map((i, idx) => (
           <li key={idx}>
-            <span className="mono">{i.type}</span>
-            {i.endpoint && <> — <span className="mono small">{i.endpoint}</span></>}
-            {i.docs_url && <> · <a href={i.docs_url}>docs</a></>}
-            {i.openapi_url && <> · <a href={i.openapi_url}>OpenAPI</a></>}
-            {i.agent_card && <> · <a href={i.agent_card}>Agent Card</a></>}
+            <code>{i.type}</code>
+            {i.endpoint && <>: <code>{i.endpoint}</code></>}
+            {i.docs_url && <>, <a href={i.docs_url}>docs</a></>}
+            {i.openapi_url && <>, <a href={i.openapi_url}>OpenAPI</a></>}
+            {i.agent_card && <>, <a href={i.agent_card}>Agent Card</a></>}
             {i.notes && <div className="small muted">{i.notes}</div>}
           </li>
         ))}
@@ -154,14 +156,14 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
             <dt>Expected latency</dt>
             <dd>
               p50 {c.operations.expected_latency_seconds.p50}s
-              {c.operations.expected_latency_seconds.p95 ? ` · p95 ${c.operations.expected_latency_seconds.p95}s` : ""}
+              {c.operations.expected_latency_seconds.p95 ? `, p95 ${c.operations.expected_latency_seconds.p95}s` : ""}
             </dd>
           </>
         )}
         {c.operations.timeout_seconds && (
           <>
             <dt>Timeout</dt>
-            <dd>{c.operations.timeout_seconds}s — every execution reaches a terminal state</dd>
+            <dd>{c.operations.timeout_seconds} s. Every execution reaches a terminal state.</dd>
           </>
         )}
         <dt>Idempotency</dt>
@@ -180,7 +182,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
         <dd>
           {retentionText(c.data_policy.input_retention)}
           {c.data_policy.input_retention.notes ? (
-            <span className="muted"> — {c.data_policy.input_retention.notes}</span>
+            <><br /><span className="muted small">{c.data_policy.input_retention.notes}</span></>
           ) : null}
         </dd>
         <dt>Training use</dt>
@@ -215,17 +217,17 @@ export default async function CapabilityPage({ params }: { params: Promise<{ id:
       <p>
         Integration: <strong>{c.provenance.integration_status.replace("_", " ")}</strong>
         {c.provenance.adapter_operator && (
-          <> · adapter operated by <span className="mono">{c.provenance.adapter_operator}</span></>
+          <>, adapter operated by <code>{c.provenance.adapter_operator}</code></>
         )}
       </p>
       {c.provenance.notes && <p className="small muted">{c.provenance.notes}</p>}
 
-      <hr className="route" />
+      <hr />
       <p className="small muted">
-        This page is generated from the capability&rsquo;s TRACE Manifest — no hand-written
-        marketing. Verify the contract yourself:{" "}
-        <a className="mono" href={`/capabilities/${c.id}/manifest.json`}>manifest.json</a> ·{" "}
-        <a className="mono" href="/schemas/manifest/v0.1">schema</a>
+        This page is generated from the capability&rsquo;s TRACE Manifest, with no hand-written
+        marketing. Verify the contract yourself against the{" "}
+        <a href={`/capabilities/${c.id}/manifest.json`}>manifest</a> and the{" "}
+        <a href="/schemas/manifest/v0.1">schema</a>.
       </p>
     </div>
   );

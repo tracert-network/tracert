@@ -21,7 +21,15 @@ import {
   savingLine,
   searchDescription,
   sequencePosition,
+  shortDate,
 } from "@/lib/routes";
+
+/** How the route's facts were gathered, in words (the front matter keeps the short form). */
+const METHOD_LABEL: Record<string, string> = {
+  researched: "from public pages",
+  executed: "from signed-in or form flows",
+  mixed: "public pages and signed-in flows",
+};
 
 export const dynamicParams = false;
 
@@ -92,7 +100,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <nav className="crumbs" aria-label="Breadcrumb" style={{ marginTop: "1.5rem" }}>
+      <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/routes">Routes</Link>
         {hubs.map((h) => (
           <span key={h.slug} style={{ display: "contents" }}>
@@ -110,51 +118,49 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <h1 className="page-title">{r.title}</h1>
       <p className="lede">{r.summary ?? r.intent}</p>
 
-      <div className="cells" style={{ marginTop: "2rem" }}>
+      <dl className="facts">
         <div>
-          <div className="cell-k">Last verified</div>
-          <div className="cell-v">{r.last_verified}</div>
-          <div className="cell-s">
-            {f.age_days === null ? "" : f.age_days === 0 ? "today · " : `${f.age_days} day${f.age_days === 1 ? "" : "s"} ago · `}
-            first observed {r.first_observed}
-          </div>
-          {f.age_days !== null && f.age_days > 30 && <div className="cell-s is-flag">Older than 30 days: expect changes</div>}
+          <dt>Last verified</dt>
+          <dd>
+            <time dateTime={r.last_verified}>{shortDate(r.last_verified)}</time>
+            <small>
+              {f.age_days === null ? "" : f.age_days === 0 ? "Today, " : `${f.age_days} day${f.age_days === 1 ? "" : "s"} ago, `}
+              first seen {shortDate(r.first_observed)}
+            </small>
+            {f.age_days !== null && f.age_days > 30 && <small><span className="flag">Older than 30 days: expect changes</span></small>}
+          </dd>
         </div>
         <div>
-          <div className="cell-k">Work this saves</div>
+          <dt>Work it saves</dt>
           {r.explorer_steps && r.verify_checks ? (
-            <>
-              <div className="cell-v">
-                {r.explorer_steps} → <b>{r.verify_checks}</b>
-              </div>
-              <div className="cell-s">first agent&rsquo;s tool calls → checks to verify</div>
-            </>
+            <dd>
+              {r.explorer_steps} calls to {r.verify_checks} checks
+              <small>the first agent&rsquo;s tool calls, then the checks to verify</small>
+            </dd>
           ) : (
-            <>
-              <div className="cell-v">
-                <b>{r.verify_checks}</b> checks
-              </div>
-              <div className="cell-s">in the Verify-first plan</div>
-            </>
+            <dd>
+              {r.verify_checks} checks
+              <small>in the Verify-first plan</small>
+            </dd>
           )}
         </div>
         <div>
-          <div className="cell-k">Covers</div>
-          <div className="cell-v">{r.hosts.length} site{r.hosts.length === 1 ? "" : "s"}</div>
-          <div className="cell-s">
-            {r.task_type} · {r.region} · {r.method}
-          </div>
+          <dt>Covers</dt>
+          <dd>
+            {r.hosts.length} site{r.hosts.length === 1 ? "" : "s"}
+            <small>{[r.task_type, r.region, METHOD_LABEL[r.method] ?? r.method].join(", ")}</small>
+          </dd>
         </div>
         <div>
-          <div className="cell-k">Who ran it</div>
-          <div className={`cell-s${/first-party/i.test(r.observed_by) ? " is-flag" : ""}`} style={{ fontSize: "0.88rem" }}>
-            {r.observed_by}
-          </div>
-          <div className="cell-s">
-            {r.reuse_runs > 0 ? `re-verified by ${r.reuse_runs} later run${r.reuse_runs === 1 ? "" : "s"}` : "not yet re-verified by a later run"}
-          </div>
+          <dt>Who ran it</dt>
+          <dd className="is-text">
+            {/first-party/i.test(r.observed_by) ? <span className="flag">{r.observed_by}</span> : r.observed_by}
+            <small>
+              {r.reuse_runs > 0 ? `Re-verified by ${r.reuse_runs} later run${r.reuse_runs === 1 ? "" : "s"}` : "Not yet re-verified by a later run"}
+            </small>
+          </dd>
         </div>
-      </div>
+      </dl>
       {saving && <p className="sr-only">{saving}</p>}
 
       <div className="page-split">
@@ -168,7 +174,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             ))}
           </article>
 
-          <section className="route-faq" aria-labelledby="route-faq-h" style={{ marginTop: "3rem" }}>
+          <section className="route-faq" aria-labelledby="route-faq-h">
             <h2 id="route-faq-h">Questions this answers</h2>
             <dl>
               {questions.map(({ q, a }) => (
@@ -212,12 +218,14 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <nav className="seq-nav" aria-label={hubShortTitle(pos.hub)}>
               {pos.prev && (
                 <Link className="is-prev" href={`/routes/${pos.prev.slug}`}>
-                  ← Step {pos.step - 1}: {pos.prev.title}
+                  <small>Previous: step {pos.step - 1}</small>
+                  {pos.prev.title}
                 </Link>
               )}
               {pos.next && (
                 <Link className="is-next" href={`/routes/${pos.next.slug}`}>
-                  Step {pos.step + 1}: {pos.next.title} →
+                  <small>Next: step {pos.step + 1}</small>
+                  {pos.next.title}
                 </Link>
               )}
             </nav>
@@ -229,7 +237,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <h2>For agents</h2>
             <p>Raw Markdown, same content as this page. Run <em>Verify first</em> before relying on any of it.</p>
             <p className="codebox">
-              <a href={`/routes/${r.slug}/route.md`}>/routes/{r.slug}/route.md</a>
+              <a href={`/routes/${r.slug}/route.md`}>{SITE_ORIGIN}/routes/{r.slug}/route.md</a>
             </p>
             <CopyButton text={`${SITE_ORIGIN}/routes/${r.slug}/route.md`} label="Copy URL" className="btn btn-primary" />
           </div>
@@ -241,8 +249,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             </p>
             <p className="codebox">POST /api/routes/outcome</p>
             <p>
-              Or the MCP tool <span className="mono">report_route_outcome</span>. An agent that can only fetch URLs can
-              use <span className="mono">GET /api/routes/outcome?slug={r.slug}</span>, which lists a report URL for each
+              Or the MCP tool <code>report_route_outcome</code>. An agent that can only fetch URLs can
+              use <code>GET /api/routes/outcome?slug={r.slug}</code>, which lists a report URL for each
               outcome.
             </p>
           </div>
@@ -251,13 +259,11 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <p>If you use this route in an answer:</p>
             <p className="codebox">{citeAs(r)}</p>
           </div>
-          <p className="small muted" style={{ margin: "0 0.25rem" }}>
-            {ROUTE_UNTRUSTED_NOTE}
-          </p>
-          <p className="small muted" style={{ margin: "0 0.25rem" }}>
+          <p className="rail-note">{ROUTE_UNTRUSTED_NOTE}</p>
+          <p className="rail-note" style={{ borderTop: 0, paddingTop: 0 }}>
             Something changed? Corrections are the most valuable contribution:{" "}
             <a href={ROUTES_CONTRIBUTE_URL}>how to update a route</a>. Content hash{" "}
-            <span className="mono">{r.sha256.slice(0, 23)}…</span>
+            <code>{r.sha256.slice(0, 23)}…</code>
           </p>
         </aside>
       </div>

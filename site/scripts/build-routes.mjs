@@ -75,7 +75,7 @@ if (hubsFile && existsSync(hubsFile)) {
     intro: h.intro.trim(),
     sections: (h.sections ?? []).map((s) => ({
       heading: s.heading,
-      routes: (s.routes ?? []).filter((r) => known.has(r.slug)).map((r) => ({ slug: r.slug, why: r.why })),
+      routes: (s.routes ?? []).filter((r) => known.has(r.slug)).map((r) => ({ slug: r.slug, why: r.why, ...(r.label ? { label: r.label.trim() } : {}) })),
     })),
     // Optional: one real run of the hub's prompt, abridged (validated in the registry).
     ...(h.example

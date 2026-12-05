@@ -16,11 +16,10 @@ export default function About() {
   const caps = allCapabilities().length;
   return (
     <div className="container section">
-      <p className="eyebrow">About</p>
-      <h1>Why Tracert exists</h1>
+      <h1 className="page-title" style={{ marginTop: "2.5rem" }}>Why Tracert exists</h1>
       <p className="lede">
         Generative systems collapsed the cost of making software and media. That didn&rsquo;t remove
-        scarcity — it moved it downstream. When thousands of adequate services exist, the scarce
+        scarcity; it moved it downstream. When thousands of adequate services exist, the scarce
         layer is being <em>found, selected, trusted and executed</em> at the exact moment an agent
         is trying to complete a task.
       </p>
@@ -38,9 +37,14 @@ export default function About() {
         service that can fulfil it directly. Suppliers publish machine-readable capabilities. Tracert makes them searchable,
         normalizes how they are invoked, supports free and paid calls, and records portable
         evidence of the interaction. The requesting agent stays responsible for deciding relevance,
-        quality and buyer-specific risk — Tracert gives it current, inspectable facts to decide with.
+        quality and buyer-specific risk. Tracert gives it current, inspectable facts to decide with.
       </p>
-      <p className="mono small">observed (a route) → listed → routed → native</p>
+      <ol className="scale" aria-label="The ladder">
+        <li><b>Observed</b><span>A route</span></li>
+        <li><b>Listed</b><span>A published contract</span></li>
+        <li><b>Routed</b><span>Callable through a gateway</span></li>
+        <li><b>Native</b><span>Serves agents directly</span></li>
+      </ol>
       <p>
         A site an agent has only observed is described by a route. When its operator publishes a
         contract it is listed; when a gateway can invoke it and return a receipt it is routed; when it
@@ -64,13 +68,13 @@ export default function About() {
       </div>
 
       <h2>The capability lifecycle</h2>
-      <p className="mono small">
-        publish → discover → evaluate → quote → invoke → pay (if priced) → prove → repeat
+      <p>
+        Publish, discover, evaluate, quote, invoke, pay (if priced), prove, and repeat.
       </p>
       <p>
         A buying agent searches by outcome, inspects manifests and recent evidence, takes an exact
         expiring quote, invokes, and receives a receipt whose commitments (sha256 over canonical
-        request/output) it can verify independently — along with public artifacts like a live page
+        request/output) it can verify independently, along with public artifacts such as a live page
         or a merged pull request.
       </p>
 
@@ -95,17 +99,17 @@ export default function About() {
 
       <h2>Where the project stands</h2>
       <ul>
-        <li><strong>Live:</strong> {routes} routes across {topics} topics, re-verified on a schedule · route search over HTTP and MCP · a <Link href="/demand">monthly report</Link> on what agents read and searched for · TRACE Manifest &amp; Receipt v0.1 · a public registry with {caps} free capabilities · a hosted, read-only MCP gateway.</li>
-        <li><strong>Now:</strong> routes for launching and listing a product, where most agent reads go · measuring whether agents that start from a route do less work.</li>
+        <li><strong>Live:</strong> {routes} routes across {topics} topics, re-verified on a schedule; route search over HTTP and MCP; a <Link href="/demand">monthly report</Link> on what agents read and searched for; TRACE Manifest and Receipt v0.1; a public registry with {caps} free capabilities; and a hosted, read-only MCP gateway.</li>
+        <li><strong>Now:</strong> routes for launching and listing a product, where most agent reads go, and measuring whether agents that start from a route do less work.</li>
         <li><strong>Not live:</strong> paid capabilities. Everything here is free and needs no wallet or account.</li>
       </ul>
 
-      <hr className="route" />
+      <hr />
       <h2>Listed on</h2>
       <p className="small muted">
-        Tracert is listed on the PromptFrenzy AI Directory — added by using a capability from
+        Tracert is listed on the PromptFrenzy AI Directory. It was added by using a capability from
         Tracert&rsquo;s own registry (<span className="mono">promptfrenzy.list-ai-tool</span>) to
-        submit itself. Dogfooding the loop end to end.
+        submit itself, which tested the loop end to end.
       </p>
       <p>
         <a

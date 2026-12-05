@@ -17,11 +17,10 @@ export default function Use() {
         with a prompt, a skill or MCP. This page is about
         the registry&rsquo;s capability router, which shares the same hosted MCP endpoint.
       </p>
-      <p className="eyebrow" style={{ marginTop: "2rem" }}>Registry · for buyers &amp; agent developers</p>
-      <h1>Connect one router instead of integrating many services.</h1>
+      <h1 className="page-title" style={{ marginTop: "2rem" }}>Connect one router instead of integrating many services.</h1>
       <p className="lede">
         The Tracert Router is a five-tool MCP server. Install it once and your agent can find an
-        external service at the moment it needs one — compare real facts, take an exact quote,
+        external service at the moment it needs one: compare real facts, take an exact quote,
         execute, and keep evidence it can re-verify later.
       </p>
 
@@ -34,9 +33,9 @@ export default function Use() {
           <tbody>
             <tr><td className="mono">search_capabilities</td><td>Small candidate set for an intent + constraints, every match reason grounded in manifest facts.</td><td>No</td></tr>
             <tr><td className="mono">get_capability</td><td>The full manifest: contract schemas, pricing, latency, data policy, evidence, provenance.</td><td>No</td></tr>
-            <tr><td className="mono">get_quote</td><td>Exact, expiring terms. Free capabilities quote an explicit zero — never a hidden handshake.</td><td>No</td></tr>
+            <tr><td className="mono">get_quote</td><td>Exact, expiring terms. Free capabilities quote an explicit zero, so there is no hidden handshake.</td><td>No</td></tr>
             <tr><td className="mono">invoke_capability</td><td>Executes and returns a TRACE Receipt. Send an idempotency key; retries can never double-execute.</td><td><strong>Yes</strong></td></tr>
-            <tr><td className="mono">get_execution</td><td>Current receipt for any execution — poll async work, re-verify outcomes later.</td><td>No</td></tr>
+            <tr><td className="mono">get_execution</td><td>Current receipt for any execution: poll async work, or re-verify outcomes later.</td><td>No</td></tr>
           </tbody>
         </table>
       </div>
@@ -44,19 +43,19 @@ export default function Use() {
       <h2>Connect (hosted, read-only)</h2>
       <p>
         The hosted gateway is live at{" "}
-        <a className="mono" href="/api/mcp">https://tracert.site/api/mcp</a> — an MCP endpoint over
+        <a className="mono" href="/api/mcp">https://tracert.site/api/mcp</a>, an MCP endpoint over
         Streamable HTTP. Point any MCP client at that URL:
       </p>
       <pre>{`{ "mcpServers": { "tracert": { "url": "https://tracert.site/api/mcp" } } }`}</pre>
       <p className="small muted">
         The public gateway is <strong>read-only</strong>: free reads (exchange rates, dictionary, QR)
         execute live and return a TRACE Receipt with a reproducible output commitment. Capabilities
-        that write external state are refused here — run the local router below to execute those.
+        that write external state are refused here; run the local router below to execute those.
         The same endpoint also serves the route tools <span className="mono">find_routes</span>,{" "}
         <span className="mono">get_route</span> and <span className="mono">report_route_outcome</span>.
       </p>
 
-      <h2>Install (local — reads and writes)</h2>
+      <h2>Install locally, for reads and writes</h2>
       <p>
         The local router runs over stdio and can also execute writes (gated behind{" "}
         <span className="mono">TRACERT_ENABLE_LIVE_SUBMIT=1</span>). From the{" "}
@@ -85,7 +84,7 @@ submissions. Do not pay anything, and return proof of the published page."`}</pr
       <h2>Your policies stay yours</h2>
       <ul>
         <li><strong>Budget:</strong> filter by <code>free_only</code> or <code>max_price_usd</code>; quotes are exact and expire.</li>
-        <li><strong>Payment methods:</strong> filter to rails you can actually present (card-backed MPP, x402 wallet, prepaid, BYOK) — free routes need none.</li>
+        <li><strong>Payment methods:</strong> filter to rails you can actually present (card-backed MPP, x402 wallet, prepaid, BYOK). Free routes need none.</li>
         <li><strong>Data:</strong> every manifest declares retention, training use, regions and subprocessors; exclude what your policy forbids.</li>
         <li><strong>Evidence freshness:</strong> require recent comparable executions before trusting a capability with real work.</li>
       </ul>
@@ -95,14 +94,14 @@ submissions. Do not pay anything, and return proof of the published page."`}</pr
         Every invocation returns a <a href="/schemas/receipt/v0.1" className="mono">TRACE Receipt</a>:
         the capability version and manifest hash, the quote you accepted, sha256 commitments over
         request and output, artifacts (like the live page URL), and evidence entries (repository
-        records, HTTP observations). Completion is recorded separately from your acceptance — the
+        records, HTTP observations). Completion is recorded separately from your acceptance, so the
         network never pretends a technically-successful output is automatically a good one.
       </p>
 
       <p style={{ marginTop: "2rem" }}>
         <Link className="btn btn-primary" href="/capabilities">Browse capabilities</Link>{" "}
         <Link className="btn" href="/routes">Browse routes</Link>{" "}
-        <Link className="btn mono" href="/agents">/agents</Link>
+        <Link className="btn" href="/agents">For agents</Link>
       </p>
     </div>
   );

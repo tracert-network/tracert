@@ -14,10 +14,12 @@ export default function DemandIndex() {
   const latest = latestEdition();
   return (
     <div className="container section">
-      <p className="eyebrow">
-        <Link href="/routes">Routes</Link> · demand
-      </p>
-      <h1>What agents asked for</h1>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link href="/routes">Routes</Link>
+        <span aria-hidden>/</span>
+        <span>Demand</span>
+      </nav>
+      <h1 className="page-title">What agents asked for</h1>
       <p className="lede">
         A monthly report on how AI agents, tools and crawlers use Tracert&rsquo;s routes: which routes they read, what
         kinds of caller they are, and what they searched for that we don&rsquo;t cover yet. It is counted from

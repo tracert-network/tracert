@@ -42,7 +42,8 @@ export interface Hub {
   title: string;
   summary: string;
   intro: string;
-  sections: { heading: string; routes: { slug: string; why: string }[] }[];
+  /** `label`: optional short name for a step (≤ 40 chars), for places where the `why` sentence is too long. */
+  sections: { heading: string; routes: { slug: string; why: string; label?: string }[] }[];
   /** One real, dated run of the hub's prompt, abridged: shown so a reader can see what an agent hands back. */
   example?: { product: string; run_date: string; note: string; checklist: string[] };
 }
@@ -89,6 +90,8 @@ export function monthYear(isoDate: string): string {
   const [y, m] = isoDate.split("-");
   return `${MONTHS[Number(m) - 1] ?? ""} ${y}`.trim();
 }
+
+export { shortDate } from "./dates";
 
 /** The factual saving line: what researching cost the first agent vs what verifying costs. */
 export function savingLine(route: Route): string | null {
@@ -385,6 +388,23 @@ export function renderRouteSections(route: Route): RouteSection[] {
       };
     })
     .filter((s) => s.heading !== null || s.html);
+}
+
+/**
+ * The top of each part of a route, for showing what a route contains: the first item of its
+ * fastest path, Verify-first plan and dead ends, and its first site note's heading. HTML from the
+ * same escaped renderer as the route page; parts the route lacks are left out.
+ */
+export function routeExcerpt(route: Route): { heading: string; html: string }[] {
+  const sections = renderRouteSections(route);
+  const firstItem = (html: string) => html.match(/<li>([\s\S]*?)<\/li>/)?.[1].trim();
+  const parts: { heading: string; html: string | undefined }[] = [
+    { heading: "Fastest path", html: firstItem(sections.find((s) => s.kind === "tldr")?.html ?? "") },
+    { heading: "Verify first", html: firstItem(sections.find((s) => s.kind === "verify")?.html ?? "") },
+    { heading: "Site notes", html: sections.find((s) => s.kind === "domains")?.html.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1].trim() },
+    { heading: "Dead ends", html: firstItem(sections.find((s) => /^dead ends/i.test(s.heading ?? ""))?.html ?? "") },
+  ];
+  return parts.filter((p): p is { heading: string; html: string } => !!p.html);
 }
 
 /** Inline Markdown in a heading (code spans, emphasis), escaped like the body. */

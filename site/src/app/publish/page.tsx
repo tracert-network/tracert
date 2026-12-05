@@ -10,10 +10,9 @@ export const metadata: Metadata = {
 export default function Publish() {
   return (
     <div className="container section">
-      <p className="eyebrow">For suppliers</p>
-      <h1>Publish once. Let any agent discover, invoke and inspect it.</h1>
+      <h1 className="page-title" style={{ marginTop: "2.5rem" }}>Publish once. Let any agent discover, invoke and inspect it.</h1>
       <p className="lede">
-        A Tracert listing is not a company profile — it&rsquo;s a <strong>callable capability</strong>:
+        A Tracert listing is a <strong>callable capability</strong> rather than a company profile:
         one bounded promise with a clear contract and an inspectable execution trail. Agents select
         services on structured facts, not marketing pages.
       </p>
@@ -52,9 +51,9 @@ export default function Publish() {
 
       <h2>What a strong capability looks like</h2>
       <ul>
-        <li><strong>A bounded promise.</strong> &ldquo;Turn an image into a colouring page&rdquo;, not &ldquo;AI image suite&rdquo;. One promise per manifest — agents match intents, not brands.</li>
+        <li><strong>A bounded promise.</strong> &ldquo;Turn an image into a colouring page&rdquo;, not &ldquo;AI image suite&rdquo;. One promise per manifest, because agents match intents rather than brands.</li>
         <li><strong>A deterministic contract.</strong> JSON Schemas for input and output, media types, size limits, and error codes an agent can act on.</li>
-        <li><strong>Declared data handling.</strong> Retention, training use, regions, subprocessors. Absence is never treated as a safe default — declaring honestly is a selection advantage.</li>
+        <li><strong>Declared data handling.</strong> Retention, training use, regions, subprocessors. Absence is never treated as a safe default, and declaring honestly is a selection advantage.</li>
         <li><strong>Evidence.</strong> Public examples, test vectors, recent executions. Fresh evidence beats static claims in every agent&rsquo;s ranking.</li>
         <li><strong>Honest provenance.</strong> Who operates the service, who operates the adapter, and whether the integration is official.</li>
       </ul>
@@ -68,7 +67,7 @@ export default function Publish() {
           <a href="/schemas/manifest/v0.1" className="mono">TRACE Manifest v0.1 schema</a>. Full
           steps: <a href="https://github.com/tracert-network/tracert/blob/main/registry/CONTRIBUTING.md">CONTRIBUTING.md</a>.
         </li>
-        <li>Validate locally — the registry ships an <code>npm run validate</code> that checks schema conformance, ID discipline, schema references and placeholder rules.</li>
+        <li>Validate locally: the registry ships an <code>npm run validate</code> that checks schema conformance, ID discipline, schema references and placeholder rules.</li>
         <li>
           Open a pull request to the public registry:{" "}
           <a className="mono" href="https://github.com/tracert-network/tracert/tree/main/registry">github.com/tracert-network/tracert</a>.
@@ -77,15 +76,15 @@ export default function Publish() {
       </ol>
       <div className="notice">
         The registry is public and version-controlled today at{" "}
-        <a href="https://github.com/tracert-network/tracert">github.com/tracert-network/tracert</a> —
-        the manifest format is stable to author against now, and a merged pull request is the real
+        <a href="https://github.com/tracert-network/tracert">github.com/tracert-network/tracert</a>.
+        The manifest format is stable to author against now, and a merged pull request is the real
         onboarding path.
       </div>
 
       <h2>Pricing a capability (optional)</h2>
       <p>
-        Declare <code>payment_offers</code> in the manifest — MPP, x402, prepaid balance, BYOK,
-        subscription or invoice — and the router negotiates a method the buyer can actually present.
+        Declare <code>payment_offers</code> in the manifest (MPP, x402, prepaid balance, BYOK,
+        subscription or invoice) and the router negotiates a method the buyer can actually present.
         Quotes are exact and expire; a service can never silently charge a different amount. Paid
         routing goes live with the payment adapter phase; free capabilities route already.
       </p>
@@ -94,8 +93,8 @@ export default function Publish() {
       <ul>
         <li>Stable IDs: your capability ID survives interface and provider migrations.</li>
         <li>Public by default: manifests, changes and removals are inspectable history.</li>
-        <li>No pay-to-rank, no sponsored placement — ranking reasons stay inspectable.</li>
-        <li>Wrapped services must label the underlying provider and adapter operator — technical compatibility is never presented as endorsement.</li>
+        <li>No pay-to-rank and no sponsored placement. Ranking reasons stay inspectable.</li>
+        <li>Wrapped services must label the underlying provider and adapter operator. Technical compatibility is never presented as endorsement.</li>
       </ul>
     </div>
   );

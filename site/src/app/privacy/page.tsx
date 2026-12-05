@@ -15,8 +15,7 @@ const PAGE_HISTORY = `${REPO_URL}/commits/main/site/src/app/privacy/page.tsx`;
 export default function Privacy() {
   return (
     <div className="container section">
-      <p className="eyebrow">Privacy</p>
-      <h1>Privacy</h1>
+      <h1 className="page-title" style={{ marginTop: "2.5rem" }}>Privacy</h1>
       <p className="lede">
         What tracert.site records when people and agents use it, why, who else sees it, and what you can ask us to do.
       </p>
