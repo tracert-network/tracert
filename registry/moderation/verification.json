@@ -2,16 +2,18 @@
   "$comment": "Ownership re-verification state, maintained by tools/reverify-ownership.mjs (daily cron). Per capability: consecutive_failures, last_ok, last_checked, suspended. Do not edit by hand.",
   "capabilities": {
     "promptfrenzy.list-ai-tool": {
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "last_ok": "2026-12-06T15:41:49.373Z",
-      "last_checked": "2026-12-06T15:41:49.373Z",
-      "suspended": false
+      "last_checked": "2026-12-07T19:38:30.330Z",
+      "suspended": false,
+      "last_error": "HTTP 403"
     },
     "promptfrenzy.take-creator-link": {
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "last_ok": "2026-12-06T15:41:49.373Z",
-      "last_checked": "2026-12-06T15:41:49.373Z",
-      "suspended": false
+      "last_checked": "2026-12-07T19:38:30.330Z",
+      "suspended": false,
+      "last_error": "HTTP 403"
     }
   }
 }
