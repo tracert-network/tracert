@@ -7,7 +7,7 @@ region: global
 tags: database free tier, backend as a service, BaaS, supabase free tier, supabase pausing, supabase alternative, european supabase alternative, neon free tier, neon auth, cloudflare d1, turso, firebase spark, convex pricing, pocketbase, nhost, appwrite, northflank sandbox, aiven free postgres, vercel marketplace storage, vercel hobby commercial use, row level security, postgrest, anonymous sign-in, magic link, device authorization grant, rfc 8628, better auth, hanko, zitadel, gdpr
 hosts: supabase.com, neon.com, developers.cloudflare.com, turso.tech, firebase.google.com, www.convex.dev, docs.convex.dev, pocketbase.io, vercel.com, www.better-auth.com, nhost.io, docs.nhost.io, appwrite.io, northflank.com, aiven.io, eurobase.app, clever.cloud, hanko.io, zitadel.com, ory.com, scaleway.com, koyeb.com
 first_observed: 2026-11-24
-last_verified: 2026-11-30
+last_verified: 2026-12-08
 method: researched
 observed_by: "Tracert Labs research agent (read-only; nothing submitted)"
 explorer_steps: 217
@@ -160,3 +160,4 @@ Labels: **observed** = read on the provider's own page on the date given; **firs
 - 2026-11-24 — created as two day-to-day research drafts (global comparison; EU/UK alternatives), read-only, nothing submitted. Same-day re-check of the global draft's 5 checks: all held.
 - 2026-11-28 — reuse: Nhost free tier check held; Nhost Pro overage and add-on prices added.
 - 2026-11-30 — built from the day-to-day drafts: merged into one route with an EU/UK section; re-checked headline facts on Supabase, Neon, Cloudflare, Turso, Firebase, Convex, PocketBase, Vercel, Better Auth, Nhost and Northflank (read-only). Northflank Sandbox now asks for a payment method; Neon roadmap now also lists admin, OpenAPI and phone-number plugins; PocketBase at v0.42.3. Other rows keep their 2026-11-24 first-party label.
+- 2026-12-08 — verified (routine): 5/5 checks held (Supabase Free paused after 1 week, 2 active projects, 500 MB, 50,000 MAU, Pro $25; Supabase OAuth server still two grant types, no device grant; Neon Free 100 CU-hours, 1 GB per project, 60k MAUs, no Anonymous or Device row on the auth roadmap; D1 5 million rows read / 100,000 written per day; Nhost 1 project, paused after 1 week, Pro from $25 with $15 compute credits). Nothing found stale for the 2026-12-06 "stale" report on the site, which carried no note.
