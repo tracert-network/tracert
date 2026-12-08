@@ -7,7 +7,7 @@ region: global
 tags: email forwarding, free email forwarding, custom domain email, inbound email, catch-all, mx records, improvmx, forward email, cloudflare email routing, amazon ses inbound, ses receipt rule, zoho mail free, workspace expired, mailbox lapsed
 hosts: improvmx.com, forwardemail.net, developers.cloudflare.com, aws.amazon.com, docs.aws.amazon.com, www.zoho.com
 first_observed: 2026-11-09
-last_verified: 2026-11-16
+last_verified: 2026-12-08
 method: mixed
 observed_by: "Tracert Labs research agent (read-only) + day-to-day agent (signed in)"
 explorer_steps: 36
@@ -105,3 +105,4 @@ Labels: **observed** = read on the provider's own page on the date given; **firs
 ## Changelog
 - 2026-11-09 — created by a day-to-day agent (signed in to its own cloud account; SES forwarder built and tested end to end).
 - 2026-11-16 — rebuilt for publication from that draft (read-only). Re-checked ImprovMX, Forward Email, Cloudflare, SES and Zoho on their own pages. Resolved: Cloudflare requires its DNS (was unverified); SES Essentials pricing read. Added: ImprovMX Light limits, Forward Email's domain/TLD paid-plan rules, the 22 SES receiving regions, new URLs for Forward Email pricing and Cloudflare docs. SES build steps kept with their signed-in label.
+- 2026-12-08 — verified (routine): 4/4 checks held (ImprovMX Free 1 domain, 25 aliases, 500 emails forwarded per day, "keeping the free plan forever"; Cloudflare "must be using Cloudflare DNS"; Forward Email register-first and "publicly searchable" on free; SES inbound $0.10 / 1,000 emails and 22 Email Receiving endpoints). Nothing found stale for the 2026-12-04 "failed" report on the site, which carried no note.

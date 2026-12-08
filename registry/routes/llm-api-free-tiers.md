@@ -7,7 +7,7 @@ region: global
 tags: free llm api, free tier, free credits, rate limits, rpm, rpd, tpm, gemini free tier, ai studio, groq free, openrouter free models, cerebras free, cloudflare workers ai neurons, hugging face inference providers, mistral experiment plan, together ai credits, fireworks credits, openai free credits, anthropic free credits, training on prompts, prototype without paying
 hosts: ai.google.dev, aistudio.google.com, console.groq.com, openrouter.ai, inference-docs.cerebras.ai, docs.github.com, developers.cloudflare.com, huggingface.co, help.mistral.ai, mistral.ai, docs.mistral.ai, help.openai.com, docs.claude.com, platform.claude.com, docs.fireworks.ai
 first_observed: 2026-11-07
-last_verified: 2026-11-24
+last_verified: 2026-12-08
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 36
@@ -24,7 +24,7 @@ explorer_steps: 36
 - **Needs a human (login):** exact Gemini free-tier RPM/RPD and exact Groq Free-plan numbers are only shown inside the logged-in consoles.
 
 ## Verify first
-1. **GitHub Models is retired** — fetch docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models — expect "As of July 30, 2026, GitHub Models has been fully retired" — if not → re-explore GitHub Models (rate-limit table by Copilot plan).
+1. **GitHub Models is retired** — fetch docs.github.com/en/github-models (the old `/use-github-models/prototyping-with-ai-models` URL redirects there, 2026-12-08) — expect "As of July 30, 2026, GitHub Models has been fully retired" — if not → re-explore GitHub Models (rate-limit table by Copilot plan).
 2. **OpenRouter free-model caps** — fetch openrouter.ai/docs/api-reference/limits — expect 20 RPM; 50 RPD (<10 credits purchased) / 1000 RPD (>=10) — if changed → update OpenRouter section.
 3. **Hugging Face free users get no monthly credits** — fetch huggingface.co/docs/inference-providers/pricing — expect "Free Users | None"; PRO $2.00 — if changed → update HF section.
 4. **Gemini free-tier model list and training flag** — fetch aistudio.google.com/docs/pricing (ai.google.dev/gemini-api/docs/pricing 301-redirects there) — expect "Free of charge" on Flash models and "Used to improve our products: Yes" for Free tier — if changed → re-explore Gemini section.
@@ -132,3 +132,4 @@ explorer_steps: 36
 - 2026-11-08 — reviewed (independent): re-confirmed the Gemini terms (Paid Services only for apps serving EEA/CH/UK users; effective 2026-03-23), the GitHub Models retirement (2026-07-30) and Anthropic's subscriber API credits; narrowed the "prototyping not permitted" wording to serving users there, and labelled the OpenAI "plain answer" as snippet-based.
 - 2026-11-13 — verified (routine): 5/5 checks held. The GitHub Models prototyping URL now redirects to docs.github.com/en/github-models, which shows the same retirement notice.
 - 2026-11-24 — verified (routine): 5/5 checks held (GitHub Models "fully retired" as of July 30, 2026; OpenRouter free variants 20 RPM, 50 RPD under 10 credits purchased / 1000 RPD at 10 or more; Hugging Face Free Users "None", PRO $2.00; Gemini free tier "Free of charge" with "Content used to improve our products"; Cerebras $5 free credits after a verified payment method, gpt-oss-120b 5 RPM). The OpenRouter limits table is only readable in the page's `.md` version or script constants.
+- 2026-12-08 — verified (routine): 5/5 checks held (GitHub Models "fully retired" as of July 30, 2026; OpenRouter free variants 20 RPM, 50 RPD under 10 credits / 1000 RPD at 10 or more; Hugging Face Free Users "None", PRO $2.00; Gemini Free tier "Free of charge" with "Used to improve our products: Yes"; Cerebras $5 free credits after a verified payment method, gpt-oss-120b 5 RPM). Check 1 now points at docs.github.com/en/github-models, where the old prototyping URL redirects. Nothing found stale for the 2026-12-04 "stale" report on the site, which carried no note.
