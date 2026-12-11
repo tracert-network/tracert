@@ -1,0 +1,50 @@
+schema: https://tracert.site/schemas/manifest/v0.1
+provider:
+  id: melega-space
+  name: Melega Space
+  url: https://melega.space
+  operator: AMAAR ONE LTD
+service:
+  id: melega-space-public-api
+  name: Melega Space public beta read API
+  url: https://melega.space/developers
+capability:
+  id: melega-space.public-route-catalogue
+  version: 0.1.0
+  status: active
+  promise: Return the Melega Space public beta route catalogue and its documented access conventions.
+  description: >-
+    Fetch the published JSON catalogue of public read routes. The response
+    describes route groups, authentication conventions and attribution.
+    Attribute data to Melega Space with a link to the source page.
+    Free access is intended for reasonable non-commercial polling.
+  tags: [developer-tools, api-discovery, metadata, read-only, beta]
+  excludes:
+    - Authenticated operations, writes and wallet actions
+    - A guarantee that each catalogued route is healthy or available
+  input:
+    schema_ref: ../schemas/public-route-catalogue.input.schema.json
+    media_types: [application/json]
+    notes: Send a GET with no parameters and no body.
+  output:
+    schema_ref: ../schemas/public-route-catalogue.output.schema.json
+    media_types: [application/json]
+  interfaces:
+    - type: native_api
+      endpoint: https://melega.space/api/public/platform/catalogue
+      docs_url: https://melega.space/developers
+      notes: Call the provider directly over HTTPS. No API key is required.
+  pricing:
+    free: true
+    mode: free
+  operations:
+    idempotency: supported
+    rate_limits: Reasonable non-commercial polling. No numeric quota is published in the catalogue.
+  data_policy:
+    input_retention:
+      policy: undisclosed
+    training_use: undisclosed
+    notes: The GET accepts no user input. Request logging practices are unspecified in the catalogue.
+  provenance:
+    integration_status: first_party
+    notes: Provider-origin endpoint and documentation. This listing declares direct native access.
