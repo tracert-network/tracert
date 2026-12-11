@@ -7,7 +7,7 @@ region: global
 tags: cheapest domain registrar, domain renewal price, domain transfer price, whois privacy, icann fee, .com price increase, verisign, .ai domain 2 year minimum, .io, .dev, .co.uk, .uk, .site, cloudflare registrar, porkbun, namecheap, spaceship, dynadot, gandi, godaddy, squarespace domains, 123-reg, ionos, nominet
 hosts: porkbun.com, www.dynadot.com, www.cloudflare.com, developers.cloudflare.com, www.gandi.net, domains.squarespace.com, support.squarespace.com, www.123-reg.co.uk, www.namecheap.com
 first_observed: 2026-11-07
-last_verified: 2026-11-07
+last_verified: 2026-12-11
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 35
@@ -179,3 +179,4 @@ explorer_steps: 35
 - 2026-11-08 — reviewed (independent): re-confirmed Porkbun's .com/.io/.site/.ai rows and Namecheap's 2026-11-01 notice (both observed); removed the date from the summary; narrowed the Namecheap "corroboration" of the $10.97 wholesale figure (Namecheap doesn't state it); named Porkbun for the .io renewal trap.
 - 2026-11-13 — verification (routine): 4/5 checks held (Porkbun .com $11.81 ×3; Namecheap notice $15.98/$19.98 without the ICANN fee; Squarespace .ai 2–10 years and no transfers in; Cloudflare transfer needs Cloudflare DNS). Check 2 inconclusive: dynadot.com/domain/prices served EUR to the verifier's plain fetch (.com €10.78 ×3, .io €26.80 / €49.61), and the USD figures could not be confirmed without changing the currency setting. USD figures not re-checked. last_verified left at 2026-11-07.
 - 2026-11-24 — verification (routine): 4/5 checks held (Porkbun .com $11.81 ×3; Namecheap notice $15.98 / $19.98 "without the ICANN fee"; Squarespace .ai 2–10 years, no transfers in; Cloudflare Registrar needs Cloudflare DNS). Check 2 inconclusive again: dynadot.com/domain/prices served EUR to plain fetches, even with `Accept-Language: en-US` and `?currency=USD` (.com €10.92 ×3; .io €20.12 / €50.27 renewal). USD figures not re-checked. last_verified left at 2026-11-07.
+- 2026-12-11 — verified (routine): 5/5 checks held (Porkbun .com $11.81 ×3 with "All prices include ICANN and any other fees"; Dynadot .com $11.62 ×3 and .io $28.89 / $53.50 renewal, served in USD to this plain fetch; Namecheap notice $15.98 / $19.98 "without the ICANN fee"; Squarespace .ai 2–10 years, no transfers in; Cloudflare Registrar needs Cloudflare DNS).

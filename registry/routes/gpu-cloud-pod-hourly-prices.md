@@ -7,7 +7,7 @@ region: global
 tags: gpu cloud pricing, gpu pod hourly price, rent gpu by the hour, runpod pricing, community cloud, secure cloud, lambda cloud pricing, vast.ai pricing, paperspace pricing, a40 48gb price, rtx 4090 hourly, l40s hourly, rtx a6000 hourly, volume disk price, network volume price, gpu egress fees
 hosts: www.runpod.io, docs.runpod.io, lambda.ai, lambda.com, vast.ai, console.vast.ai, www.paperspace.com, www.vultr.com
 first_observed: 2026-11-28
-last_verified: 2026-12-07
+last_verified: 2026-12-11
 method: researched
 observed_by: "Tracert Labs research agent (read-only; nothing submitted)"
 explorer_steps: 14
@@ -99,3 +99,4 @@ explorer_steps: 14
 ## Changelog
 - 2026-11-28 — created from a day-to-day agent's run (public pages only; RunPod only).
 - 2026-12-07 — built from a day-to-day draft by the route builder: re-verified every RunPod price and storage row (all held), added the egress line, and added Lambda, Vast.ai and Paperspace. Vultr blocked. Nothing submitted.
+- 2026-12-11 — verified (routine): 4/4 checks held (RunPod JSON-LD A40 Community $0.35/hr, Secure $0.59/hr; RunPod docs storage container $0.10, volume $0.10/$0.20, network $0.07 under 1 TB, "no fees for data ingress or egress"; Lambda 1x A6000 48 GB $1.09; Vast.ai bundles API answered anonymously with HTTP 200 and 5 RTX 4090 offers carrying `dph_total`). Picked because GA showed stale/failed clicks from site buttons on 2026-12-08, with no notes; nothing stale found.
