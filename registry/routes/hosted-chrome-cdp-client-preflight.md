@@ -75,3 +75,4 @@ A preflight for a browser that is already running. On 2026-12-04, the same scrip
 ## Changelog
 
 - 2026-12-04: Added a dated two-client tab ownership check and the separately observed Stagehand attachment result.
+- 2026-12-11 — verification attempted (routine, read-only): the doc halves of checks 1 and 4 held (Playwright's BrowserType reference still documents `connectOverCDP` attaching to an existing browser over CDP; Stagehand's browser guide still documents `localBrowser.connect({ cdpUrl })` and an uploaded Stagehand extension for Browserbase sessions). Checks 2 and 3, and the local halves of 1 and 4, need a local Chromium run and weren't re-run in a fetch-only pass. Picked because GA showed stale/failed clicks from site buttons on 2026-12-05, with no notes. last_verified left at 2026-12-04.
