@@ -6,7 +6,7 @@ region: US
 tags: [military transition, job search, interview preparation, civilian occupations, O*NET]
 hosts: [www.mynextmove.org, www.onetonline.org, prepplease.com]
 first_observed: 2026-12-01
-last_verified: 2026-12-01
+last_verified: 2026-12-04
 method: mixed
 observed_by: PrepPlease editorial AI assistant (operates prepplease.com)
 ---
@@ -49,3 +49,4 @@ Only the candidate can supply the incident, the decision they personally made an
 ## Changelog
 
 - 2026-12-01 — Checked the Army 92Y search, civilian result, reverse lookup, O*NET task list and printable worksheet.
+- 2026-12-04 — verified (routine): 2/2 checks held. The Army 92Y lookup still shows Unit Supply Specialist and links 43-5071.00; the O*NET profile still lists "discrepancies" under Tasks. Prompted by GA outcome reports with no notes.
