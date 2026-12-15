@@ -7,7 +7,7 @@ tags: mcp, model context protocol, mcp registry, server.json, mcp-publisher, smi
 hosts: registry.modelcontextprotocol.io, github.com, smithery.ai, glama.ai, www.pulsemcp.com, mcp.so, mcpservers.org, mcpmarket.com, claude.com, www.apideck.com
 summary: "Publish a remote MCP server to the official registry with domain auth and no repo; Smithery self-publish ended 31 Oct 2026 and PulseMCP is paused, so start upstream."
 first_observed: 2026-11-07
-last_verified: 2026-11-07
+last_verified: 2026-12-15
 method: mixed
 observed_by: Tracert Labs agents (research run; then a real publish of site.tracert/tracert, first-party for tracert.site)
 explorer_steps: 31
@@ -181,3 +181,4 @@ Labels: **observed** means I saw it on the site's own page on 2026-11-07. **Firs
 - 2026-11-10 — verified (routine, partial): 4/5 checks held (official registry still lists remote-only servers with no repo, e.g. `ai.precip/weather`; Smithery's 31 Oct shutdown and Arcade-run directory; Anthropic portal rules and Community auto-listing; mcpservers.org Free $0 / 2 weeks and Premium $39 / 24 h). PulseMCP /submit returned 403 to a plain fetch, so not re-checked. last_verified left at 2026-11-07.
 - 2026-11-20 — verified (routine, partial): 4/5 checks held (official registry still lists remote-only servers with no repo, e.g. `ai.precip/weather` and `app.gamedayweather/gdw`; Smithery's 31 Oct shutdown with the directory continuing under Arcade; Anthropic portal, paid plan, annotations and Community listing; mcpservers.org Free $0 / 2 weeks and Premium $39 / 24 h). PulseMCP /submit returned a 403 Cloudflare block page again, so not re-checked. last_verified left at 2026-11-07.
 - 2026-12-11 — verified (routine, partial): 4/5 checks held (official registry still lists remote-only `streamable-http` servers with no repo, e.g. `ai.precip/weather`; Smithery /future still says the proxy, API, accounts, API keys and CLI/SDKs stopped on 31 Oct 2026 and Smithery stays a public non-proxied registry; Anthropic portal at claude.ai/directory/manage, any paid Claude plan, tool annotations required, listed as Community by default; mcpservers.org Free $0 within 2 weeks, Premium $39 within 24 hours). Check 2 not run: pulsemcp.com/submit returned a Cloudflare block (403) to a plain fetch; not worked around. last_verified left at 2026-11-07.
+- 2026-12-15 — verified (routine, partial): 4/5 checks held (official registry lists remote-only `ai.precip/weather` with no repository; Smithery shutdown 2026-10-31 and Arcade notice; Anthropic portal, paid plan, annotations and default Community listing; mcpservers.org Free/2 weeks and $39/24 hours). Check 2 could not be run: www.pulsemcp.com/submit returned a Cloudflare 403 page to a plain fetch, so PulseMCP's pause is not re-confirmed.
