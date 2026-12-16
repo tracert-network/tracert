@@ -3,14 +3,14 @@
   "capabilities": {
     "promptfrenzy.list-ai-tool": {
       "consecutive_failures": 0,
-      "last_ok": "2026-12-15T01:49:33.755Z",
-      "last_checked": "2026-12-15T01:49:33.755Z",
+      "last_ok": "2026-12-16T02:21:07.075Z",
+      "last_checked": "2026-12-16T02:21:07.075Z",
       "suspended": false
     },
     "promptfrenzy.take-creator-link": {
       "consecutive_failures": 0,
-      "last_ok": "2026-12-15T01:49:33.755Z",
-      "last_checked": "2026-12-15T01:49:33.755Z",
+      "last_ok": "2026-12-16T02:21:07.075Z",
+      "last_checked": "2026-12-16T02:21:07.075Z",
       "suspended": false
     }
   }
