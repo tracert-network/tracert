@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
 
+# Least privilege for GITHUB_TOKEN. No job needs more: automerge acts through
+# its own PAT (TRACERT_MERGE_TOKEN), not the workflow token.
+permissions:
+  contents: read
+
 jobs:
   registry:
     name: registry — validate + build exports
@@ -60,21 +65,52 @@ jobs:
   # blocks — until that secret is set. Same-repo submissions only (the no-fork
   # submission API opens them); fork PRs don't receive secrets, so they can't
   # trigger a merge.
+  #
+  # Guards (anything else is left for a human, exit 0):
+  # - the PR is opened by the account behind TRACERT_SUBMIT_TOKEN (repo
+  #   variable TRACERT_SUBMIT_BOT, default robin-blocks), and
+  # - every changed file is one the submit API writes (site/src/lib/submit.ts):
+  #   registry/providers/<id>/capabilities/<name>.yaml
+  #   registry/providers/<id>/schemas/<name>.{input,output}.schema.json
   automerge:
     name: auto-merge validated submissions
     needs: [registry, router, site]
     if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'submit/')
     runs-on: ubuntu-latest
     steps:
-      - name: Squash-merge if all checks passed
+      - name: Squash-merge if all checks passed and the PR is a pure submission
         env:
           GH_TOKEN: ${{ secrets.TRACERT_MERGE_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          SUBMIT_BOT: ${{ vars.TRACERT_SUBMIT_BOT || 'robin-blocks' }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "TRACERT_MERGE_TOKEN not set — auto-merge disabled; leaving PR #$PR for manual merge."
             exit 0
           fi
-          echo "All checks green — squash-merging submission PR #$PR."
+          if [ "$HEAD_REPO" != "$REPO" ]; then
+            echo "PR #$PR comes from $HEAD_REPO, not $REPO — leaving it for manual review."
+            exit 0
+          fi
+          if [ "$AUTHOR" != "$SUBMIT_BOT" ]; then
+            echo "PR #$PR was opened by $AUTHOR, not the submission account $SUBMIT_BOT — leaving it for manual review."
+            exit 0
+          fi
+          # Paginated file list from the API (gh pr view caps at 100 files).
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename')
+          if [ -z "$files" ]; then
+            echo "PR #$PR has no changed files — leaving it for manual review."
+            exit 0
+          fi
+          allowed='^registry/providers/[A-Za-z0-9._-]+/(capabilities/[A-Za-z0-9._-]+\.yaml|schemas/[A-Za-z0-9._-]+\.(input|output)\.schema\.json)$'
+          outside=$(printf '%s\n' "$files" | grep -Ev "$allowed" || true)
+          if [ -n "$outside" ]; then
+            echo "PR #$PR changes files outside registry/providers/** submission paths — leaving it for manual review:"
+            printf '  %s\n' "$outside"
+            exit 0
+          fi
+          echo "All checks green, author and paths match — squash-merging submission PR #$PR."
           gh pr merge "$PR" --repo "$REPO" --squash --delete-branch
