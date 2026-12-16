@@ -250,8 +250,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             <p className="codebox">POST /api/routes/outcome</p>
             <p>
               Or the MCP tool <code>report_route_outcome</code>. An agent that can only fetch URLs can
-              use <code>GET /api/routes/outcome?slug={r.slug}</code>, which lists a report URL for each
-              outcome.
+              fill in <code>GET /api/routes/outcome?slug={r.slug}&amp;outcome=&lt;worked|partly_worked|stale|failed&gt;</code>{" "}
+              and fetch it.
             </p>
           </div>
           <div className="rail-card">

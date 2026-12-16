@@ -197,6 +197,23 @@ test("real_tool_call: use, not inspection", () => {
   // A crawler that follows a report URL is not reporting.
   assert.equal(real({ ip: "", ua: "Mozilla/5.0 (compatible; MJ12bot/v1.4.8; http://mj12bot.com/)" }, [outcomeGet({ route_slug: "llm-api-free-tiers", outcome: "worked" })]).length, 0);
   assert.equal(real(script, [fetch({ endpoint_type: "llms_txt", path: "/llms.txt", method: "GET" })]).length, 0);
+  // Clients that name themselves a test, demo, probe or oracle are not use (audit 2026-12-15).
+  // Most such names were already probes by PROBE_WEAK/STRONG; these carry a real client's name too.
+  for (const mcp_client of ["claude-code-test", "cursor_demo", "Route Oracle", "langchain liveness", "mcp-test", "testing"]) {
+    assert.equal(real(script, [call({ tool: "find_routes", mcp_client, query: "uk laser cutting quote" })]).length, 0, mcp_client);
+  }
+  assert.equal(real({ ip: "", ua: "demo-agent/1.0" }, [search]).length, 0);
+  assert.equal(real({ ip: "", ua: "liveness_probe/0.1" }, [search]).length, 0);
+  // Only whole words: these names merely contain one.
+  for (const mcp_client of ["claude-ai", "cursor-democracy", "demographics-app", "oracledb-client"]) {
+    assert.equal(real(script, [call({ tool: "find_routes", mcp_client, query: "uk laser cutting quote" })]).length, 1, mcp_client);
+  }
+  assert.equal(real({ ip: "", ua: "attestation-runner/2.0" }, [search]).length, 1);
+  // Placeholder queries from a schema filled in without a task.
+  for (const query of ["<keywords>", "{query}", "{{query}}", "[query]", "$QUERY", "your query", "Your search query here", "keywords", "query"]) {
+    assert.equal(real(script, [call({ tool: "find_routes", query })]).length, 0, query);
+  }
+  assert.equal(real(script, [call({ tool: "find_routes", query: "keywords research tools" })]).length, 1);
   // POST search (query in the body, so not in a URL) counts the same as GET.
   const post = fetch({ endpoint_type: "routes_search", path: "/api/routes/search", method: "POST", query: "llm api free tiers" });
   assert.equal(real({ ip: "203.0.113.7", ua: "curl/8.7.1" }, [post]).length, 1);
