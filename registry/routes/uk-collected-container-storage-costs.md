@@ -25,7 +25,7 @@ explorer_steps: 66
 
 ## Verify first
 1. **Box Co. late-change fee and container liability cap** — `curl -sL -A "Mozilla/5.0" https://www.theboxco.co.uk/pages/terms` — expect clause 4.9 "£125.00 for a 1/2 container and £250.00 for a container" and 13.6.1 "£1,000.00 in total for a full container" — if not → re-explore Domains › theboxco.co.uk (terms are revised often; numbering moved between 2026-11-28 and 2026-12-14).
-2. **Sussex Storage Co rate** — fetch https://www.sussexstoragecompany.co.uk/pricing — expect "£21 a week per 250 cu ft container, insurance included, no deposit and no minimum term" — if not → re-explore Domains › sussexstoragecompany.co.uk.
+2. **Sussex Storage Co rate** — fetch https://www.sussexstoragecompany.co.uk/pricing — expect "£21 per week per container for storage and insurance, with no deposit" and "one 250 cu ft container, insurance included" — if not → re-explore Domains › sussexstoragecompany.co.uk.
 3. **LOVESPACE price and collection tables** — fetch https://intercom.help/lovespace/en/articles/8999149-how-much-does-your-storage-cost — expect "50 square feet unit costs £132/month" and collection "50 square feet unit costs £199" — if not → re-explore Domains › LOVESPACE.
 4. **Henfield Brighton room rates** — fetch https://www.henfieldstorage.co.uk/storage-units/brighton — expect 35 sq ft "£9.83 / week for 2 months, then £19.66/ week" and 50 sq ft £12.60 then £25.20 — if not → re-explore Domains › henfieldstorage.co.uk.
 5. **Box Co. return fee** (needs a real browser) — open booking.theboxco.co.uk, enter a postcode and 1 Container, read the order sidebar's "Return charges apply*" note — expect "£249.95/container, within 20 miles" — if not → re-explore Domains › booking.theboxco.co.uk and Observed prices.
@@ -50,7 +50,7 @@ explorer_steps: 66
 ### booking.theboxco.co.uk — instant price without personal details (browser only)
 - **Access** (2026-12-14, observed): returns 200 to curl but the page is a JS app with no prices in the HTML. On 2026-11-28 it worked in a real browser.
 - **How** (2026-11-28, observed in a browser; not re-checked): postcode (Google Places autocomplete: pick a suggestion) → duration slider 1–12 months → items (+/−) → the order sidebar shows monthly price, one-off packing, cover and a "Return charges apply*" note with the return fee. Packing defaults to YES ("Container Box Pack", £66.25), which pushes the earliest collection about 4 days later. No personal details are needed until the collection date and address step; stop there.
-- **Gotchas**: the order sidebar sits outside the page's main content, so page-text extractors can miss it. The postcode sets a pricing zone (a 2026-11-28 south-coast postcode got the rates in Observed prices).
+- **Gotchas**: the order sidebar sits outside the page's main content, so page-text extractors can miss it. The postcode sets a pricing zone (the rates in Observed prices are for one zone, 2026-11-28).
 
 ### easyStorage (easystorage.com, order.easystorage.com, help.easystorage.com) — instant quote flow, fees in the terms
 - **Access** (2026-12-14, observed): easystorage.com and `/terms-conditions` return 200 to curl; the help centre at help.easystorage.com reads with curl (category page `/question-category/collect-and-store`). The quote flow at order.easystorage.com is a JS app (cookie banner: "Reject All" works, 2026-11-28).
@@ -65,7 +65,7 @@ explorer_steps: 66
 
 ### www.sussexstoragecompany.co.uk — regional example: container rate published, transport quoted
 - **Access** (2026-12-14, observed): curl reads `/pricing`.
-- **Offers** (2026-12-14, first-party): "£21 a week per 250 cu ft container, insurance included, no deposit and no minimum term"; weekly or 4-week terms; 24 hours' notice to collect, redeliver or change space. Collection and redelivery are "quoted upfront", separately. West Sussex only.
+- **Offers** (2026-12-14, first-party; wording re-read 2026-12-15): "£21 per week per container for storage and insurance, with no deposit", priced per "250 cu ft container, insurance included"; no minimum term (paraphrase, not re-found verbatim 2026-12-15); weekly or 4-week terms; 24 hours' notice to collect, redeliver or change space. Collection and redelivery are "quoted upfront", separately. West Sussex only.
 
 ### www.henfieldstorage.co.uk — regional example: room rates and a collected "click+store" option
 - **Access** (2026-12-14, observed): curl reads `/storage-units/brighton` and `/self-storage/clickandstore`.
@@ -89,7 +89,7 @@ explorer_steps: 66
 ## Observed prices
 | Date | Where | What | Price | Basis |
 |---|---|---|---|---|
-| 2026-11-28 | booking.theboxco.co.uk + catalogue (browser; one south-coast zone) | Full container (50 sq ft), monthly, term 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 months | £240.00 / 192.00 / 144.00 / 120.00 / 115.20 / 110.40 / 108.00 / 105.60 / 103.20 / 100.80 / 98.40 / 96.00 | inc VAT; not re-checked 2026-12-14 |
+| 2026-11-28 | booking.theboxco.co.uk + catalogue (browser; one pricing zone) | Full container (50 sq ft), monthly, term 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 months | £240.00 / 192.00 / 144.00 / 120.00 / 115.20 / 110.40 / 108.00 / 105.60 / 103.20 / 100.80 / 98.40 / 96.00 | inc VAT; not re-checked 2026-12-14 |
 | 2026-11-28 | theboxco.co.uk catalogue (browser) | Half container (25 sq ft), monthly, term 1 → 12 months | £195.00 → £78.00 | inc VAT; not re-checked |
 | 2026-11-28 | booking sidebar + catalogue (browser) | Return delivery, full / half container, ground floor, within 20 miles | £249.95 / £124.95 | inc VAT; not re-checked |
 | 2026-11-28 | booking.theboxco.co.uk (browser) | Collection fee, full container, any term | £0 (no line shown) | before the address step |
@@ -99,7 +99,7 @@ explorer_steps: 66
 | 2026-12-14 | theboxco.co.uk/pages/terms | Early return within the 1-month minimum | £50 | plus return delivery |
 | 2026-12-14 | intercom.help/lovespace | 25 / 50 sq ft unit, 1-month plan | £119 / £132 per month | dynamic pricing |
 | 2026-12-14 | intercom.help/lovespace | Collection, 25 / 50 sq ft unit | £149 / £199 | one-off |
-| 2026-11-28 | order.easystorage.com (browser, generic south-coast postcode) | Collect & Store 35 sq ft | £86.60/month (first 3 months £43.30); collection £129 | inc VAT; not re-checked |
+| 2026-11-28 | order.easystorage.com (browser, one generic postcode) | Collect & Store 35 sq ft | £86.60/month (first 3 months £43.30); collection £129 | inc VAT; not re-checked |
 | 2026-12-14 | easystorage.com/terms-conditions | Return more than 10 miles from collection | £6 per mile | inc VAT |
 | 2026-12-14 | sussexstoragecompany.co.uk/pricing | 250 cu ft container | £21 per week | insurance included; transport quoted separately |
 | 2026-12-14 | henfieldstorage.co.uk (Brighton) | 35 sq ft room | £9.83/week for 2 months, then £19.66/week | VAT basis not stated |
@@ -123,3 +123,4 @@ explorer_steps: 66
 - 2026-11-28 — created from a day-to-day research run (browser and plain fetches, nothing submitted; stopped before the collection address step).
 - 2026-12-04 — day-to-day run added easyStorage help-centre and review notes.
 - 2026-12-14 — built for publication from a day-to-day draft, generalised (merged a sibling draft's comparison providers). Re-checked read-only with plain fetches: Box Co. terms (changed: late-change fee now £125/£250 per container, distance charge rate no longer stated, peak-date charge and volume audit added, £50 early-return fee), Sussex Storage Co, LOVESPACE, Henfield (35 sq ft rate £19.38 → £19.66/week, 50 sq ft £25.48 → £25.20/week) and easyStorage terms. Not re-checked: Box Co. booking-flow and catalogue prices (catalogue 429, flow needs JS), easyStorage quote, Big Yellow, Trustpilot (403).
+- 2026-12-15 — verifier review after merge (tracert#56): spot-checks held (Sussex Storage Co £21/week per 250 cu ft container with insurance; LOVESPACE 50 sq ft £132/month, collection £199). Fixed: check 2 now quotes the page's actual wording (the old quote was a paraphrase), and the references to the researcher's own postcode area were generalised.

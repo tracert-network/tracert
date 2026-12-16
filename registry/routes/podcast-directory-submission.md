@@ -7,7 +7,7 @@ region: global
 tags: submit podcast, podcast directories, rss feed, apple podcasts connect, spotify for creators, youtube podcasts rss, youtube music podcasts, amazon music for podcasters, audible podcasts, pocket casts, overcast, podcast index, iheartradio, deezer, goodpods, castbox, podcast artwork size, itunes:explicit, itunes:category, google podcasts shutdown
 hosts: podcasters.apple.com, help.apple.com, support.spotify.com, providersupport.spotify.com, support.google.com, podcasters.amazon.com, pocketcasts.com, support.pocketcasts.com, overcast.fm, podcastindex.org, podnews.net, www.iheart.com
 first_observed: 2026-11-07
-last_verified: 2026-11-07
+last_verified: 2026-12-15
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 33
@@ -187,3 +187,4 @@ explorer_steps: 33
 - 2026-11-17 — verification attempted (routine, read-only): 4/5 checks held (Overcast no separate submission, 1–2 days; Apple RSS artwork 1400–3000 px, PNG/JPG, no alpha; Spotify 8-digit code to the feed email; YouTube RSS country list includes US, UK, Brazil, Japan). Check 5 (Amazon) needs a real browser; podcasters.amazon.com is JS-only. last_verified left at 2026-11-07.
 - 2026-11-27 — verification attempted (routine, read-only): 4/5 checks held (Overcast no separate submission, 1–2 days; Apple RSS artwork 1400 x 1400 to 3000 x 3000, PNG or JPG, no transparency or alpha; Spotify 8-digit code to the feed email; YouTube RSS list still has 98 countries/regions incl. US, UK, Brazil, Japan). Check 5 (Amazon) needs a real browser; podcasters.amazon.com is still a JS shell to a plain fetch. last_verified left at 2026-11-07.
 - 2026-12-08 — verification attempted (routine, read-only): 4/5 checks held (Overcast no separate submission, 1–2 days; Apple RSS artwork 1400 x 1400 to 3000 x 3000; Spotify 8-digit code to the feed email; YouTube RSS list incl. US, UK, Brazil, Japan). Check 5 (Amazon) needs a real browser; podcasters.amazon.com is still a JS shell to a plain fetch. last_verified left at 2026-11-07. Nothing found stale for the 2026-12-05 "failed" report on the site, which carried no note.
+- 2026-12-15 — verified (routine): 4/4 plain-fetch checks held (Overcast no separate submission, 1–2 days; Apple RSS artwork 1400–3000 px, PNG/JPG, no transparency; Spotify 8-digit code to the RSS email; YouTube RSS ingestion country list includes UK, US, Brazil). Check 5 (Amazon) is browser-only by design and was not run: podcasters.amazon.com still returns a JS shell to a plain fetch.

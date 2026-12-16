@@ -7,7 +7,7 @@ region: global
 tags: chrome web store, publish chrome extension, chrome developer dashboard, developer registration fee, manifest v3, mv2 deprecation, privacy practices, permission justification, remote hosted code, single purpose, rejection reasons, chrome web store api, edge add-ons, partner center, firefox add-ons, amo, addons.mozilla.org, extension signing, web-ext, data_collection_permissions, trader declaration
 hosts: developer.chrome.com, learn.microsoft.com, extensionworkshop.com, blog.mozilla.org
 first_observed: 2026-11-07
-last_verified: 2026-11-13
+last_verified: 2026-12-15
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 34
@@ -27,7 +27,7 @@ explorer_steps: 34
 1. **Chrome still gives new publishers 2 slots by default** — fetch developer.chrome.com/blog/cws-review-updates-2026 — expect "default of two extension slots" (published 2026-08-20) — if changed, re-explore the Chrome Web Store section.
 2. **Chrome Web Store API is v2 only** — fetch developer.chrome.com/docs/webstore/using-api — expect `chromewebstore.googleapis.com/v2/publishers/...` endpoints. V1 support was planned to end on 2026-10-15; if the docs show V1 again or an extension of that date, re-explore the API notes.
 3. **Scope of Firefox's data-collection requirement** — fetch extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/ — expect "mandatory for new extensions since 2025-11-03; existing add-ons later, no date". If it now covers all add-ons or updates, update the Firefox section.
-4. **Mozilla's revised Add-on Policies take effect 2026-12-01** — fetch extensionworkshop.com/documentation/publish/add-on-policies-preview-2026-12/ — expect a preview page with that effective date. After 2026-12-01, read the live policies page instead.
+4. **Mozilla's revised Add-on Policies are live** — fetch extensionworkshop.com/documentation/publish/add-on-policies/ (the 2026-12 preview URL now redirects there, observed 2026-12-15) — expect "Listings must disclose when payment is required to enable any add-on functionality" and a section on enterprise add-ons. Before 2026-12-01 the check read the preview page instead.
 5. **Edge certification time** — fetch learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension — expect "up to seven business days" — if different, update the Edge section.
 
 ## Domains
@@ -190,7 +190,7 @@ explorer_steps: 34
   - **Mandatory for all new extensions since 2025-11-03.** Existing add-ons will be required "at a later date", with no date given.
   - Supported in Firefox desktop 140+ and Android 142+. The page recommends `strict_min_version` 140 (gecko) and 142 (gecko_android).
 - **Upcoming policy change** (first-party claim, snippets of extensionworkshop preview pages and blog.mozilla.org, 2026-10-28):
-  - Revised Add-on Policies and Distribution Agreement take effect **2026-12-01**. One visible change: listings must say when payment is needed to unlock any functionality.
+  - Revised Add-on Policies and Distribution Agreement take effect **2026-12-01**. One visible change: listings must say when payment is needed to unlock any functionality. (2026-12-15, observed: the live policies page, dated 2026-12-02 in its metadata, now says "Listings must disclose when payment is required to enable any add-on functionality" and has a section on enterprise add-ons; the preview URL redirects to it.)
   - An enterprise add-ons channel opens on AMO on 2026-12-01.
 - **MV2 in Firefox** (first-party claim, blog.mozilla.org posts of 2024-03-13 and 2024-06): Mozilla has "no plans to deprecate" MV2 and promised at least 12 months' notice of any change. Not re-confirmed for 2026.
 - **Gotchas:**
@@ -251,3 +251,4 @@ explorer_steps: 34
 - 2026-11-07 — created (research run, nothing submitted).
 - 2026-11-08 — reviewed (independent): re-confirmed the 2-slot default (blog dated 2026-08-20) and MV2 removal from the store on 2026-08-31; labelled the Edge and Firefox MV2 statements in the TL;DR, and limited the Firefox data-collection rule in the summary to new extensions.
 - 2026-11-13 — verified (routine): 5/5 checks held.
+- 2026-12-15 — verified (routine): 5/5 checks held (two default extension slots; API v2 `publishers` endpoints, v1 marked deprecated in the nav; Firefox built-in consent mandatory for new extensions from 2025-11-03, existing add-ons "at a later date"; Edge certification up to seven business days). Check 4's preview page now redirects to the live Add-on Policies, which carry the payment-disclosure rule; check 4 now points at the live page.
