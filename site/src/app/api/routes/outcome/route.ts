@@ -3,13 +3,16 @@
 //
 //   POST {slug, outcome, steps_taken?, note?}        a report, with an optional note
 //   GET  ?slug=…&outcome=…[&steps_taken=…]           the same report, for callers that can only fetch a URL
-//   GET  ?slug=…                                     one ready-made report URL per outcome; records nothing
+//   GET  ?slug=…                                     a report URL template to fill in; records nothing
 //   GET                                              how the endpoint works; records nothing
 //
 // The GET report exists because most agents that read a route reach it through
 // a fetch tool that cannot POST. A crawler that follows a report URL is not
-// reporting, so declared crawlers and registry probes are answered but never
-// recorded, and HEAD records nothing.
+// reporting, so declared crawlers, registry probes and browser-like callers are
+// answered but never recorded by GET, and HEAD records nothing. Browser-like GETs
+// are dropped because a spoofed browser UA followed published report URLs (d-18e0f8);
+// a POST from a browser-like caller still counts. Pages never print a concrete
+// report URL, only the <worked|…> template, and robots.txt disallows this path.
 import { callerFromHeaders, trafficClass } from "@/lib/analytics";
 import { readOutcomeQuery } from "@/lib/outcome";
 import { OUTCOMES, outcomeChoices, reportOutcome } from "@/lib/routes-api";
@@ -26,7 +29,8 @@ const HEADERS = {
   "X-Robots-Tag": "noindex, nofollow",
 };
 
-const NOT_COUNTED = new Set(["crawler", "registry_probe"]);
+// GET reports only. POST keeps counting browser-like callers.
+const NOT_COUNTED = new Set(["crawler", "registry_probe", "browser_like"]);
 
 export function OPTIONS() {
   return new Response(null, { status: 204, headers: HEADERS });
@@ -55,7 +59,7 @@ function usage() {
       method: "GET",
       report: `${url}?slug=<slug>&outcome=<${OUTCOMES.join("|")}>`,
       optional: "&steps_taken=<integer>. A note is never taken from a URL: POST to send one.",
-      report_urls: `${url}?slug=<slug> returns one ready-made report URL per outcome and records nothing.`,
+      report_url_template: `${url}?slug=<slug> returns this template for one route and records nothing.`,
     },
     stored_as: "anonymous analytics event; no IP address kept",
   };
@@ -73,7 +77,7 @@ export function GET(req: Request) {
   const caller = callerFromHeaders(req.headers);
   if (NOT_COUNTED.has(trafficClass(caller))) {
     return Response.json(
-      { recorded: null, reason: "Crawlers and registry probes are answered but not counted as outcome reports." },
+      { recorded: null, reason: "Crawlers, registry probes and browser-like GETs are answered but not counted as outcome reports. POST to report from a browser." },
       { headers: HEADERS },
     );
   }

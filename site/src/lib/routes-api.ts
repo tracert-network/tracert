@@ -95,8 +95,9 @@ export interface OutcomeInput {
 }
 
 /**
- * What a slug-only GET returns: one ready-made report URL per outcome, for fetch
- * tools that only open URLs they have already been shown. Records nothing.
+ * What a slug-only GET returns: a report URL template to fill in. Records nothing.
+ * It is a template, not one ready-made URL per outcome, because crawlers followed
+ * those concrete URLs and filed reports nobody made (d-18e0f8).
  */
 export function outcomeChoices(slug: string) {
   const r = getRoute(slug);
@@ -109,8 +110,8 @@ export function outcomeChoices(slug: string) {
     body: {
       route: { slug: r.slug, title: r.title, last_verified: r.last_verified },
       recorded: null,
-      how: "Nothing is recorded yet. Fetch the one URL below that matches how the route went for you. That records a single anonymous report.",
-      report_urls: Object.fromEntries(OUTCOMES.map((o) => [o, `${base}&outcome=${o}`])),
+      how: "Nothing is recorded yet. Replace <outcome> in report_url_template with the one word that matches how the route went for you, then fetch it. That records a single anonymous report.",
+      report_url_template: `${base}&outcome=<${OUTCOMES.join("|")}>`,
       optional:
         "Append &steps_taken=<tool calls you spent on the task>. To say what changed, POST a note instead: a note is never taken from a URL.",
       stored_as: "An anonymous analytics event (route, outcome, step count). No IP address or personal data is kept.",

@@ -279,14 +279,21 @@ const REQUIRED_ARG: Record<string, string> = {
 // Callers whose tool call could be someone getting work done. Probes, crawlers,
 // our own checks and fake browsers call tools too, but only to look at them.
 const REAL_CALLER_CLASSES = new Set(["ai_assistant", "mcp_client", "tool", "browser"]);
-// What tool testers type into a search box.
-const TEST_QUERY = /^(test(ing)?|hello( world)?|hi|foo|bar|ping|example|sample|asdf|x+)$/i;
+// What tool testers type into a search box, and the placeholders a client
+// sends when it fills a tool schema without a real task ("<keywords>",
+// "{query}", "your query").
+const TEST_QUERY =
+  /^(test(ing)?|hello( world)?|hi|foo|bar|ping|example|sample|asdf|x+|<[^<>]*>|\{\{?[^{}]*\}?\}|\[[^[\]]*\]|\$\{?\w+\}?|(your|my|a|the|search|example) (search )?(query|keywords?|terms?)( here)?|query|keywords?|search terms?)$/i;
+// Client names that say they are a test, a demo or a health check
+// ("mcp-test", "acme_demo", "Route Oracle", "liveness-probe").
+const TEST_CLIENT = /(^|[-_ ])(test|testing|demo|liveness|probe|oracle)([-_ ]|$)/i;
 
 /**
  * The north-star proxy: one `real_tool_call` event for each call that looks
  * like use rather than inspection. That means a tool that exists, called by
- * a caller that is not internal, a probe, a crawler or a fake browser, with a
- * query that is not a tester's placeholder, and with the argument the tool
+ * a caller that is not internal, a probe, a crawler, a fake browser or a client
+ * named as a test, demo or liveness check, with a query that is not a tester's
+ * placeholder, and with the argument the tool
  * needs (a call without it fails validation: schema poking, not use). Covers MCP tools/call and the
  * keyless HTTP equivalents (/api/routes/search, and /api/routes/outcome by POST
  * or by a GET that carries one of the four outcomes; a GET without one is
@@ -319,6 +326,7 @@ export function realToolCalls(caller: Caller, events: GaEvent[], knownTools: rea
     if (p.missing_arg) continue;
     const mcpClient = str(p.mcp_client);
     if (!REAL_CALLER_CLASSES.has(trafficClass(caller, mcpClient))) continue;
+    if ((mcpClient && TEST_CLIENT.test(mcpClient)) || TEST_CLIENT.test(agentName(caller.ua || ""))) continue;
     const query = str(p.query);
     if (query !== undefined && TEST_QUERY.test(query.trim())) continue;
     out.push({
