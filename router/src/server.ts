@@ -75,7 +75,7 @@ server.registerTool(
       "Executes a free or quote-authorized task and returns a TRACE Receipt binding the request, terms, outcome and evidence. This WRITES EXTERNAL STATE (e.g. publishes a public listing) — inspect the capability and confirm user intent first. Send an idempotency_key (8-128 chars) so retries can never double-execute; every invocation reaches an explicit terminal state with machine-actionable reasons on rejection or failure.",
     inputSchema: {
       capability_id: z.string(),
-      input: z.record(z.unknown()).describe("Payload conforming to the capability's input schema (see get_capability)"),
+      input: z.record(z.string(), z.unknown()).describe("Payload conforming to the capability's input schema (see get_capability)"),
       quote_id: z.string().optional().describe("Quote to bind the execution to; optional for free capabilities"),
       idempotency_key: z.string().min(8).max(128).optional().describe("Caller-chosen key making the invocation safely retriable"),
     },

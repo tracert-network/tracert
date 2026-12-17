@@ -32,6 +32,10 @@ jobs:
           node-version: 22
       - run: npm ci
         working-directory: router
+      # Production deps only, critical only: a fresh high advisory shouldn't
+      # block route PRs; highs are handled in dedicated deps PRs.
+      - run: npm audit --omit=dev --audit-level=critical
+        working-directory: router
       # The smoke test spawns the stdio server, which reads ../registry — the
       # whole repo is checked out, so the sibling path resolves in CI.
       - run: npm test
@@ -46,6 +50,10 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+        working-directory: site
+      # Production deps only, critical only: a fresh high advisory shouldn't
+      # block route PRs; highs are handled in dedicated deps PRs.
+      - run: npm audit --omit=dev --audit-level=critical
         working-directory: site
       # Analytics classifier: catalog probes, fake browsers and real tool calls.
       - run: npm test
