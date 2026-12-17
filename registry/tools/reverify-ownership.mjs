@@ -38,8 +38,11 @@ for (const file of findManifestFiles()) {
   const prov = c.provenance?.integration_status;
   if (WRAPPERS.has(prov)) continue; // maintainer-vouched; no ownership file expected
 
+  const isNew = !caps[c.id];
   const st = (caps[c.id] ??= { consecutive_failures: 0, last_ok: null, last_checked: null, suspended: false });
-  const before = JSON.stringify(st);
+  // Only a change in failure count or suspension is worth a commit (each one
+  // redeploys production); timestamps alone ride along with the next real change.
+  const before = JSON.stringify([st.consecutive_failures, st.suspended]);
   st.last_checked = now;
 
   const res = await verifyOwnership(m.provider?.url, m.provider?.id, c.id);
@@ -58,7 +61,7 @@ for (const file of findManifestFiles()) {
       if (setStatus(file, "active", "suspended")) { st.suspended = true; suspended.push(c.id); }
     }
   }
-  if (JSON.stringify(st) !== before) changed = true;
+  if (isNew || JSON.stringify([st.consecutive_failures, st.suspended]) !== before) changed = true;
 }
 
 if (changed) writeFileSync(STATE_PATH, JSON.stringify(stateDoc, null, 2) + "\n");
