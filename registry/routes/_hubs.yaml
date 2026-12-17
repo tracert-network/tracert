@@ -11,7 +11,7 @@
 hubs:
   - slug: launch-a-software-product
     title: "How to launch a software product: where to list it, and in what order"
-    summary: "A sequenced launch checklist: get indexed, claim review-site profiles, start launch-directory queues, then communities and the stores for your product type."
+    summary: "A sequenced launch checklist: get indexed, claim review-site profiles, start launch-directory queues, then pitch newsletters, visit communities and try the stores for your product type."
     intro: >-
       Launching mostly means getting listed in the places people and AI agents already
       search, in an order that respects their queues and rules. Many "free" listings cost a
@@ -51,6 +51,9 @@ hubs:
           - slug: free-ai-tool-directories
             label: "Add AI-tool directories"
             why: "For an AI product, add AI-tool directories. A few accept submissions over an API."
+          - slug: tool-newsletters-free-submission
+            label: "Pitch a specialist newsletter"
+            why: "Choose one whose readers have the problem you solve. Check whether it accepts commercial tools and draft a pitch around a working example."
           - slug: dev-tool-launch-communities
             label: "Post in communities, last"
             why: "Communities come last, once there's something people can try. Posts there must be written by a human."
