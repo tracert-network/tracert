@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { after } from "next/server";
-import { isEntry, planEvent, isGuide, productURL, recommendations } from "@/lib/launch-plan";
+import { isGuide, productURL, recommendations } from "@/lib/launch-plan";
 import { command, deliver, digest, mailConfig, planLifetime, reserve, ticket } from "@/lib/plan-mail";
 import { callerFromHeaders, sendServerEvents } from "@/lib/analytics";
+import { isEntry, planEvent } from "@/lib/launch-plan";
 import { SITE_ORIGIN } from "@/lib/registry";
 
 export const runtime = "nodejs";

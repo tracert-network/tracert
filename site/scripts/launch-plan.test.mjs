@@ -1,3 +1,13 @@
+import {
+  apiRows,
+  listingKey,
+  startupSlugs,
+  possibleStartup,
+  duplicateGuide,
+  isEntry,
+  plannerBeacon,
+} from "../src/lib/launch-plan.ts";
+
 import test from "node:test";
 import assert from "node:assert/strict";
 import { guides, isGuide, productURL, recommendations, listingMatch } from "../src/lib/launch-plan.ts";
@@ -79,34 +89,6 @@ test("transactional delivery disables tracking and checks the recipient receipt"
   await assert.rejects(send());
 });
 
-test("preview deployments cannot send even with credentials", (t) => {
-  const original = process.env;
-  t.after(() => {
-    process.env = original;
-  });
-  process.env = {
-    VERCEL_ENV: "preview",
-    AHASEND_ACCOUNT_ID: "test",
-    AHASEND_API_KEY: "test",
-    PLAN_REDIS_URL: config.redis,
-    PLAN_REDIS_TOKEN: "test",
-    PLAN_HASH_SECRET: config.secret,
-  };
-  assert.equal(mailConfig(), null);
-  process.env.VERCEL_ENV = "production";
-  assert.ok(mailConfig());
-});
-
-import {
-  apiRows,
-  listingKey,
-  startupSlugs,
-  possibleStartup,
-  duplicateGuide,
-  isEntry,
-  plannerBeacon,
-} from "../src/lib/launch-plan.ts";
-
 test("the duplicate guide is an entry, never a recommendation category", () => {
   assert.ok(isEntry(duplicateGuide));
   assert.ok(!isGuide(duplicateGuide));
@@ -155,4 +137,22 @@ test("NeuronFeed allows only safe profile links and suggests former names on sim
   for (const url of ["https://openai.com/app", "https://openai.example.org", "https://github.com/openai/repo"])
     assert.equal(possibleStartup(url, slugs), undefined);
   assert.equal(startupSlugs("unavailable"), null);
+});
+
+test("preview deployments cannot send even with credentials", (t) => {
+  const original = process.env;
+  t.after(() => {
+    process.env = original;
+  });
+  process.env = {
+    VERCEL_ENV: "preview",
+    AHASEND_ACCOUNT_ID: "test",
+    AHASEND_API_KEY: "test",
+    PLAN_REDIS_URL: config.redis,
+    PLAN_REDIS_TOKEN: "test",
+    PLAN_HASH_SECRET: config.secret,
+  };
+  assert.equal(mailConfig(), null);
+  process.env.VERCEL_ENV = "production";
+  assert.ok(mailConfig());
 });
