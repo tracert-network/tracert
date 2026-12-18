@@ -1,3 +1,4 @@
+import { directoryActions, directoryGuide } from "@/lib/launch-plan";
 // Shared logic for the route tools — used by the HTTP API (/api/routes/*) and
 // the hosted MCP gateway (find_routes, get_route, report_route_outcome), so an
 // agent gets the same answer whichever way it calls.
@@ -73,6 +74,7 @@ export function getRouteFull(slug: string) {
   if (!r) return undefined;
   return {
     slug: r.slug,
+    ...(r.slug === directoryGuide ? { submission_templates: directoryActions() } : {}),
     title: r.title,
     last_verified: r.last_verified,
     method: r.method,

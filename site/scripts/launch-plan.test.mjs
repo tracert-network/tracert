@@ -3,6 +3,11 @@ import assert from "node:assert/strict";
 import { guides, isGuide, productURL, recommendations, listingMatch } from "../src/lib/launch-plan.ts";
 import { deliver, mailConfig, reserve, ticket } from "../src/lib/plan-mail.ts";
 
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { directoryActions, directoryGuide, directoryRoute } from "../src/lib/launch-plan.ts";
+import { brief, report, statusReport } from "./directory-brief.mjs";
+
 test("only accept public product links without secrets or tracking", () => {
   assert.equal(productURL(" Example.com/app "), "https://example.com/app");
   for (const input of [
@@ -95,4 +100,85 @@ test("preview deployments cannot send even with credentials", (t) => {
   assert.equal(mailConfig(), null);
   process.env.VERCEL_ENV = "production";
   assert.ok(mailConfig());
+});
+
+const contract = { submit: { method: "POST", url: "https://otra.city/api/plots/submit" } };
+const tagged = contract.submit.url + "?ref=tracert.site";
+const pf = "https://www.promptfrenzy.com/api/directory/submit?ref=tracert.site";
+const plot = {
+  slug: "field-notes", name: "Field Notes", url: "https://notes.example.org/",
+  builder: "Field Notes team", category: "productivity", pricing: "freemium",
+  description: "Transcribes interviews and groups notes by speaker.",
+};
+const pending = { accepted: false, pending: true, pending_listing: {
+  note: "Add otra.city/s/field-notes to https://notes.example.org/", expires: "2027-01-01T12:00:00Z",
+} };
+const sample = { plot, viaRoute: true, html: "<p>Field Notes</p>" };
+
+test("owner can deploy HTML: dry correction, approved submission, deployment, live", () => {
+  const owner = { ...sample, editor: "owner", badge: true, html: "<p>otra.city/s/field-notes</p>" };
+  const draft = brief(owner, contract);
+  assert.deepEqual(draft.matches, ["otra.city", "PromptFrenzy"]);
+  assert.equal(draft.publication, undefined);
+  assert.equal(draft.badgeDraft.url, pf);
+  assert.equal(draft.badgeDraft.body.discovery_source, directoryRoute);
+  assert.equal(directoryActions(contract).promptfrenzy.retry.url, pf);
+  assert.equal(draft.proof.served, true);
+  const bad = brief({ ...owner, plot: { ...plot, name: "x".repeat(25) } }, contract);
+  assert.deepEqual(report(bad.validation, 422, { report: ["FAIL name"] }),
+    { state: "correct and revalidate", issues: ["FAIL name"] });
+  const approved = brief({ ...owner, publication: true }, contract);
+  for (const req of [bad.validation, approved.retry, approved.publication]) {
+    assert.equal(req.method, "POST");
+    assert.equal(req.url, tagged);
+    assert.equal(req.body.discovery_source, directoryRoute);
+    assert.equal(req.body.plot.discovery_source, undefined);
+  }
+  assert.deepEqual(approved.retry.body, { plot, discovery_source: directoryRoute, dry: true });
+  assert.equal(report(approved.retry, 200, { report: ["PASS"] }).state, "validation only");
+  assert.equal("dry" in approved.publication.body, false);
+  const permalink = "https://otra.city/s/field-notes";
+  const accepted = { accepted: true, pr_url: "https://example.org/pr/1", permalink };
+  assert.deepEqual(report(approved.publication, 200, accepted),
+    { state: "accepted awaiting deployment", pr: accepted.pr_url, permalink });
+  assert.equal(statusReport(plot, 202, { stage: "deploying" }), "deploying");
+  assert.equal(statusReport(plot, 200, { live: false, permalink }), "unconfirmed");
+  assert.equal(statusReport(plot, 200, { live: true, permalink }), "live");
+});
+
+test("developer needed: dry 202 holds nothing, real 202 requires explicit consent and returns note", () => {
+  const developer = { ...sample, editor: "developer", publication: true };
+  const draft = brief(developer, contract);
+  assert.deepEqual(draft.matches, ["otra.city"]);
+  assert.equal(draft.proof.served, false);
+  assert.equal(report(draft.validation, 202, pending).state, "would await proof, no hold");
+  assert.equal(draft.publication, undefined);
+  const approved = brief({ ...developer, automatic: true }, contract);
+  assert.equal(approved.publication.url, tagged);
+  assert.equal("dry" in approved.publication.body, false);
+  assert.deepEqual(report(approved.publication, 202, pending), { state: "awaiting proof", ...pending.pending_listing });
+  assert.equal(directoryActions(contract).otra.publish_or_hold.automatic_publication_days, 14);
+  assert.equal("discovery_source" in brief({ ...developer, viaRoute: false }, contract).validation.body, false);
+});
+
+test("no links and no editor: only eligible alternatives, no hold even with approval", () => {
+  const locked = brief({ ...sample, editor: "none", contact: true, account: true, publication: true, automatic: true }, contract);
+  assert.deepEqual(locked.matches, ["NeuronFeed", "AZN8"]);
+  assert.equal(locked.neuron.body.website, plot.url);
+  for (const key of ["validation", "publication", "retry", "badgeDraft"]) assert.equal(key in locked, false);
+  assert.deepEqual(brief({ ...sample, editor: "owner", badge: false }, contract).matches, ["otra.city"]);
+  assert.throws(() => directoryActions({ submit: { method: "POST", url: "https://example.org/" } }));
+});
+
+test("route and snapshot preserve POST attribution, example bodies and source hash", () => {
+  const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
+  const raw = read("../../registry/routes/" + directoryGuide + ".md");
+  const row = JSON.parse(read("../src/generated/routes.json")).find(r => r.slug === directoryGuide);
+  assert.equal(row.raw, raw);
+  assert.equal(row.sha256, "sha256:" + createHash("sha256").update(raw).digest("hex"));
+  const posts = [...row.body.matchAll(/POST (https:\/\/(?:otra\.city|www\.promptfrenzy\.com)[^`\s]+)/g)];
+  assert.deepEqual(posts.map(m => m[1]), [pf, tagged, tagged, tagged]);
+  const bodies = [...row.body.matchAll(/```json\n([^]*?)\n```/g)].map(m => JSON.parse(m[1]));
+  assert.equal(bodies[1].dry, true);
+  for (const body of bodies) assert.equal(body.discovery_source, directoryRoute);
 });

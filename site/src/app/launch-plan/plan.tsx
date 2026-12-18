@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon, planKey } from "@/components/launch-planner";
 import {
+  accessNote,
+  directoryGuide,
   guides,
   isGuide,
   listingMatch,
@@ -292,7 +294,7 @@ export function Plan({ emailEnabled, preview }: { emailEnabled: boolean; preview
     );
   const { url, guide } = product;
   const steps = recommendations(guide, url);
-  const download = [url, ...steps.map((s) => [s.name, s.why, s.source, s.draft].filter(Boolean).join("\n"))].join(
+  const download = [url, ...(guide === directoryGuide ? [accessNote] : []), ...steps.map((s) => [s.name, s.why, s.source, s.draft].filter(Boolean).join("\n"))].join(
     "\n\n",
   );
   const open = () => modal.current?.showModal();
@@ -337,8 +339,7 @@ export function Plan({ emailEnabled, preview }: { emailEnabled: boolean; preview
             <span>{steps.length} options</span>
           </div>
           <p className="muted small">
-            Based on your selected product type. Verify eligibility and replace bracketed details before
-            submitting.
+            {guide === directoryGuide ? accessNote : "Based on your selected product type. Verify eligibility and replace bracketed details before submitting."}
           </p>
           {steps.map((step, i) => (
             <article className="stop" key={guide + step.name}>

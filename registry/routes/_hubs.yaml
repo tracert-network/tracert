@@ -53,7 +53,7 @@ hubs:
             why: "Start launch-platform queues now: most free tiers mean waiting weeks or adding a backlink."
           - slug: free-ai-tool-directories
             label: "Add AI-tool directories"
-            why: "For an AI product, add AI-tool directories. A few accept submissions over an API."
+            why: "Check site-edit access before choosing AI directories. Compare proof, accounts and review times. Get approval for publication, including automatic holds."
           - slug: tool-newsletters-free-submission
             label: "Pitch a specialist newsletter"
             why: "Choose one whose readers have the problem you solve. Check whether it accepts commercial tools and draft a pitch around a working example."
