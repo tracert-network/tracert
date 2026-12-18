@@ -14,7 +14,7 @@
     "build": "next build",
     "start": "next start",
     "pretest": "node scripts/build-routes.mjs",
-    "test": "node --experimental-strip-types --test scripts/analytics.test.mjs scripts/outcome.test.mjs scripts/route-search.test.mjs scripts/route-related.test.mjs scripts/demand.test.mjs scripts/privacy.test.mjs"
+    "test": "node --experimental-strip-types --test scripts/analytics.test.mjs scripts/outcome.test.mjs scripts/route-search.test.mjs scripts/route-related.test.mjs scripts/demand.test.mjs scripts/privacy.test.mjs scripts/launch-plan.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.3.0",

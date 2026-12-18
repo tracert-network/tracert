@@ -61,6 +61,23 @@ export default function Privacy() {
           browser: <strong>the site sets no cookies</strong> and loads no third-party scripts. If you block the request,
           the site works the same.
         </p>
+        <h3>Launch plans</h3>
+        <p>
+          Your public product URL and guide are kept in session storage in this tab. We compare the URL locally with
+          a public PromptFrenzy directory snapshot. We operate both sites. We do not visit the URL or send it to analytics.
+          Close the tab to clear the local plan.
+        </p>
+        <p>
+          If you request an email, we use your address to deliver a private link. Anyone with that link can view the
+          plan for seven days. Our Redis store keeps the URL and guide for that period. It also holds your email
+          while a request to subscribe is pending, for at most seven days. We limit requests using keyed hashes of
+          IP and email addresses for up to a day.
+        </p>
+        <p>
+          Updates are optional. Confirm through the emailed plan to subscribe. We keep the confirmed address,
+          product URL, guide and consent dates for up to one year or until you unsubscribe. Use the removal link in
+          an update or contact us to stop. A one-time plan request does not subscribe you.
+        </p>
         <h3>Things you send us</h3>
         <ul>
           <li>
@@ -123,6 +140,11 @@ export default function Privacy() {
       <section>
         <h2>Who else receives data</h2>
         <ul>
+          <li>
+            <strong>AhaSend</strong> delivers requested plan emails, including the private link. We disable open
+            and click tracking and request zero days of content retention and one day of delivery metadata.
+            <strong> Upstash</strong> provides Redis storage for plan links, rate limits and subscriptions.
+          </li>
           <li>
             <strong>Vercel</strong> hosts the site (<a href="https://vercel.com/legal/privacy-policy">privacy policy</a>).
           </li>
