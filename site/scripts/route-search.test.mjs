@@ -129,3 +129,9 @@ test("region filter keeps global routes and drops other regions", () => {
   const r = rankRoutes(INDEX, "laser cutting quote", { region: "US" });
   assert.ok(r.hits.every((h) => h.route.region === "global" || h.route.region === "US"));
 });
+
+test("pre-submission duplicate checks lead to the listing guide", () => {
+  for (const query of ["check if my product is already listed", "duplicate directory listings", "where is my SaaS already listed"]) {
+    assert.equal(slugs(query)[0], "check-existing-product-listings", query);
+  }
+});

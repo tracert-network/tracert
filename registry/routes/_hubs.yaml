@@ -42,6 +42,9 @@ hubs:
           - slug: new-site-search-indexing
             label: "Get the site indexed"
             why: "First, make the site findable. Directories and listings point at a site search engines can already crawl, and AI search tools draw on the same indexes."
+          - slug: check-existing-product-listings
+            label: "Check for existing listings"
+            why: "Look up the product and its former names before joining a queue. A stale profile may need an update instead of a second submission."
           - slug: saas-review-sites-free-listing
             label: "Claim review-site profiles"
             why: "Claim free review-site profiles early, because verification takes days and some sites reject unreleased products."
