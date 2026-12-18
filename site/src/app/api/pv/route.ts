@@ -1,3 +1,4 @@
+import { plannerBeacon } from "@/lib/launch-plan";
 import { after } from "next/server";
 import { beaconPath, callerFromHeaders, sendServerEvents } from "@/lib/analytics";
 
@@ -8,10 +9,12 @@ import { beaconPath, callerFromHeaders, sendServerEvents } from "@/lib/analytics
 export async function POST(request: Request) {
   const site = request.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return new Response(null, { status: 204 });
-  const path = beaconPath((await request.text()).slice(0, 500));
-  if (path) {
+  const body = (await request.text()).slice(0, 500);
+  const path = beaconPath(body);
+  const event = path ? { name: "js_page_view", params: { endpoint_type: "page", path } } : plannerBeacon(body);
+  if (event) {
     const caller = callerFromHeaders(request.headers);
-    const send = () => sendServerEvents(caller, [{ name: "js_page_view", params: { endpoint_type: "page", path } }]);
+    const send = () => sendServerEvents(caller, [event]);
     try {
       after(send);
     } catch {

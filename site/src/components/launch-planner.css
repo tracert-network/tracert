@@ -96,3 +96,8 @@
   .lp .dialog h2 {font-size:28px}
   .lp .mobilemail {display:flex;margin-top:16px}
 }
+.lp .url.lookup {max-width: 100%}
+.lp .lookup select {color:#151a18;background:white;min-height:48px;max-width:100%}
+.lp .skip .directory {border-top:1px solid var(--rule);padding:10px 0;margin:0}
+.lp .directory strong {display:block;color:var(--fg)}
+@media(max-width: 950px){.lp .url.lookup {flex-direction:column;align-items:stretch}}

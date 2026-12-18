@@ -174,11 +174,84 @@ export function recommendations(guide: Guide, url: string) {
 }
 
 // Same path and host only. A shared host, similar name or redirect is not evidence.
+export function listingKey(value: string) {
+  const u = new URL(value);
+  return u.hostname.replace(/^www\./, "") + u.pathname.replace(/\/$/, "");
+}
 export function listingMatch(url: string, rows: { url: string; slug: string }[]) {
-  function key(value: string) {
-    const u = new URL(value);
-    return u.hostname.replace(/^www\./, "") + u.pathname.replace(/\/$/, "");
-  }
-  const hit = rows.find((r) => /^[a-z0-9-]+$/.test(r.slug) && productURL(r.url) && key(r.url) === key(url));
+  const hit = rows.find(
+    (r) => /^[a-z0-9-]+$/.test(r.slug) && productURL(r.url) && listingKey(r.url) === listingKey(url),
+  );
   return hit ? "https://www.promptfrenzy.com/directory/" + hit.slug : null;
+}
+
+export const duplicateGuide = "check-existing-product-listings";
+export type Entry = Guide | typeof duplicateGuide;
+export function isEntry(value: unknown): value is Entry {
+  return value === duplicateGuide || isGuide(value);
+}
+
+// Only public, allowlisted guide paths enter GA. Never forward a form payload.
+export function planEvent(name: string, entry: Entry) {
+  return { name, params: { route_slug: entry, path: "/routes/" + entry } };
+}
+
+export function plannerBeacon(body: string) {
+  try {
+    const { event, entry } = JSON.parse(body);
+    if (isEntry(entry) && (event === "launch_plan_built" || event === "launch_plan_dialog_opened"))
+      return planEvent(event, entry);
+  } catch {
+    // Ignore malformed beacons.
+  }
+}
+
+export function apiRows(text: string) {
+  const rows: [string, string][] = [];
+  let section = "";
+  for (const line of text.split(/\r?\n/)) {
+    if (line.startsWith("### "))
+      section = line
+        .slice(4)
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9 -]/g, "")
+        .replaceAll(" ", "-");
+    const match = line.match(/^\|\s*\[[^\]]+\]\((https?:\/\/[^)]+)\)\s*\|/);
+    if (!match || !section || section.length > 100) continue;
+    const url = productURL(match[1]);
+    if (url) rows.push([listingKey(url), section]);
+  }
+  return rows.length ? rows : null;
+}
+
+export function startupSlugs(text: string) {
+  const slugs = Array.from(
+    text.matchAll(/^  https:\/\/neuronfeed\.com\/startups\/([a-z0-9-]{1,150})\s*$/gm),
+    (m) => m[1],
+  );
+  return slugs.length ? slugs : null;
+}
+
+export function startupName(url: string) {
+  const u = new URL(url);
+  const host = u.hostname.replace(/^www\./, "");
+  // Skip shared hosts, subdomains and paths. A slug alone only suggests a name.
+  const [name, suffix, extra] = host.split(".");
+  if (
+    extra ||
+    !suffix ||
+    u.pathname !== "/" ||
+    name.length < 3 ||
+    ["github", "gitlab", "bitbucket"].includes(name)
+  )
+    return;
+  return name;
+}
+
+export function possibleStartup(url:string, slugs:string[]) {
+  const name=startupName(url);
+  if (!name) return;
+  const slug = slugs.find((s) => s === name) || slugs.find((s) => s.endsWith("-formerly-" + name));
+  if (slug) return "https://neuronfeed.com/startups/" + slug;
 }
