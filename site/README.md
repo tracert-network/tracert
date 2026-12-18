@@ -34,7 +34,7 @@ The app lives in this `site/` subdirectory of the monorepo. In the Vercel projec
 
 ## Launch planner
 
-Start on /routes/free-ai-tool-directories and enter tracert.site to exercise a known PromptFrenzy match. The other four entry guides and the curated recommendations live in src/lib/launch-plan.ts. The URL stays in tab session storage until someone asks for email. Matching uses exact host and path (ignoring www and a trailing slash) against an hourly public snapshot. The planner never visits visitor-provided URLs. Results and plain text downloads work without any provider configuration.
+Start on /routes/free-ai-tool-directories and enter tracert.site to exercise a known PromptFrenzy match. The five category guides and /routes/check-existing-product-listings use the planner. The latter asks for a category before building a plan. The URL stays in tab session storage until someone asks for email. Matching runs locally against hourly snapshots. PromptFrenzy and Public APIs use host and path (ignoring www and a trailing slash). NeuronFeed uses profile slugs and former names for simple homepage URLs. Treat those suggestions as unverified. Missing sources are marked unavailable. The planner never visits visitor-provided URLs. Results and plain text downloads work without any provider configuration.
 
 Vercel previews show the email dialog with sending disabled. Production hides the email option unless all five server variables are present. Configure these only after verifying the sender and reviewing privacy and retention settings.
 
@@ -42,6 +42,20 @@ Vercel previews show the email dialog with sending disabled. Production hides th
 - PLAN_REDIS_URL and PLAN_REDIS_TOKEN for a dedicated Upstash Redis HTTPS REST database with EVAL support and no eviction. Use the REST endpoint, not a Redis connection string.
 - PLAN_HASH_SECRET with at least 32 random characters. Rotation invalidates private links and rate-limit keys. Migrate or remove outstanding subscriptions before rotating.
 
-Use isolated test credentials and mock delivery in development. Never put production secrets in a local build. The API accepts same-origin JSON POSTs. Fixed-window send limits are five per IP per hour, three per recipient per day and thirty total per day. A failed storage check blocks delivery. Monitor launch_plan_requested for queued requests by selected guide and js_page_view for /launch-plan. Neither event includes a product URL or recipient.
+Use isolated test credentials and mock delivery in development. Never put production secrets in a local build. The API accepts same-origin JSON POSTs. Fixed-window send limits are five per IP per hour, three per recipient per day and thirty total per day. A failed storage check blocks delivery. Monitor launch_plan_requested for queued requests by originating guide. Neither event includes a product URL or recipient.
 
 Private links expire after seven days. The optional checkbox requests a second confirmation on the emailed plan. Only confirmed records in plan:subscriber:* are eligible for future updates, for up to a year. No campaign runs automatically. Before any future send, recheck the active record and include its unsubscribe URL. Treat all stored values and links as private. Unsubscribing deletes the subscriber record. An opaque deduplication index may remain until expiry.
+
+### Planner conversion report
+
+Use Node 22. The report accepts tab-separated GA4 runReport rows with column headers. The query defaults to seven complete days. Pass start and end dates after --query for a specific window. Use complete days after deployment, as older events lack originating paths.
+
+```sh
+node --experimental-strip-types scripts/launch-funnel.mjs --query > /tmp/launch-query.json
+# Run this request with a read-only GA4 Data API client. For the operator's bin/ga client
+bin/ga report @/tmp/launch-query.json | node --experimental-strip-types scripts/launch-funnel.mjs
+```
+
+The report filters to browser traffic. Guide views use js_page_view. Plans count the first successful local load per build, excluding reloads and emailed links. Dialogs count opens of the form. Queued counts accepted delivery requests, including the subset that requested updates. Confirmed counts newly active email/product pairs after confirmation, excluding replacement of an active subscription. Unsubscribed counts successful removals. Expiry is automatic, so use Redis for the current active count.
+
+Ratios compare event totals within the same window. Visitors may repeat actions or confirm days later, so ratios can exceed 100%. A dash means the denominator is zero. No persistent visitor ID or product URL is needed for attribution.

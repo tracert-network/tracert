@@ -64,7 +64,10 @@ export default function Privacy() {
         <h3>Launch plans</h3>
         <p>
           Your public product URL and guide are kept in session storage in this tab. We compare the URL locally with
-          a public PromptFrenzy directory snapshot. We operate both sites. We do not visit the URL or send it to analytics.
+          public snapshots of PromptFrenzy, Public APIs and NeuronFeed. We also operate PromptFrenzy.
+          We do not visit your URL or send it to directories or analytics. We count plan builds, email dialog opens,
+          queued emails, requests for updates, new confirmed subscriptions and unsubscribes by originating guide.
+          These events exclude product URLs, email addresses and private links.
           Close the tab to clear the local plan.
         </p>
         <p>
