@@ -11,7 +11,7 @@ export const PRIVACY = {
   /** GA user-data retention (same page → User data). Read 2026-12-01. */
   analyticsUserRetention: "14 months",
   /** Date of the last change to what the page says (YYYY-MM-DD). */
-  updated: "2026-12-01",
+  updated: "2026-12-17",
 } as const;
 
 export const PLACEHOLDER = /^TODO\b/;

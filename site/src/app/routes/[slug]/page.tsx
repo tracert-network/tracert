@@ -1,3 +1,5 @@
+import { LaunchPlanner } from "@/components/launch-planner";
+import { isGuide } from "@/lib/launch-plan";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -117,6 +119,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       </nav>
       <h1 className="page-title">{r.title}</h1>
       <p className="lede">{r.summary ?? r.intent}</p>
+
+      {isGuide(slug) && <LaunchPlanner guide={slug} />}
 
       <dl className="facts">
         <div>
