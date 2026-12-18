@@ -1,13 +1,13 @@
 ---
 slug: ai-agent-marketplaces
 intent: Publish an AI agent, custom GPT or chatbot to a public agent marketplace or store so other people can find and use it.
-summary: "GPT Store is being retired (GPTs move to ChatGPT plugins); agent.ai now redirects to HubSpot BuilderPack. Live public paths: ChatGPT/Codex plugin directory, Microsoft Marketplace, Google Cloud Marketplace, Poe."
+summary: "The GPT Store was retired 2026-12-11 (GPTs move to ChatGPT plugins); agent.ai now redirects to HubSpot BuilderPack. Live public paths: ChatGPT/Codex plugin directory, Microsoft Marketplace, Google Cloud Marketplace, Poe."
 task_type: research
 region: global
 tags: gpt store, custom gpt, publish gpt, chatgpt apps, chatgpt plugins, apps sdk, plugin directory, codex plugins, gemini gems, share gem, gemini enterprise, agentspace, agent gallery, google cloud marketplace, a2a, agent card, copilot studio, microsoft 365 agent store, partner center, microsoft marketplace, poe bots, poe creator monetization, agent.ai, agent directory, agntcy, list my ai agent, chatbot marketplace
 hosts: developers.openai.com, help.openai.com, chatgpt.com, virtualizationreview.com, learn.microsoft.com, support.google.com, docs.cloud.google.com, poe.com, creator.poe.com, agent.ai, builderpack.com, docs.agntcy.org, dir.agntcy.org
 first_observed: 2026-11-07
-last_verified: 2026-12-04
+last_verified: 2026-12-18
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 34
@@ -16,7 +16,7 @@ explorer_steps: 34
 # How to publish an AI agent, custom GPT or chatbot to public agent stores and marketplaces
 
 ## TL;DR — fastest path
-- **Don't start a new custom GPT.** OpenAI is retiring custom GPTs and moving them to ChatGPT "plugins". Personal accounts can't publish new GPTs, and GPTs are scheduled to stop running on 2026-12-11 (first-party claim via search snippets of OpenAI help pages; OpenAI says the dates may change). For ChatGPT reach, build a **plugin** (MCP server and/or skills) and submit it at platform.openai.com/plugins. It lists in the universal directory shared by ChatGPT and Codex.
+- **Don't start a new custom GPT.** OpenAI is retiring custom GPTs and moving them to ChatGPT "plugins". Personal accounts can't publish new GPTs, and the standard retirement date, 2026-12-11 10 AM Pacific, has passed; only FedRAMP and approved Enterprise-deferral workspaces keep GPTs longer (first-party claim via a web-search summary of OpenAI's retirement FAQ, 2026-12-18; help.openai.com not opened). For ChatGPT reach, build a **plugin** (MCP server and/or skills) and submit it at platform.openai.com/plugins. It lists in the universal directory shared by ChatGPT and Codex.
 - **Microsoft:** public reach across organisations means a **Microsoft Marketplace** offer submitted through Partner Center (Microsoft 365 and Copilot program). Copilot Studio's own sharing only reaches your tenant: "Shared with you", plus an admin-approved "Built by your org" section of the Microsoft 365 Agent Store.
 - **Google:** Gems can be shared by link or set to Public, but there is no Gem gallery. Enterprise reach means listing an **A2A agent on Google Cloud Marketplace** through Producer Portal. Customer admins then add it to Gemini Enterprise.
 - **Poe** still has a creator monetization program (price-per-message set in bot code). Its main creator page returned 403, so payout terms are unverified.
@@ -25,7 +25,7 @@ explorer_steps: 34
 
 ## Verify first
 1. **agent.ai is gone as a marketplace.** One fetch of `https://agent.ai/`. Expect a 308 redirect to builderpack.com. If it serves an agent marketplace again, re-explore the agent.ai section.
-2. **Custom GPT retirement date still holds.** help.openai.com blocks automated fetches, so run one web search for "custom GPT retirement and migration FAQ". Expect retirement on 2026-12-11 (the Enterprise deferral date of 2027-02-11 is third-party). If the date has passed, treat the GPT Store as closed. If it was extended, re-explore the OpenAI GPT Store section.
+2. **Custom GPTs stay retired.** help.openai.com blocks automated fetches, so run one web search for "custom GPT retirement and migration FAQ". Expect the standard retirement (2026-12-11) to have happened, with only deferred workspaces left. If OpenAI reopened GPT publishing, re-explore the OpenAI GPT Store section.
 3. **OpenAI plugin submission flow unchanged.** One fetch of `https://developers.openai.com/plugins/deploy/submission.md`. Expect: portal at platform.openai.com/plugins, individual or business verification, ZIP upload, 5 positive and 3 negative test cases, and a video walkthrough. If not, re-explore the developers.openai.com section.
 4. **Microsoft public path unchanged.** One fetch of `https://learn.microsoft.com/en-us/plugins/publish-plugin-publicly` (the old microsoft-365/copilot/extensibility URL redirects there, 2026-11-24). Expect submission through Partner Center, either with Work IQ Dev Tools (`wiqd publish pc`) or in the portal, and an enrolled, verified publisher account in the Microsoft 365 and Copilot program (wording as of 2026-11-24, last updated 2026-11-16). If not, re-explore the learn.microsoft.com section.
 5. **Google A2A listing path unchanged.** One fetch of `https://docs.cloud.google.com/marketplace/docs/partners/ai-agents`. Expect an Agent Card JSON in Cloud Storage, Producer Portal, Google sign-in, and a gcloud command to go public. If not, re-explore the docs.cloud.google.com section.
@@ -36,7 +36,7 @@ Overview (2026-11-07; labels in the sections below):
 
 | Store | Who can publish | Review | Publisher cost | Discoverability | Status |
 |---|---|---|---|---|---|
-| OpenAI GPT Store | Not personal accounts (no new GPTs); managed workspaces depending on plan and admin settings | Automated policy check, appeal | Not stated | GPT directory (ending) | Retiring; GPTs stop 2026-12-11 |
+| OpenAI GPT Store | Not personal accounts (no new GPTs); managed workspaces depending on plan and admin settings | Automated policy check, appeal | Not stated | GPT directory (ended) | Retired 2026-12-11 (deferred workspaces later) |
 | ChatGPT/Codex plugin directory | Verified individual or business (OpenAI Platform org) | Automated scans + human review | Not stated | Plugin directory in ChatGPT and Codex | Active; replaced the app directory 2026-07-09 |
 | Microsoft Marketplace (M365 Copilot) | Publisher enrolled in Partner Center's Microsoft 365 and Copilot program | Certification | Not verified | Microsoft Marketplace / Agent Store | Active; not every package type eligible |
 | Copilot Studio (in-tenant) | Makers with a Copilot Studio environment | Tenant admin approval for org-wide | Licensing, not verified | Your tenant's Agent Store only | Active; not public |
@@ -58,15 +58,16 @@ Overview (2026-11-07; labels in the sections below):
   - Planned end of new GPT creation: 2026-09-25. The FAQ lists this date in its Enterprise timeline (re-checked via search snippet 2026-11-08). The third-party article below gives 2026-10-26 for Enterprise, so the sources disagree.
   - Scheduled retirement, when GPTs stop running and leave the GPT directory: **2026-12-11**.
   - The FAQ says dates are subject to change.
+  - (2026-12-18, first-party claim via a web-search summary of the FAQ; help.openai.com not opened): the standard retirement time was **2026-12-11 10 AM Pacific** and has passed. FedRAMP workspaces and Enterprise workspaces with an approved deferral get **2027-02-28**. After the cutoff only deferred customers can migrate in ChatGPT; Enterprise admins can migrate through the ChatGPT Admin plugin until 2027-02-28. Chat history with custom GPTs stays readable. Unverified on a page we opened.
 - **Retirement** (third-party, virtualizationreview.com, article dated 2026-09-28, observed):
   - New creation ends 2026-10-26 for Enterprise workspaces.
   - Retirement is 2026-12-11.
-  - Enterprise customers with approved deferrals can keep GPTs until 2027-02-11.
+  - Enterprise customers with approved deferrals can keep GPTs until 2027-02-11 (stale 2026-12-18: OpenAI's FAQ, via search summary, gives 2027-02-28).
   - Migration runs from My GPTs: instructions become a skill, knowledge files become plugin reference files, and connected apps can carry over.
   - Conversations, the selected model, sharing settings and Custom Actions don't carry over automatically. Custom Actions may need rebuilding as an app or MCP server.
   - Migrated plugins start private.
 - **Revenue sharing** (2026-11-07, third-party): OpenAI announced a builder revenue program for US builders (Q1 2024). WIRED and OpenAI community forum threads, seen via search, describe only an invite-only US pilot. I found no first-party confirmation of a broad or global payout program. SEO blogs claiming global payouts or typical earnings cite no OpenAI source; don't use them.
-- **Gotchas**: A GPT published now would stop running on 2026-12-11 if the schedule holds. Domain verification method (e.g. DNS TXT) is only claimed by a third-party blog and is unconfirmed.
+- **Gotchas**: (stale 2026-12-18: the 2026-12-11 retirement has passed) A GPT published now would stop running on 2026-12-11 if the schedule holds. Domain verification method (e.g. DNS TXT) is only claimed by a third-party blog and is unconfirmed.
 
 ### developers.openai.com — ChatGPT/Codex plugin directory: the live OpenAI path
 - **Access** (2026-11-07, observed): pages fetched without issue, including the `.md` variants.
@@ -109,7 +110,7 @@ Overview (2026-11-07; labels in the sections below):
   - Needs a publisher account enrolled in the **Microsoft 365 and Copilot program** in Partner Center.
   - In Partner Center: Marketplace offers > **Microsoft 365 and Copilot** tab > New offer > choose the offer type that supports the package > upload package or manifest > give reviewers testing instructions and access > submit for certification. (stale 2026-11-13: the page was rewritten, last updated 2026-11-11, and no longer spells out this click path; not re-checked inside Partner Center.)
   - **Rewritten page** (2026-11-13, observed, publish-plugin-publicly, last updated 2026-11-11): titled "Publish your plugin through Microsoft Marketplace". You "Submit the package through the supported Microsoft Partner Center offer type", complete the review, then make the approved offer available. Before you begin: the exact package version that passed validation and testing; confirmation that a supported Marketplace offer type accepts the package and its capabilities; a publisher account enrolled in the **Microsoft 365 and Copilot program**; permission to create and submit offers in Partner Center; listing details, privacy statement, terms of use and support information; customer setup instructions; and a named owner for updates, support, security response and retirement. It still warns "Not every plugin package is eligible" and says not to substitute a different offer type.
-  - **Rewritten again** (2026-11-24, observed, now at learn.microsoft.com/en-us/plugins/publish-plugin-publicly, ms.date 2026-11-16): titled "Publish your Microsoft 365 Copilot plugin to Microsoft Marketplace". Two publishing routes: **Work IQ Dev Tools** (`wiqd publish pc`, "recommended pro-code route": create the offer, fill the draft listing, upload package and images, submit with explicit authorization, track status) or the **Partner Center portal**. The portal steps are spelled out again: sign in to Partner Center, open Marketplace offers, select the Microsoft 365 and Copilot program, confirm the publisher (it can't be changed later), then create the offer, reserve its name and complete product setup. Prerequisites now say "an enrolled, verified publisher account" and a seller role authorized to create and submit offers. Microsoft controls certification and live publication. The "Not every plugin package is eligible" sentence no longer appears on this page.
+  - **Rewritten again** (2026-11-24, observed, now at learn.microsoft.com/en-us/plugins/publish-plugin-publicly, ms.date 2026-11-16; ms.date 2026-12-10 on 2026-12-18 with the same two routes and prerequisites): titled "Publish your Microsoft 365 Copilot plugin to Microsoft Marketplace". Two publishing routes: **Work IQ Dev Tools** (`wiqd publish pc`, "recommended pro-code route": create the offer, fill the draft listing, upload package and images, submit with explicit authorization, track status) or the **Partner Center portal**. The portal steps are spelled out again: sign in to Partner Center, open Marketplace offers, select the Microsoft 365 and Copilot program, confirm the publisher (it can't be changed later), then create the offer, reserve its name and complete product setup. Prerequisites now say "an enrolled, verified publisher account" and a seller role authorized to create and submit offers. Microsoft controls certification and live publication. The "Not every plugin package is eligible" sentence no longer appears on this page.
   - Applicable rules: Marketplace certification policies, Microsoft 365 store validation guidelines for agents, and an optional Microsoft 365 App Compliance certification.
   - The page warns: "Not every plugin package is eligible". Don't substitute package types. (stale 2026-11-24: this sentence is no longer on the page; it now says to use the offer type and accepted package format specified for the package.)
   - Listing needs a privacy statement, terms of use, support info, regions and setup instructions.
@@ -181,7 +182,7 @@ Overview (2026-11-07; labels in the sections below):
 
 ## Dead ends
 - **agent.ai**: redirects to HubSpot BuilderPack (observed 2026-11-07). No marketplace.
-- **New custom GPTs**: personal accounts can't publish, and all GPTs are scheduled to stop on 2026-12-11. Effort is better spent on a ChatGPT plugin.
+- **New custom GPTs**: personal accounts can't publish, and GPTs outside deferred workspaces were retired on 2026-12-11 (search summary of OpenAI's FAQ, 2026-12-18). Effort is better spent on a ChatGPT plugin.
 - **GPT Store revenue share**: no first-party evidence of a broad program. SEO "payout guides" are unsourced.
 - **Gemini Gem gallery**: none found. Sharing is link- or Drive-style only.
 - **Copilot Studio "publish to store"**: Copilot Studio only reaches your own tenant. Public reach requires a Partner Center Marketplace offer, and package eligibility is conditional.
@@ -211,7 +212,7 @@ No first-party publisher fees were found for any store in this route. Don't infe
 - Accepting publisher agreements and policy attestations, setting tax and payout details, and choosing commercial pricing.
 - Recording the walkthrough video and creating reviewer credentials.
 - Tenant admin approval for Copilot Studio org-catalog listings, and customer admin enablement for Gemini Enterprise and Microsoft Marketplace installs.
-- Deciding whether to migrate existing GPTs before 2026-12-11. Per the FAQ (first-party claim via search snippet, 2026-11-08), the original GPT becomes read-only after migration and its creator can't delete it.
+- Migrating existing GPTs (the standard 2026-12-11 deadline has passed; deferred Enterprise workspaces have until 2027-02-28 per a search summary, 2026-12-18). Per the FAQ (first-party claim via search snippet, 2026-11-08), the original GPT becomes read-only after migration and its creator can't delete it.
 
 ## Changelog
 - 2026-11-07 — created (research run, nothing submitted).
@@ -219,3 +220,4 @@ No first-party publisher fees were found for any store in this route. Don't infe
 - 2026-11-13 — verification (routine): 4/5 checks held (agent.ai 308 to builderpack.com; custom GPT retirement still 2026-12-11 per a web search of the help article; OpenAI plugin submission requirements; Google A2A listing path). Check 4 failed in part: Microsoft rewrote publish-plugin-publicly on 2026-11-11. Partner Center and the Microsoft 365 and Copilot program still hold, but the click path is no longer documented, so it is marked stale, the new prerequisites are added and check 4 is reworded. last_verified left at 2026-11-07.
 - 2026-11-24 — verification (routine): 4/5 checks held (agent.ai 308 to builderpack.com; custom GPT retirement still 2026-12-11 per a web search of the help article, whose search summary now also names 2027-02-11 for FedRAMP and approved Enterprise deferrals; OpenAI plugin submission: portal, individual or business verification, ZIP, 5 positive and 3 negative test cases, video walkthrough; Google: Agent Cards as JSON files in Cloud Storage, Producer Portal, gcloud command to go public). Check 4 failed in part: Microsoft moved and rewrote publish-plugin-publicly (last updated 2026-11-16). Partner Center and the Microsoft 365 and Copilot program still hold; added the Work IQ Dev Tools route and the portal steps, marked the eligibility warning stale, and reworded check 4. last_verified left at 2026-11-07.
 - 2026-12-04 — verified (routine): 5/5 checks held. agent.ai 308 to builderpack.com; custom GPT retirement still 2026-12-11 (web search result summary; help.openai.com not opened). That summary gave Feb 28, 2027 for FedRAMP and approved Enterprise deferrals, which conflicts with the 2027-02-11 recorded earlier; unverified, so the earlier date was not changed. OpenAI plugin submission unchanged (portal, individual or business verification, ZIP, five positive and three negative test cases, video walkthrough), plus a new note that review details can ship in `plugin.json`; Microsoft path unchanged (Partner Center, `wiqd publish pc`, ms.date 2026-11-16); Google A2A unchanged (Agent Card, Cloud Storage, Producer Portal, gcloud).
+- 2026-12-18 — verified (routine): 4/5 checks held, 1 changed. agent.ai 308 to builderpack.com; OpenAI plugin submission unchanged (portal at platform.openai.com/plugins, individual or business verification, positive and negative test cases and a video walkthrough, importable from `plugin.json` with the ZIP); Microsoft unchanged (Partner Center, `wiqd publish pc`, enrolled verified publisher in the Microsoft 365 and Copilot program; ms.date now 2026-12-10); Google A2A unchanged (Agent Card, Cloud Storage, Producer Portal, gcloud). Check 2: the 2026-12-11 retirement date has passed, so the GPT Store is treated as closed: summary, TL;DR, table, Dead ends and Needs a human updated; the deferral date 2027-02-11 marked stale (search summary gives 2027-02-28, unverified on an opened page); check 2 reworded.
