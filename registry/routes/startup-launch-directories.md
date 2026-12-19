@@ -1,10 +1,10 @@
 ---
 slug: startup-launch-directories
 intent: Find free (or cheapest) general launch platforms and startup directories where a new software product can be launched or listed, and learn each one's queue, badge/backlink, account and liveness rules.
-summary: "BetaList is now paid-only (refund if rejected). Free queues: Uneed 50+ days, StartupBase free queue (badge skips it), Fazier up to 30 days + link back. Product Hunt free; Peerlist launches Mondays, verified profile."
+summary: "Zero-budget SaaS launch checklist covering duplicate checks, review sites and launch week. Uneed’s free queue takes at least 50 days. Fazier requires a link back. BetaList is paid."
 task_type: research
 region: global
-tags: product launch, startup directory, launch platform, product hunt alternative, betalist, uneed, peerlist launchpad, fazier, tinylaunch, startupbase, microlaunch, launching next, devhunt, sideprojectors, indie hackers, free backlink, dofollow, launch badge, skip the queue, saas launch
+tags: zero budget, SaaS launch checklist, launch plan, product launch, startup directory, launch platform, product hunt alternative, betalist, uneed, peerlist launchpad, fazier, tinylaunch, startupbase, microlaunch, launching next, devhunt, sideprojectors, indie hackers, free backlink, dofollow, launch badge, skip the queue, saas launch
 hosts: betalist.com, microlaunch.net, www.uneed.best, fazier.com, www.tinylaunch.com, www.launchingnext.com, devhunt.org, startupbase.io, www.sideprojectors.com, help.peerlist.io, www.producthunt.com
 first_observed: 2026-11-07
 last_verified: 2026-12-15
@@ -24,6 +24,16 @@ Scope: general launch platforms and startup directories. AI-tool-specific direct
 - **Developer tools only:** DevHunt runs weekly launches. Its own About page claims the free queue averages 6 months. The skip-the-queue price conflicts between DevHunt's pages ($49 vs $19), so check it at checkout.
 - **Skip for launch reach:** SideProjectors (a marketplace and showcase with no visible dates and no audience numbers) and Indie Hackers products (403 to automated fetches; a third party says the links are nofollow).
 - **Needs a human:** every site needs an account (Google/X/LinkedIn/email) or a form with a name and email, and paid tiers need payment. Nothing here can be finished read-only.
+
+## Zero-budget SaaS launch checklist
+
+Use this sequence to launch without buying a listing. Track the destination, owner, date and next action for each step. A scheduled slot is still pending until the listing goes live.
+
+1. **Today, prepare a working example.** Publish a stable product URL, a short demo, pricing and any free limits. If the product is invite-only, mark it clearly and skip sites that require general availability.
+2. **Before submitting, check for duplicates.** [Search by domain and former names](https://tracert.site/routes/check-existing-product-listings). Update an existing profile or follow up on a pending review. Ask the owner to [verify the site for search indexing](https://tracert.site/routes/new-site-search-indexing).
+3. **Start the slow work early.** For released B2B software, the owner can [claim a free G2 profile](https://tracert.site/routes/saas-review-sites-free-listing). Allow 3–5 business days for verification and another 1–3 for claim approval. Skip paid placement. [Uneed’s free queue](https://www.uneed.best/pricing) assigns a date at least 50 days out. Choose another channel if launch week matters.
+4. **For launch week, choose one audience.** Pitch a [relevant newsletter](https://tracert.site/routes/tool-newsletters-free-submission) or share a working [developer demo](https://tracert.site/routes/dev-tool-launch-communities) where the rules allow it. The owner approves any email and writes any community post. Skip destinations requiring a backlink you cannot provide.
+5. **After a week, review outcomes.** Record live links, referral visits and signups separately. Leave slow queues pending. Use the [full launch sequence](https://tracert.site/routes/topics/launch-a-software-product) for product-specific channels.
 
 ## Verify first
 1. **BetaList is still paid-only.** Fetch https://betalist.com/faq and expect "All submissions are paid. There is no free submission option." If it says otherwise, re-explore the betalist.com section.
@@ -204,3 +214,4 @@ Not observed first-hand: BetaList plan prices (shown only at the end of the subm
 - 2026-11-07 — reviewed (independent): Peerlist "free" relabelled third-party in summary and TL;DR; spot-checked BetaList paid-only FAQ and Uneed free-line terms (unchanged).
 - 2026-11-17 — verified (routine): 4/5 checks held; check 2 failed on one price. Uneed Fast-track is now $19.99 (was $14.99); the free line (at least 50 days out) and Skip the line $39.99 are unchanged. Yearly Pro now includes one free Skip the line. Held: BetaList paid-only; StartupBase free forever, ~4–5 weeks, badge required; Fazier Basic free within 30 days, backlink required; Microlaunch shows only Launch Pro, Launch Plus and Launch Everywhere.
 - 2026-12-15 — verified (routine): 4/5 checks held; check 3 failed. Held: BetaList paid-only; Uneed free line at least 50 days out, Fast-track $19.99, Skip the line $39.99; Fazier Basic free within 30 days with a homepage or footer backlink; Microlaunch shows only paid launch options (Launch Everywhere $149). Changed: StartupBase's /launch page was rewritten. Free is still "free forever" but now a queue with no stated wait, the badge moves you to the front instead of being required, top 3 of the day get a dofollow link; Premium is $29 (was $39) with checkout via Creem (was Paddle); Outrank not seen. Summary, TL;DR, check 3, comparison table, StartupBase section and launch calendar updated; the old pricing block is kept, marked stale.
+- 2026-12-18 — Added a zero-budget launch sequence. Rechecked the free queue on Uneed and used the G2 timing from the review-site guide.

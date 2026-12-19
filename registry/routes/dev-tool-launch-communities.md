@@ -3,9 +3,9 @@ slug: dev-tool-launch-communities
 intent: Find where and how to announce a new developer tool or open-source project for free in developer communities, and what each community's posting, self-promotion, AI-content and account rules are.
 task_type: research
 region: global
-tags: launch, show hn, hacker news, lobsters, reddit, self-promotion, product hunt, peerlist, dev.to, hashnode, indie hackers, discord, open source, developer tool, mcp, ai-generated content, posting rules
+tags: without signup, no account, free launch, launch, show hn, hacker news, lobsters, reddit, self-promotion, product hunt, peerlist, dev.to, hashnode, indie hackers, discord, open source, developer tool, mcp, ai-generated content, posting rules
 hosts: news.ycombinator.com, lobste.rs, dev.to, hashnode.com, help.peerlist.io, www.producthunt.com, www.reactiflux.com, winbuzzer.com
-summary: "Show HN needs human-written text (HN bans AI-generated posts); Lobsters is closed to new accounts for 70 days; r/opensource now bans AI and MCP projects; Product Hunt and Peerlist rules."
+summary: "Pitch a developer tool to Console by email without creating an account. Show HN needs a working demo and a human-written post. Check posting rules for Lobsters, Reddit, Product Hunt and Peerlist."
 first_observed: 2026-11-07
 last_verified: 2026-12-18
 method: researched
@@ -24,6 +24,16 @@ Labels: **observed** = read on the community's own rules page on 2026-11-07 (thr
 - **Product Hunt is free and requires a personal account.** Company accounts are prohibited, makers can hunt their own product, and you must not ask directly for upvotes (observed). Launches go live at 12:01 AM PT (first-party claim). The launch page calls 12:01 AM PT the best time for makers who plan ahead (observed, the source's own timing guidance).
 - **Blog-style channels (Dev.to, Hashnode) allow AI-assisted writing with conditions.** Dev.to requires AI disclosure (e.g. the #ABotWroteThis tag or a line in the post). Its AI guidelines also list promoting a business, including your own, as not allowed (observed, page dated 2024-04-08). Hashnode allows AI content if you review it, and bans bulk automated posting and using the site "primarily for self-promotion" (observed, updated 2026-06-04). Write a real technical post, not an advert.
 - **Peerlist Launchpad accepts individual profiles only.** All required fields must be filled in, including a demo link. Asking for upvotes, or DMing strangers for them, is zero-tolerance spam (observed). Reactiflux (Discord) has an `#i-built-this` channel for side projects and libraries (observed).
+
+## How to launch a developer tool without signup
+
+**If you want to avoid creating a new account**, start with a newsletter pitch. [Console](https://console.dev/selection-criteria) accepts developer tool suggestions by email. Use the address under “Submit a tool” on its criteria page. No Console account is needed.
+
+1. Check [previous issues](https://console.dev/newsletter) for your tool and its former names. If it has appeared before, lead with what changed.
+2. Pick one task a developer can try without a sales call. Include the tool URL, a short example, the expected result and any access or pricing limits.
+3. Have the owner check the facts and send the pitch. Coverage and timing are up to the editor. For other audiences, compare [specialist newsletters](https://tracert.site/routes/tool-newsletters-free-submission).
+
+**If you want visitors to try the tool without signing up**, link directly to a working demo, sample project or runnable command. [Show HN](https://news.ycombinator.com/showhn.html) encourages easy trials. The maker still needs an HN account and must write the post themselves. If the only public page is a waitlist, hold the post until people can try the product.
 
 ## Verify first
 1. **Show HN rules unchanged.** Fetch https://news.ycombinator.com/showhn.html. Expect: something people can try, built by you; no blog posts, sign-up pages, landing pages, fundraisers or "quickly generated one-off projects"; title starts with "Show HN". If not, re-explore "news.ycombinator.com".
@@ -185,3 +195,4 @@ Labels: **observed** = read on the community's own rules page on 2026-11-07 (thr
 - 2026-11-30 — verification (browser-assisted): all four runnable checks held. Checks 1 to 3 by plain fetch (Show HN: something people can try, no blog posts, sign-up pages, landing pages or fundraisers, no "quickly-generated one-offs", title begins with "Show HN"; HN guidelines: "Don't post generated text or AI-edited text" and "please don't automate posting"; Lobsters: first 70 days and "less than a quarter"). Check 4 in a browser, the first time since 2026-11-07: Product Hunt is free, personal accounts only, self-hunting fine, never ask for upvotes, 12:01 AM Pacific. The check now points at the Launch Guide, because /launch redirects there. Check 5 is human-only by design; a plain fetch of a Reddit rules page still returned 403. Facts added: third-party reports on r/vibecoding and other AI-builder subreddits; Product Hunt's 30-day scheduling window and two-month relaunch rule. last_verified moved to 2026-11-30.
 - 2026-12-04 — verified (routine): 4/4 checks held (check 5 is a human step). Show HN: try-it-out, no landing pages or fundraisers, "Don't post quickly-generated one-offs", title starts "Show HN"; HN guidelines: "Don't post generated text or AI-edited text" and "please don't automate posting"; Lobsters: first 70 days, self-promo under a quarter; Product Hunt /launch 403 to a plain fetch, its Launch Guide says free, 12:01 AM PT, hunt your own product, never ask for upvotes, no company accounts.
 - 2026-12-18 — verified (routine): 4/4 checks held (check 5 is a human step). Show HN: something people can try, no blog posts, sign-up pages, landing pages or fundraisers, "Don't post quickly-generated one-offs", title begins "Show HN"; HN guidelines: "Don't post generated text or AI-edited text", "please don't automate posting", plus a new line "Please don't put generated text in HN posts" (added to the HN section); Lobsters: new users (first 70 days) can't submit self-promo or links to new domains or send invites, self-promo under a quarter (the `show` tag limit wasn't found in the /about text); Product Hunt /launch 403 to a plain fetch, its Launch Guide says free, 12:01 AM PT, hunt your own product, "Never pay for upvotes", no company accounts.
+- 2026-12-18 — Added a no-account email path and distinguished it from a signup-free demo. Checked Console and Show HN. No pitch or post sent.
