@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { productURL, type Guide } from "@/lib/launch-plan";
+import { productURL, guides, duplicateGuide, isGuide, type Entry } from "@/lib/launch-plan";
 import "./launch-planner.css";
 
 export const planKey = "tracert:plan";
@@ -34,8 +34,9 @@ export function Icon({ name, size = 20 }: { name: keyof typeof shapes; size?: nu
   );
 }
 
-export function LaunchPlanner({ guide }: { guide: Guide }) {
+export function LaunchPlanner({ guide }: { guide: Entry }) {
   const [error, setError] = useState("");
+  const duplicate = guide === duplicateGuide;
   const router = useRouter();
   return (
     <section className="lp">
@@ -45,26 +46,48 @@ export function LaunchPlanner({ guide }: { guide: Guide }) {
             <Icon name="route" />
             Free launch planner
           </div>
-          <h2>Where should you list your product?</h2>
-          <p>Check for an existing listing, find places to launch and get a draft for your best match.</p>
+          <h2>{duplicate ? "Is your product already listed?" : "Where should you list your product?"}</h2>
+          <p>
+            {duplicate
+              ? "Check three directories for matches, then get a launch plan for your product."
+              : "Check for an existing listing, find places to launch and get a draft for your best match."}
+          </p>
           <form
             method="dialog"
-            className="url"
+            className={duplicate ? "url lookup" : "url"}
             onSubmit={(event) => {
               event.preventDefault();
-              const url = productURL(new FormData(event.currentTarget).get("product"));
+              const form = new FormData(event.currentTarget);
+              const category = duplicate ? form.get("category") : guide;
+              if (!isGuide(category)) return setError("Choose a product type.");
+              const url = productURL(form.get("product"));
               if (!url)
                 return setError(
                   "Enter a public website, such as example.com, without credentials, query parameters or a fragment.",
                 );
               try {
-                sessionStorage.setItem(planKey, JSON.stringify({ guide, url }));
+                sessionStorage.setItem(
+                  planKey,
+                  JSON.stringify({ guide: category, entry: guide, url, fresh: true }),
+                );
                 router.push("/launch-plan");
               } catch {
                 setError("Allow session storage to open your plan in this tab.");
               }
             }}
           >
+            {duplicate && (
+              <select required name="category" aria-label="Product type" defaultValue="">
+                <option value="" disabled>
+                  Product type
+                </option>
+                {Object.entries(guides).map(([slug, label]) => (
+                  <option key={slug} value={slug}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            )}
             <div className="field">
               <Icon name="globe" />
               <input

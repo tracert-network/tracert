@@ -72,7 +72,7 @@ explorer_steps: 34
   - Frequent-seller discounts need 40 or more parcels a month.
 
 ### inpost.co.uk — lowest headline price if the parcel fits the locker
-- **Access** (2026-11-07, observed): /prices returns 404. The working page is /send/parcel-prices.
+- **Access** (2026-11-07, observed): /prices returns 404. The working page is /send/parcel-prices. On 2026-12-18 it returned HTTP 403 (a Cloudflare "Just a moment..." challenge) to a plain fetch; not worked around, so the prices below were not re-checked that day.
 - **Pricing** (observed 2026-11-07; VAT basis not stated; no effective date, © 2026):
 
   | Size (cm) | To locker or shop | To home |
@@ -202,3 +202,4 @@ explorer_steps: 34
 - 2026-11-10 — provenance labelled: the eBay listing-form facts were seen signed in to a seller account, so `method: mixed`.
 - 2026-11-10 — verified (routine, partial): 3/5 checks held (InPost, Evri and Packlink prices unchanged). DPD: "from just £2.99" confirmed; the £2.49 + VAT split and £50 cover are not visible to a plain fetch. Royal Mail's price-guide PDF returned 403 (blocked, not re-checked). last_verified left at 2026-11-07. Folded in a day-to-day reuse report: the eBay listing-form facts were seen signed in and were not re-checked.
 - 2026-11-20 — verified (routine, partial): 3/5 checks held (InPost Small £1.99/£2.89, Medium £2.59/£3.99, Large £3.99/£5.99; Evri 1-2kg Small £3.52 drop-off / £4.52, ParcelShop £2.62; Packlink £2.25 / £2.80 / £4.06 / £4.60 exc VAT). DPD: "from just £2.99" confirmed; the £2.49 + VAT split and £50 cover are still not visible to a plain fetch. Royal Mail's price-guide PDF returned 403 again. last_verified left at 2026-11-07.
+- 2026-12-18 — verification attempted (routine, read-only): 2/5 checks held (Evri 1-2kg Small £3.52 drop-off / £4.52 collection, ParcelShop £2.62 up to 5 kg; Packlink up to 1 kg £2.25, 2 kg £2.80, 5 kg £4.06, 10 kg £4.60, all VAT exc.). DPD: "from just £2.99" confirmed; the £2.49 + VAT split and £50 cover still aren't visible to a plain fetch. Not run: inpost.co.uk/send/parcel-prices now returns HTTP 403 (Cloudflare challenge; it held on 2026-11-20); Royal Mail's price-guide PDF 403 again. last_verified left at 2026-11-07.

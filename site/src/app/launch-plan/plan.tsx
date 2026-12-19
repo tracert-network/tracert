@@ -7,6 +7,11 @@ import {
   accessNote,
   directoryGuide,
   guides,
+  isEntry,
+  type Entry,
+  listingKey,
+  possibleStartup,
+  startupName,
   isGuide,
   listingMatch,
   productName,
@@ -15,7 +20,7 @@ import {
   type Guide,
 } from "@/lib/launch-plan";
 
-type Product = { url: string; guide: Guide };
+type Product = { entry: Entry; url: string; guide: Guide };
 async function request(body: object) {
   const res = await fetch("/api/launch-plan", {
     method: "POST",
@@ -208,37 +213,83 @@ function EmailPlan({
   );
 }
 
+function track(event: "launch_plan_built" | "launch_plan_dialog_opened", entry: Entry) {
+  const body = JSON.stringify({ event, entry });
+  void fetch("/api/pv", { method: "POST", body, keepalive: true }).catch(() => {});
+}
+
+type Snapshot = {
+  rows?: { url: string; slug: string }[] | null;
+  apis?: [string, string][] | null;
+  startups?: string[] | null;
+  checkedAt?: string;
+};
 function Listings({ url }: { url: string }) {
-  const [check, setCheck] = useState<{ link: string | null; date: string } | null>();
+  const [snapshot, setSnapshot] = useState<Snapshot>();
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/launch-plan/listings", { signal: controller.signal })
-      .then((r) => r.json())
-      .then(({ rows, generatedAt }) => {
-        if (!controller.signal.aborted)
-          setCheck(rows ? { link: listingMatch(url, rows), date: generatedAt.slice(0, 10) } : null);
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((data) => {
+        if (!controller.signal.aborted) setSnapshot(data || {});
       })
       .catch(() => {
-        if (!controller.signal.aborted) setCheck(null);
+        if (!controller.signal.aborted) setSnapshot({});
       });
     return () => controller.abort();
-  }, [url]);
+  }, []);
+  const key = listingKey(url);
+  const section = snapshot?.apis?.find(([candidate]) => candidate === key)?.[1];
+  const sources = [
+    { name: "PromptFrenzy", available: snapshot?.rows, link: snapshot?.rows && listingMatch(url, snapshot.rows) },
+    {
+      name: "Public APIs",
+      available: snapshot?.apis,
+      link: section && "https://github.com/public-apis/public-apis#" + section,
+    },
+    {
+      name: "NeuronFeed",
+      available: snapshot?.startups,
+      link: snapshot?.startups && possibleStartup(url, snapshot.startups),
+      hint: true,
+    },
+  ];
   return (
     <section className="skip" aria-live="polite">
-      <h3>{check?.link ? "Already listed" : "Listing check"}</h3>
-      {check === undefined ? (
-        <p>Checking PromptFrenzy…</p>
-      ) : !check ? (
-        <p>PromptFrenzy is unavailable. Listing status unknown.</p>
+      <h3>Listing check</h3>
+      {!snapshot ? (
+        <p>Checking three directories…</p>
       ) : (
         <>
-          <p>{check.link ? <a href={check.link}>PromptFrenzy ↗</a> : "No exact URL match in PromptFrenzy."}</p>
-          <small>Directory snapshot · {check.date}</small>
+          {sources.map(({ name, available, link, hint }) => (
+            <p className="directory" key={name}>
+              <strong>{name}</strong>
+              {!available ? (
+                "Unavailable · status unknown"
+              ) : link ? (
+                <a href={link} target="_blank" rel="noreferrer">
+                  {hint ? "Possible name match ↗" : "Exact URL match ↗"}
+                </a>
+              ) : hint ? (
+                startupName(url) ? "No profile suggested" : "Name check unavailable for this URL"
+              ) : (
+                "No exact URL match"
+              )}
+              {link && (
+                <small>
+                  {hint
+                    ? " Verify the company and website before submitting."
+                    : " Check the entry before submitting again."}
+                </small>
+              )}
+            </p>
+          ))}
+          {snapshot.checkedAt && <small>Checked {snapshot.checkedAt.slice(0, 10)}</small>}
         </>
       )}
       <p>
-        PromptFrenzy shares Tracert’s operator. This check covers one directory. Check former names and pending
-        submissions before applying elsewhere.
+        NeuronFeed compares names only on simple homepages. PromptFrenzy shares our operator. Check previous names
+        and pending submissions separately.
       </p>
     </section>
   );
@@ -267,7 +318,12 @@ export function Plan({ emailEnabled, preview }: { emailEnabled: boolean; preview
         if (!active) return;
         const url = productURL(saved?.url);
         if (!url || !isGuide(saved?.guide)) return setError("Start with a public product URL to build your plan.");
-        setProduct({ url, guide: saved.guide });
+        const entry = isEntry(saved.entry) ? saved.entry : saved.guide;
+        setProduct({ url, guide: saved.guide, entry });
+        if (!id && saved.fresh === true) {
+          sessionStorage.setItem(planKey, JSON.stringify({ url, guide: saved.guide, entry }));
+          track("launch_plan_built", entry);
+        }
         if (id && saved.removal) setRemoval(saved.removal);
         if (id && saved.pending) setConsent({ id });
       } catch (e) {
@@ -297,10 +353,13 @@ export function Plan({ emailEnabled, preview }: { emailEnabled: boolean; preview
   const download = [url, ...(guide === directoryGuide ? [accessNote] : []), ...steps.map((s) => [s.name, s.why, s.source, s.draft].filter(Boolean).join("\n"))].join(
     "\n\n",
   );
-  const open = () => modal.current?.showModal();
+  const open = () => {
+    modal.current?.showModal();
+    if (!preview) track("launch_plan_dialog_opened", product.entry);
+  };
   return (
     <div className="container section lp results">
-      <Link href={"/routes/" + guide}>← Back to the guide</Link>
+      <Link href={"/routes/" + product.entry}>← Back to the guide</Link>
       <div className="eyebrow">Free launch plan</div>
       <h1>Where to launch {productName(url)}</h1>
       <p className="intro">{url}</p>
@@ -310,7 +369,7 @@ export function Plan({ emailEnabled, preview }: { emailEnabled: boolean; preview
           value={guide}
           onChange={(e) => {
             const category = e.target.value;
-            if (isGuide(category)) setProduct({ url, guide: category });
+            if (isGuide(category)) setProduct({ ...product, guide: category });
           }}
         >
           {Object.entries(guides).map(([slug, label]) => (
