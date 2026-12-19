@@ -135,3 +135,7 @@ test("pre-submission duplicate checks lead to the listing guide", () => {
     assert.equal(slugs(query)[0], "check-existing-product-listings", query);
   }
 });
+
+test("newsletter searches for developer tools surface the editorial submission guide", () => {
+  assert.equal(slugs("newsletters accepting developer tools")[0], "tool-newsletters-free-submission");
+});

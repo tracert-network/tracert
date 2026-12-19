@@ -4,7 +4,7 @@ intent: Find newsletters and editorial roundups that accept free submissions of 
 summary: "Big AI dailies (TLDR, The Rundown, Superhuman AI) publish no free pitch path, only ads. Free and written down: Console (email), PyCoder's (Google Form), Web Tools Weekly (DM), Changelog News (sign-in), Sidebar."
 task_type: research
 region: global
-tags: newsletter, newsletters, roundup, editorial, submit, submission, free, tool, ai tool, dev tool, launch, feature, sponsor, classified, console, changelog, pycoders, tldr, rundown, superhuman, uneed, launch llama
+tags: newsletter, newsletters, roundup, editorial, submit, submission, free, tool, ai tool, dev tool, developer tools, launch, feature, sponsor, classified, console, changelog, pycoders, tldr, rundown, superhuman, uneed, launch llama
 hosts: console.dev, changelog.com, pycoders.com, webtoolsweekly.com, techproductivity.co, launchllama.co, tools.launchllama.co, uneed.best, selfh.st, sidebar.io, cooperpress.com, therundown.ai, futuretools.io, tldr.tech, advertise.tldr.tech, superhuman.ai, newsletter.theresanaiforthat.com, producthunt.com, indiehackers.com, hackernewsletter.com, bensbites.com, theaireport.ai, betalist.com, densediscovery.com, refind.com, recomendo.com
 first_observed: 2026-11-22
 last_verified: 2026-12-17

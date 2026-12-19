@@ -7,7 +7,7 @@ region: global
 tags: g2, capterra, getapp, software advice, gartner digital markets, trustradius, alternativeto, saashub, sourceforge, slashdot, product hunt, saas directory, software review site, free listing, claim profile, vendor portal, b2b software listing, launch directories, pre-launch
 hosts: sell.g2.com, research.g2.com, documentation.g2.com, legal.g2.com, company.g2.com, saascity.io, alternativeto.net, www.saashub.com, sourceforge.net, www.producthunt.com
 first_observed: 2026-11-07
-last_verified: 2026-11-30
+last_verified: 2026-12-18
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 34
@@ -28,7 +28,7 @@ explorer_steps: 34
 2. **G2 still excludes B2C and alpha/beta products.** Fetch `https://documentation.g2.com/help/docs/finding-or-listing-a-product-on-g2`. Expect the B2C and alpha/beta exclusions and the form at `g2.com/products/new`. If not, re-explore the G2 rules.
 3. **AlternativeTo released-only rule and paid priority review.** Fetch `https://alternativeto.net/faq/`. Expect "Coming Soon", closed beta, invite-only and Early Access to be refused, and priority review to be the only paid option. If not, re-explore the AlternativeTo section.
 4. **SaaSHub featured price.** Fetch `https://www.saashub.com/featured-products`. Expect "$99 / Month · cancel anytime" and a flat fee with no pay-per-click. If not, update the Observed prices section.
-5. **Capterra route now goes through G2 (needs a human browser).** Capterra returns 403 to automated fetches. Open `capterra.com/vendors` and click "Get your product listed". Expect a G2 product form or G2 seller login. If not, re-explore the Capterra/GetApp/Software Advice section.
+5. **Capterra route now goes through G2 (needs a human browser).** Automated fetches can fail at Capterra or G2. Open `capterra.com/vendors` and click "Get your product listed". Expect a G2 product form or G2 seller login. If not, re-explore the Capterra/GetApp/Software Advice section.
 
 ## Domains
 
@@ -65,10 +65,11 @@ explorer_steps: 34
 - **Ownership** (third-party, news reports seen 2026-11-07): G2 announced the deal on 2026-01-29. Gartner's 10-K reportedly shows the sale completed on 2026-02-05 for about $110 million. G2's own announcement (observed 2026-11-07, dated 2026-01-29) still says only "has formally agreed to acquire" and gives no closing date. No first-party G2 or Gartner completion notice was found, so treat completion as unverified.
 - **Offers** (first-party claim, search snippet of the capterra.com glossary): a basic listing is "free-of-charge" and "does not generate conversions, clicks, or leads". Capterra may create listings itself "from publicly available information", so your product may already exist unclaimed.
 - **How** (third-party, saascity.io, last checked by them on 2026-10-07):
-  - `capterra.com/vendors`, then "Get your product listed", which opens G2's product form.
+  - `capterra.com/vendors`, then "Get your product listed", which points to G2. Check for an existing profile before opening a new request.
   - The seller login validates through LinkedIn or a business email.
   - "Manage this product listing" on an existing profile opens a claim request on G2.
-- **How** (2026-11-30, observed in a browser): on `capterra.com/vendors`, "Get Your Product Listed" links to `g2.com/add_product_requests/new` and lands on `g2.com/seller_login`, which says it manages profiles "across G2 marketplaces: G2, Capterra, Software Advice, and GetApp". The vendor "Log In" link goes to `app.g2digitalmarkets.com/login`. Nothing was submitted.
+- **How** (2026-12-18, observed in a browser): on the [Capterra vendor page](https://www.capterra.com/vendors/), choose "Get Your Product Listed". It points to `g2.com/add_product_requests/new` and opens [G2 seller login](https://www.g2.com/seller_login). G2 requires LinkedIn or business email validation to proceed. The separate vendor login points to `app.g2digitalmarkets.com/login`.
+- **Access** (2026-12-18): a plain HTTP request returned 410 at G2 seller login. The same path worked in a browser. Stop at login and let the product owner continue.
 - **Ownership** (2026-11-30, observed in a browser): `capterra.com/vendors` is headed "Capterra, part of the G2 ecosystem", and its cookie notice links to G2's privacy policy at `legal.g2.com`. This is the first first-party sign of completion seen. No closing date is given.
   - Approval time: "Not published".
 - **Rules** (third-party, saascity.io, 2026-10-07):
@@ -165,6 +166,8 @@ explorer_steps: 34
 - Decisions on paid upsells are the human's: AlternativeTo priority review, SaaSHub featured at $99/month, G2/Capterra PPC or pay-per-lead, SourceForge plans, TrustRadius premium. The human also handles the sales follow-up calls G2 and SourceForge invite.
 
 ## Changelog
+
+- 2026-12-18 — browser-assisted follow-up. G2 still offers free claims, with 3–5 business days for verification and 1–3 for claim approval. B2C, alpha and beta products remain ineligible. The [AlternativeTo FAQ](https://alternativeto.net/faq/) confirms the pre-release exclusions and paid priority review. [SaaSHub](https://www.saashub.com/featured-products) still offers flat monthly pricing at $99 with cancellation at any time. Capterra opened G2 seller login in a browser despite HTTP 410 on a plain fetch. No login or submission.
 - 2026-11-07 — created (research run, nothing submitted).
 - 2026-11-07 — reviewed (independent): G2 ownership of Capterra/GetApp/Software Advice removed from summary and TL;DR (first-party source confirms only the 2026-01-29 agreement; completion third-party); spot-checked G2 free-profile timings.
 - 2026-11-17 — verification attempted (routine, read-only): 3/5 checks held (G2 free claim, 3–5 and 1–3 business days; G2 excludes B2C and alpha/beta, form at g2.com/products/new; SaaSHub featured $99 / month, cancel anytime). Check 3: alternativeto.net/faq returned HTTP 403 to a plain fetch. Check 5 needs a human browser (Capterra). last_verified left at 2026-11-07.
