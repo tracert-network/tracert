@@ -139,3 +139,14 @@ test("pre-submission duplicate checks lead to the listing guide", () => {
 test("newsletter searches for developer tools surface the editorial submission guide", () => {
   assert.equal(slugs("newsletters accepting developer tools")[0], "tool-newsletters-free-submission");
 });
+
+test("launch constraints lead to actionable guides while publishing queries still find hosting", () => {
+  for (const [query, expected] of [
+    ["free developer tool launch without signup", "dev-tool-launch-communities"],
+    ["launch a developer tool without creating an account", "dev-tool-launch-communities"],
+    ["zero budget SaaS launch checklist", "startup-launch-directories"],
+    ["zero-budget SaaS launch plan", "startup-launch-directories"],
+    ["publish a web page without signup", "publish-web-page-without-account"],
+    ["host an HTML page without an account", "publish-web-page-without-account"],
+  ]) assert.equal(slugs(query)[0], expected, query);
+});
