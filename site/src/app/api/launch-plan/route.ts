@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { after } from "next/server";
-import { isGuide, productURL, recommendations } from "@/lib/launch-plan";
+import { accessNote, directoryGuide, isGuide, productURL, recommendations } from "@/lib/launch-plan";
 import { command, deliver, digest, mailConfig, planLifetime, reserve, ticket } from "@/lib/plan-mail";
 import { callerFromHeaders, sendServerEvents } from "@/lib/analytics";
 import { isEntry, planEvent } from "@/lib/launch-plan";
@@ -141,6 +141,7 @@ export async function POST(request: Request) {
         [
           "Your private plan and drafts are available for seven days. Keep this link private.",
           link,
+          ...(guide === directoryGuide ? [accessNote] : []),
           ...steps,
           updates
             ? "To receive matching opportunities, confirm updates on your plan. Otherwise you won’t be subscribed."

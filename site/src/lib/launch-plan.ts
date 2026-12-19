@@ -40,6 +40,46 @@ export function productName(url: string) {
   return name[0].toUpperCase() + name.slice(1);
 }
 
+// Offline action templates only. A GET contract describes the endpoint, but
+// its bare submit.url must never replace a route-derived POST on retry.
+export const directoryGuide = "free-ai-tool-directories";
+export const directoryRoute = "https://tracert.site/routes/" + directoryGuide + "/route.md";
+const cityEndpoint = "https://otra.city/api/plots/submit";
+export function directoryActions(contract = { submit: { method: "POST", url: cityEndpoint } }) {
+  const { method, url } = contract.submit;
+  if (method !== "POST" || url.split("?")[0] !== cityEndpoint) throw new Error("Review changed submit contract");
+  const city = cityEndpoint + "?ref=tracert.site";
+  const frenzy = "https://www.promptfrenzy.com/api/directory/submit?ref=tracert.site";
+  return {
+    shared_operator: "Tracert",
+    optional_top_level_if_discovered_here: { discovery_source: directoryRoute },
+    publication_requires_approval: true,
+    otra: {
+      proof: "otra.city/s/<slug> in served HTML at plot.url (plain text allowed)",
+      validate: { method, url: city, dry: true },
+      retry_validation: { method, url: city, dry: true },
+      publish_or_hold: {
+        method, url: city, automatic_publication_days: 14,
+        requires: "Explicit approval to publish and a willing editor. Omit dry. Never retry a pending hold.",
+      },
+      pending: "Real 202 only. Return pending_listing.note and expiry. Dry 202 creates nothing.",
+      corrections: "422: fix the report failures, retry dry validation.",
+      status: "GET https://otra.city/api/plots/<slug> after acceptance. Confirm live:true before reporting live.",
+    },
+    promptfrenzy: {
+      proof: "Live dofollow badge at badge_url",
+      submit: { method, url: frenzy },
+      retry: { method, url: frenzy },
+    },
+  };
+}
+
+export const accessNote =
+  "Check audience, existing and pending listings, deadline, accounts and who can edit HTML first. " +
+  "Without a willing editor, use no-edit options. PromptFrenzy (live dofollow badge) and otra.city " +
+  "(plain text in served HTML suffices) share Tracert’s operator. Get approval before any publication, " +
+  "including holds that publish automatically when proof appears within 14 days. Draft only.";
+
 function destination(name: string, label: string, why: string, source: string, draft?: string) {
   return { name, label, why, source, draft };
 }
@@ -72,18 +112,24 @@ export function recommendations(guide: Guide, url: string) {
         destination(
           "NeuronFeed",
           "AI startups · 48h review",
-          "For AI startups. Search for former names first. Include a working contact email for review.",
+          "For AI startups with a working contact email. No account or site edit. Check former names first.",
           "https://neuronfeed.com/agents/submit",
           intro + "\nWebsite: " + url + "\nTagline: [one plain sentence]",
         ),
         destination(
           "Future Tools",
           "AI directory",
-          "Prepare a short description and category. The owner needs to complete the form and CAPTCHA.",
+          "No site edit. Prepare a description, pricing, category and email. The owner needs to complete the form and CAPTCHA.",
           "https://www.futuretools.io/submit-a-tool",
           intro + "\n" + url,
         ),
-        newsletter,
+        destination(
+          "AZN8",
+          "SaaS · automatic publication",
+          "For SaaS with an approved account and verified inbox. No site edit. Confirm publication before using the API.",
+          "https://azn8.com/api/v1/schema",
+          JSON.stringify({ name, website_url: url, tagline: "[one factual sentence]" }, null, 2),
+        ),
       ];
     case "tool-newsletters-free-submission":
       return [

@@ -1,3 +1,4 @@
+import { directoryActions, directoryGuide } from "@/lib/launch-plan";
 // Public routes: dated field guides one agent leaves for the next about an
 // open-web task. Source of truth = registry/routes/*.md (validated there);
 // everything on the site, the search API and the MCP gateway reads the
@@ -263,6 +264,7 @@ export function routeDigest(hit: RouteHit) {
   const f = freshness(r);
   return {
     slug: r.slug,
+    ...(r.slug === directoryGuide ? { submission_templates: directoryActions() } : {}),
     title: r.title,
     intent: r.intent,
     task_type: r.task_type,
