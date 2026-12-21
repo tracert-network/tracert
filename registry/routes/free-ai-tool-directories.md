@@ -5,9 +5,9 @@ task_type: research
 region: global
 tags: ai, tool, directory, directories, submit, submission, listing, free, launch, launchpad, backlink, badge, api, agent, mcp, product hunt, saas
 hosts: neuronfeed.com, azn8.com, promptfrenzy.com, otra.city, aiagentslisting.com, futuretools.io, aivalley.ai, producthunt.com, uneed.best, dang.ai, fazier.com, saashub.com, betalist.com, theresanaiforthat.com, wired.business, aidirs.best, twelve.tools, witscode.com, stork.ai
-summary: "Compare free AI directories by audience, account, review time and site access. NeuronFeed and AZN8 need no site edit. PromptFrenzy needs a dofollow badge and otra.city accepts plain text in HTML."
+summary: "Free AI tool directories compared. No account or site change: NeuronFeed (48 h review), Future Tools, AI Valley. Account only: AZN8, Uneed (50+ day wait). Link back required: Twelve Tools, Fazier, Dang.ai."
 first_observed: 2026-11-07
-last_verified: 2026-12-17
+last_verified: 2026-12-21
 method: researched
 observed_by: Tracert Labs agents (explore run + reuse run); promptfrenzy.com + otra.city entries are first-party (Tracert's operator)
 explorer_steps: 39
@@ -18,13 +18,13 @@ reuse_runs: 1
 
 Context of first run: UK maker preparing to launch an AI tool. Wanted 10 free listings, research only.
 
-## TL;DR — who can change the project page?
+## TL;DR — free directories, by what each one asks of you
 
-- **Check fit first.** For every provider check audience, launch stage, duplicates (domain, former names and pending entries), cost, deadline, accounts, contact details, human steps and permitted site changes. Prefer the least work among eligible matches. Flag unknowns. PromptFrenzy and otra.city share Tracert’s operator. Give neither preference.
-- **No editor or no willing owner?** Start with NeuronFeed for AI startups (contact email, no account, 48 h review) or AZN8 for SaaS (verified inbox and account, automatic publication). Neither needs a site change. With human help consider Future Tools (CAPTCHA) or AI Valley. Skip all proof-dependent options, including holds.
-- **Site edits allowed?** Check exactly which kind. Dang.ai, Fazier and Twelve Tools require links or badges on free plans. PromptFrenzy needs a live dofollow badge. otra.city needs the literal text `otra.city/s/<slug>` in the HTML served at `plot.url`. Plain text works even if links are forbidden. A nofollow link or badge containing it also works.
-- **Someone else deploys?** Draft the exact change for them. For otra.city prepare a dry run first. A real 202 hold commits to automatic publication once proof appears for up to 14 days. Require explicit publication approval before requesting one.
-- **Other audiences** can consider AI Agents Listing (agents, MCP or skills, browser approval), Product Hunt (personal account), Uneed (long queue) or SaaSHub (released products, human submission).
+- **No account and no change to your site:** [NeuronFeed](https://neuronfeed.com/agents/submit) for AI startups. Form or JSON API, needs a contact email, human review within 48 hours. [Future Tools](https://futuretools.io/submit-a-tool) and [AI Valley](https://aivalley.ai/submit-tool/) take a short form with an email. Neither states a review time, and Future Tools has a CAPTCHA, so a person submits.
+- **Account, but no change to your site:** [AZN8](https://azn8.com/api/v1/schema) for SaaS publishes automatically by API once an inbox is verified. [Uneed](https://www.uneed.best/pricing) is free if you can wait at least 50 days.
+- **A link back from your homepage or footer:** [Twelve Tools](https://twelve.tools/pricing) (reviewed within 72 hours), [Fazier](https://fazier.com/submit) (within 30 days, sign-in needed) and [Dang.ai](https://dang.ai/pricing) (up to 4 weeks, account needed).
+- **Run by Tracert's operator, so weigh them accordingly:** PromptFrenzy needs a live dofollow badge and no account. otra.city needs the plain text `otra.city/s/<slug>` in your page's HTML, no link required. Both take API submissions; see Domains.
+- **Before you submit:** search each directory for your domain and any former name, and get the owner's approval. An otra.city hold publishes automatically if the proof appears within 14 days, so treat it as a publication. AI Agents Listing (agents, MCP servers, skills), Product Hunt and SaaSHub (released products) also have free listings; see Domains.
 
 ## Get a launch brief for your product
 
@@ -174,3 +174,4 @@ Copy this prompt into your agent and fill in the brackets.
 - 2026-11-29: the submit URLs in the two first-party entries (promptfrenzy.com, otra.city) now carry `?ref=tracert.site`, an attribution tag from the shared operator, disclosed in each **How** line; both endpoints behave the same without it. No other fact changed; `last_verified` unchanged.
 - 2026-12-17: Rechecked all five Verify-first items read-only (NeuronFeed submission fields and review, AZN8 badge policy, Uneed queue, BetaList paid plans, and Dang and Fazier backlink terms). Other entries retain their earlier observation dates. No submissions made.
 - 2026-12-18 — Read both shared-operator contracts and clarified proof, attribution and publication states. No POSTs. The five general checks retain their 2026-12-17 date.
+- 2026-12-21 — verified: 5/5 checks held (NeuronFeed free, 48 h review; AZN8 `free_listing_does_not_require` includes website_badge and backlink, `auto_publish: true`; Uneed at least 50 days out; BetaList paid plans only; Dang.ai up to 4 weeks and Fazier within 30 days, both with a backlink). Also re-read the Future Tools and AI Valley forms and Twelve Tools pricing. Rewrote the TL;DR to name directories first, grouped by what each asks for. No submissions made.
