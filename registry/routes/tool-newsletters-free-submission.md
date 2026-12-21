@@ -1,13 +1,13 @@
 ---
 slug: tool-newsletters-free-submission
 intent: Find newsletters and editorial roundups that accept free submissions of a new software or AI tool, with each one's submission path, required fields, account need, selection criteria, paid alternative and bot blocking.
-summary: "Big AI dailies (TLDR, The Rundown, Superhuman AI) publish no free pitch path, only ads. Free and written down: Console (email), PyCoder's (Google Form), Web Tools Weekly (DM), Changelog News (sign-in), Sidebar."
+summary: "Free newsletter pitches by audience. Console takes developer tools by email, PyCoder's Python links by form, Changelog News open source, selfh.st self-hosted. TLDR and The Rundown publish only ad routes."
 task_type: research
 region: global
 tags: email pitch, newsletter, newsletters, roundup, editorial, submit, submission, free, tool, ai tool, dev tool, developer tools, launch, feature, sponsor, classified, console, changelog, pycoders, tldr, rundown, superhuman, uneed, launch llama
 hosts: console.dev, changelog.com, pycoders.com, webtoolsweekly.com, techproductivity.co, launchllama.co, tools.launchllama.co, uneed.best, selfh.st, sidebar.io, cooperpress.com, therundown.ai, futuretools.io, tldr.tech, advertise.tldr.tech, superhuman.ai, newsletter.theresanaiforthat.com, producthunt.com, indiehackers.com, hackernewsletter.com, bensbites.com, theaireport.ai, betalist.com, densediscovery.com, refind.com, recomendo.com
 first_observed: 2026-11-22
-last_verified: 2026-12-17
+last_verified: 2026-12-21
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 25
@@ -15,13 +15,14 @@ explorer_steps: 25
 
 # Newsletters that accept free submissions of a new software or AI tool (Console, PyCoder's Weekly, Changelog News, Web Tools Weekly, Uneed, Launch Llama) and the ones that are ads-only (TLDR, The Rundown, Superhuman AI)
 
-## TL;DR — fastest path
-- The big AI dailies (TLDR, The Rundown, Superhuman AI, There's An AI For That, The AI Report, The Neuron, Ben's Bites) publish **no free submission path for the newsletter itself** (observed 2026-11-22; TLDR, The Rundown, Superhuman AI, The AI Report and Ben's Bites re-read 2026-11-23). Their only published route in is advertising, mostly "book a call" with no price list.
-- Free paths that are actually written down sit with smaller, specialist newsletters: **Console** (dev tools, by email, published criteria), **PyCoder's Weekly** (Google Form, no account), **Web Tools Weekly / Tech Productivity** (DM to the curator), **Changelog News** (form behind sign-in, commercial products excluded), **selfh.st** (self-hosted software, form), **Sidebar** (design links, login).
-- Two newsletters fill slots from their own launch board rather than from pitches: **Uneed Weekly** (top 3 launches of the week plus 2 team picks) and **Launch Llama** (free feature in exchange for a badge on the product site, or "considered" after a free directory listing).
-- Product Hunt's and Indie Hackers' newsletters and Hacker Newsletter are fed by what does well on their community sites; none has a separate newsletter submission form (observed / first-party 2026-11-22; Hacker Newsletter re-read 2026-11-23).
-- curl with a browser User-Agent reads most of these. Cloudflare challenge (403 to curl and to WebFetch) on producthunt.com, indiehackers.com, newsletter.theresanaiforthat.com and advertise.tldr.tech; the 403s were seen again on 2026-11-23. A real browser loaded the last three without a CAPTCHA on 2026-11-22 (not repeated).
-- Nothing was submitted for this route and no account was made. Tool directories are a separate task; see the route `free-ai-tool-directories`.
+## TL;DR — free newsletters, by the audience they cover
+
+- **Developer tools:** [Console](https://console.dev/selection-criteria) takes suggestions by email, with no account. Developers must be the main users and able to sign up without a sales call.
+- **Python or open source:** [PyCoder's Weekly](https://pycoders.com/submissions) has an open Google Form for Python links. [Changelog News](https://changelog.com/news/submit) has a form behind a sign-in and refuses commercial products, so it suits open-source projects.
+- **Self-hosted, front-end or design:** [selfh.st](https://selfh.st/submit/) has a project form for self-hosted software. [Web Tools Weekly](https://webtoolsweekly.com/submit) normally takes direct messages but has closed them until the new year (observed 2026-12-21). [Sidebar](https://sidebar.io/submit) takes design links and needed a login in November.
+- **Founders, any product:** [Launch Llama](https://launchllama.co/get-featured-for-free) says it features you within 48 hours if you put its badge on your site. Uneed Weekly picks from products launched on [Uneed](https://www.uneed.best/pricing), whose free line is at least 50 days.
+- **No free pitch path found:** TLDR, The Rundown, Superhuman AI, There's An AI For That, The AI Report, The Neuron and Ben's Bites. Where they publish a way in, it is advertising. The Rundown's free "Recommend a Tool" email is for its Supertools directory, not the newsletter.
+- **None promises coverage for a free pitch, apart from Launch Llama's badge offer.** Send one editor a working example. Product Hunt, Indie Hackers and Hacker Newsletter pick from their own communities. For directories, see the route `free-ai-tool-directories`.
 
 ## Which newsletter would cover this tool?
 
@@ -59,6 +60,7 @@ Copy this launch brief into your agent and replace the bracketed URL.
 
 ### webtoolsweekly.com and techproductivity.co — free, by direct message to the curator
 - **Access** (2026-11-23, observed): no form and no email path. `/submit` on both sites (techproductivity.co read 2026-11-22 only) says to suggest a tool via DM on X (open Mondays and Tuesdays) or chat on Bluesky; the handles are on the page. Needs a social account and a human sender.
+- **Closed for now** (2026-12-21, observed, webtoolsweekly.com `/submit`): "Submissions via social media will be closed until the new year." No reopening date is given. techproductivity.co not re-read.
 - **Offers** (2026-11-23, first-party claim, `/sponsor`): Web Tools Weekly goes out Thursdays, 15,949 subscribers (15,947 on 2026-11-22), 31.0% average open rate. Tech Productivity is the same curator's second newsletter and takes productivity tools; its audience size was not checked.
 - **Criteria** (first-party): libraries, frameworks, plugins, web/desktop/mobile apps, APIs, editors. "Please don't submit articles or tutorials."
 - **Paid alternative** (2026-11-23, observed): see Observed prices. The cheapest slot is a $15 classified in a "Commercial Apps" section, which suggests commercial products often run as paid listings (inference from the section name, not a stated rule).
@@ -177,3 +179,4 @@ No price is published by Console, The Rundown, Superhuman AI, TLDR (per slot), T
 - 2026-11-23: built for publication from a day-to-day draft; re-checked read-only with plain fetches (about 36). All five Verify-first checks held. Changed: Web Tools Weekly subscribers 15,947 to 15,949; Launch Llama audience wording; Dense Discovery next dates; Ben's Bites subscriber line added. Not re-checked: pages that only a browser could load on 2026-11-22 (advertise.tldr.tech, There's An AI For That, Indie Hackers), the PyCoder's Google Form, The Rundown advertise page text, Future Tools `/newsletter`, Cooperpress contact page, and the Dead ends other than Ben's Bites, The AI Report, BetaList and Dense Discovery.
 - 2026-12-17: Rechecked all five Verify-first items read-only (Console criteria and email, PyCoder’s form link, Changelog commercial exclusion, The Rundown directory versus advertising, and Launch Llama badge terms). Other entries retain their earlier observation dates. No submissions made.
 - 2026-12-18 — Rechecked Console’s public email instructions and linked the developer launch guide.
+- 2026-12-21 — verified: 5/5 checks held (Console criteria and email; PyCoder's Google Form; Changelog sign-in and commercial exclusion; The Rundown's email for Supertools versus advertising; Launch Llama badge and 48 hours). Web Tools Weekly has closed social media submissions until the new year. Sidebar's `/submit` page is now rendered by script, so its login rule was not re-confirmed. Rewrote the TL;DR to name newsletters first, grouped by audience; the notes on which sites block curl remain under Domains. Nothing sent.
