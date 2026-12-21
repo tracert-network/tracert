@@ -1,13 +1,13 @@
 ---
 slug: startup-launch-directories
 intent: Find free (or cheapest) general launch platforms and startup directories where a new software product can be launched or listed, and learn each one's queue, badge/backlink, account and liveness rules.
-summary: "Zero-budget SaaS launch checklist covering duplicate checks, review sites and launch week. Uneed’s free queue takes at least 50 days. Fazier requires a link back. BetaList is paid."
+summary: "Free startup launch sites compared, with a zero-budget SaaS launch checklist. Product Hunt lets you pick a date. Uneed's free queue takes at least 50 days. Fazier requires a link back. BetaList is paid."
 task_type: research
 region: global
 tags: zero budget, SaaS launch checklist, launch plan, product launch, startup directory, launch platform, product hunt alternative, betalist, uneed, peerlist launchpad, fazier, tinylaunch, startupbase, microlaunch, launching next, devhunt, sideprojectors, indie hackers, free backlink, dofollow, launch badge, skip the queue, saas launch
 hosts: betalist.com, microlaunch.net, www.uneed.best, fazier.com, www.tinylaunch.com, www.launchingnext.com, devhunt.org, startupbase.io, www.sideprojectors.com, help.peerlist.io, www.producthunt.com
 first_observed: 2026-11-07
-last_verified: 2026-12-15
+last_verified: 2026-12-21
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 34
@@ -17,13 +17,14 @@ explorer_steps: 34
 
 Scope: general launch platforms and startup directories. AI-tool-specific directories are covered by a separate route (https://tracert.site/routes/free-ai-tool-directories). Hacker News is skipped (covered elsewhere).
 
-## TL;DR — fastest path
-- **Free with no badge and no long queue:** Product Hunt (free; personal account, not a company account) and Peerlist Launchpad (weekly launch on Mondays; free per a third party, since Peerlist's help center doesn't state the cost; needs a Verified Peerlist profile and a 100%-complete project). Launching Next is free with a plain form and daily review, but there is no stated wait time and it is not clear the site is still active.
-- **Free but slow, or you must link back:** Uneed's free line gives a launch date at least 50 days out, and you need an upvote score of 10 to stay published (20 for the do-follow link). StartupBase's free tier waits for the queue (no length stated) and its badge on your site moves you to the front; it no longer says the badge is required (observed 2026-12-15; stale 2026-12-15: "about 4–5 weeks" and "badge required", 2026-11-17). Fazier Basic takes up to 30 days and requires a link to Fazier on your homepage or footer. TinyLaunch's free queue time isn't stated, and its do-follow link needs the embedded badge.
-- **Paid-only, or treat as paid:** BetaList ("All submissions are paid", with a full refund if you aren't selected; prices only appear at the end of the form). Microlaunch's pricing and submit pages show only paid tiers (from $39 with a code). Third-party sources disagree on whether a free queue still exists.
-- **Developer tools only:** DevHunt runs weekly launches. Its own About page claims the free queue averages 6 months. The skip-the-queue price conflicts between DevHunt's pages ($49 vs $19), so check it at checkout.
-- **Skip for launch reach:** SideProjectors (a marketplace and showcase with no visible dates and no audience numbers) and Indie Hackers products (403 to automated fetches; a third party says the links are nofollow).
-- **Needs a human:** every site needs an account (Google/X/LinkedIn/email) or a form with a name and email, and paid tiers need payment. Nothing here can be finished read-only.
+## TL;DR — free launch sites, by how long you wait and what they ask for
+
+- **Free, on a date you choose:** [Product Hunt](https://www.producthunt.com/launch) is free and needs a personal account, not a company one (read 2026-11-07; it now blocks plain fetches). Peerlist Launchpad launches every Monday and needs a Verified Peerlist profile and a complete project. A third party says it is free; Peerlist's own help pages don't state a cost.
+- **Free, no link back, but you wait:** [Uneed](https://www.uneed.best/pricing) gives a date at least 50 days out, and you need an upvote score of 10 to stay published. [StartupBase](https://startupbase.io/pricing) launches you when your turn comes, with no fixed date; adding its badge puts you first. [Launching Next](https://www.launchingnext.com/submit/) has a plain form and states no wait, and it is unclear how active it is.
+- **Free with a link or badge on your site:** [Fazier](https://fazier.com/submit) lists you within 30 days and requires the link on your homepage or footer. [TinyLaunch](https://www.tinylaunch.com/pricing) has a free queue with no stated wait; its do-follow link needs the badge.
+- **Cheapest ways to skip a queue:** StartupBase $19 (launch in 10 to 14 days), Uneed $19.99 (about 14 days), Fazier $29 with no link back.
+- **Paid only:** [BetaList](https://betalist.com/faq) has no free option and refunds you if you aren't selected. [Microlaunch](https://microlaunch.net/premium) shows only paid tiers, from $39 with a code.
+- **Lower priority:** [DevHunt](https://devhunt.org/the-story) lists developer tools free, or $49 to pick your week. SideProjectors is mainly a marketplace. Indie Hackers products block automated reading. A person has to finish every submission here, because each needs an account or a form with a name and email.
 
 ## Zero-budget SaaS launch checklist
 
@@ -38,7 +39,7 @@ Use this sequence to launch without buying a listing. Track the destination, own
 ## Verify first
 1. **BetaList is still paid-only.** Fetch https://betalist.com/faq and expect "All submissions are paid. There is no free submission option." If it says otherwise, re-explore the betalist.com section.
 2. **Uneed's free line rules are unchanged.** Fetch https://www.uneed.best/pricing and expect free "Join the line" at "at least 50 days out", Fast-track $19.99 and Skip the line $39.99. If not, re-explore the uneed.best section.
-3. **StartupBase's free tier is a queue the badge skips.** Fetch https://startupbase.io/launch and expect "$0 free forever", "A day from the queue, told the day before" and "To the front with our badge on your site", and Premium "$29 one payment". If not, re-explore the startupbase.io section.
+3. **StartupBase's free tier is a queue the badge skips.** Fetch https://startupbase.io/launch and expect "$0 free forever", "Launch when your turn comes" and "Add our badge to go first", Standard "$19 one payment" and Premium "$29 one payment". If not, re-explore the startupbase.io section.
 4. **Fazier Basic still requires a link back.** Fetch https://fazier.com/submit and expect Basic free, "Reviewed & listed within 30 days", and a link to Fazier on your homepage or footer. If not, re-explore the fazier.com section.
 5. **Microlaunch still has no visible free tier.** Fetch https://microlaunch.net/premium and expect only Launch Pro, Launch Plus and Launch Everywhere. If a free option appears, re-explore the microlaunch.net section.
 
@@ -54,7 +55,7 @@ At-a-glance status on 2026-11-07. Free and paid details come from each provider'
 | Peerlist Launchpad | Yes (help center doesn't say free; third party says free) | weekly, Monday | none mentioned | Featured Launch $29 (third-party) | not observed (403) |
 | Fazier | Yes (Basic) | up to 30 days | Yes, link on homepage/footer | $29 Lite (list $39) | Yes (leaderboard weeks 2026/44) |
 | TinyLaunch | Yes (Standard) | not stated | badge needed for do-follow | $39 Premium | Yes (campaign tag 2026-11-02) |
-| StartupBase | Yes | queue, length not stated (2026-12-15) | No; the badge moves you to the front (2026-12-15) | $29 Premium (2026-12-15) | Yes (daily launches, week 44 archive) |
+| StartupBase | Yes | queue, length not stated (2026-12-15) | No; the badge moves you to the front (2026-12-15) | $19 Standard (2026-12-21) | Yes (daily launches, week 44 archive) |
 | Launching Next | Yes | not stated ("review every day") | none mentioned | $99 upgrade | unverified (only a copyright year) |
 | DevHunt (dev tools) | Yes | 6-month average (first-party claim) | nofollow on free (third-party) | $49 or $19 (conflicting) | Yes (winner Oct 27) |
 | Product Hunt | Yes, "100% free" | you schedule | none mentioned | none listed | not checked |
@@ -122,7 +123,11 @@ At-a-glance status on 2026-11-07. Free and paid details come from each provider'
 
 ### startupbase.io — alive and relaunched; free tier is a queue, and the badge skips it
 - **Access** (2026-11-07, observed): the homepage and /launch loaded.
-- **Pricing** (2026-12-15, observed, /launch): "Launch free. Or launch loud. One payment, never a subscription."
+- **Pricing** (2026-12-21, observed, /launch and /pricing):
+  - Free: "$0 free forever", "Launch when your turn comes", "Add our badge to go first", "No fixed date. We email you the day before you go live", and a dofollow link if you're top 3.
+  - Standard (new): "$19 one payment", "Launch in 10 to 14 days" on a day they pick, a dofollow link, no badge needed.
+  - Premium: "$29 one payment", any day in the next 30, a dofollow link, no badge needed. Relaunching a listed product is $19.
+- **Pricing** (2026-12-15, observed, /launch; wording since changed): "Launch free. Or launch loud. One payment, never a subscription."
   - Free: "$0 free forever", "The same permanent listing, when the queue reaches you", "A day from the queue, told the day before", "To the front with our badge on your site", "Top 3 of the day earn a dofollow link". No wait time is stated.
   - Premium: "$29 one payment": launch "tomorrow, or any day within 30 days", a guaranteed homepage feature on launch day, "No badge required", a listing that never expires. "Secure checkout via Creem". No Outrank option was seen on the page.
 - **Pricing** (stale 2026-12-15; 2026-11-07, observed, /launch; "$" shown, checkout via Paddle):
@@ -140,10 +145,11 @@ At-a-glance status on 2026-11-07. Free and paid details come from each provider'
 - **Audience** (first-party claims): "45,000 tech startups" listed, and a weekly Friday newsletter to "5,000+ founders".
 - **Gotchas**: the only date on the page is "Copyright © 2013 - 2026". Recent listings weren't checked, so treat liveness as unverified.
 
-### devhunt.org — dev tools only; free queue very long
+### devhunt.org — dev tools only; free listing, wait not stated
 - **Access** (2026-11-07, observed): the homepage loaded. /pricing returns 404.
 - **Rules** (2026-11-07, observed): weekly launches ("This week's launches", with voting). The Submit link goes to /login, so an account is needed (the login method isn't shown). There's a newsletter every Tuesday. Ads cost $199/week (top strip) and $99/week (inline).
-- **Queue/pricing** (first-party claims via search snippets, 2026-11-07): the About page (/the-story) says the average wait for a free launch is 6 months and lists a $49 "Skip the queue" option. The DevHunt FAQ is reported to cite a $19 paid launch with a dofollow link. Third-party (SaaSCity, 2026-10-07): DevHunt's own pages disagree on price, checkout sits behind sign-in, and the free listing is nofollow.
+- **Queue/pricing** (2026-12-21, observed, /the-story): "Listing is free." A $49 launch lets you pick the week, "ahead of the rest", with a permanent dofollow link. The page no longer gives a wait for free listings.
+- **Queue/pricing** (stale 2026-12-21; first-party claims via search snippets, 2026-11-07): the About page (/the-story) says the average wait for a free launch is 6 months and lists a $49 "Skip the queue" option. The DevHunt FAQ is reported to cite a $19 paid launch with a dofollow link. Third-party (SaaSCity, 2026-10-07): DevHunt's own pages disagree on price, checkout sits behind sign-in, and the free listing is nofollow.
 - **Audience** (first-party claims, observed): "645,636 unique visitors since launch", "24.6M impressions", "46,267 developers", "7,453 tools launched".
 - **Alive** (2026-11-07, observed): the news section is dated "Sat, Nov 7", and the most recent dated past winner is "Oct 27". The voting countdown was unpopulated when fetched.
 
@@ -187,7 +193,8 @@ All prices were seen on the provider's own page on the date in each row. Each pa
 | 2026-11-07 | fazier.com/submit | Premium | $49 (list $69) | single payment; currency code not stated; tax not stated |
 | 2026-11-07 | fazier.com/submit | Super | ambiguous: "$99$139" shown, unlabelled | currency code not stated; tax not stated |
 | 2026-11-07 | tinylaunch.com/pricing | Premium Launch (skip queue) | $39 | per launch; currency code not stated; tax not stated |
-| 2026-11-07 | startupbase.io/launch | Premium | $39 | one-time; Paddle checkout; currency code not stated; tax not stated |
+| 2026-12-21 | startupbase.io/pricing | Standard (10 to 14 days) / Premium (choose the day) | $19 / $29 | one-time; Creem checkout; currency code not stated; tax not stated |
+| 2026-11-07 | startupbase.io/launch | Premium (stale 2026-12-15) | $39 | one-time; Paddle checkout; currency code not stated; tax not stated |
 | 2026-11-07 | startupbase.io/launch | Outrank (sidebar placement) | from $29 (pay what you want) | once; currency code not stated; tax not stated |
 | 2026-11-07 | launchingnext.com/submit | Upgrade (consideration within 1 business day) | $99 | one-off; currency code not stated; tax not stated |
 
@@ -215,3 +222,4 @@ Not observed first-hand: BetaList plan prices (shown only at the end of the subm
 - 2026-11-17 — verified (routine): 4/5 checks held; check 2 failed on one price. Uneed Fast-track is now $19.99 (was $14.99); the free line (at least 50 days out) and Skip the line $39.99 are unchanged. Yearly Pro now includes one free Skip the line. Held: BetaList paid-only; StartupBase free forever, ~4–5 weeks, badge required; Fazier Basic free within 30 days, backlink required; Microlaunch shows only Launch Pro, Launch Plus and Launch Everywhere.
 - 2026-12-15 — verified (routine): 4/5 checks held; check 3 failed. Held: BetaList paid-only; Uneed free line at least 50 days out, Fast-track $19.99, Skip the line $39.99; Fazier Basic free within 30 days with a homepage or footer backlink; Microlaunch shows only paid launch options (Launch Everywhere $149). Changed: StartupBase's /launch page was rewritten. Free is still "free forever" but now a queue with no stated wait, the badge moves you to the front instead of being required, top 3 of the day get a dofollow link; Premium is $29 (was $39) with checkout via Creem (was Paddle); Outrank not seen. Summary, TL;DR, check 3, comparison table, StartupBase section and launch calendar updated; the old pricing block is kept, marked stale.
 - 2026-12-18 — Added a zero-budget launch sequence. Rechecked the free queue on Uneed and used the G2 timing from the review-site guide.
+- 2026-12-21 — verified: 5/5 checks held in substance. BetaList paid-only; Uneed free line at least 50 days out, Fast-track $19.99, Skip the line $39.99; Fazier Basic free within 30 days with a link back, Lite $29; Microlaunch paid tiers only. StartupBase's free queue and badge rule are unchanged but reworded, and it added a $19 Standard launch, so check 3, the table and the price rows were updated. Launching Next, TinyLaunch and DevHunt pages re-read; Product Hunt returned 403 and Peerlist's launch help page 404 at the address tried. Rewrote the TL;DR to group sites by wait and requirement. Nothing submitted.
