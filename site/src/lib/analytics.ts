@@ -498,6 +498,28 @@ export function beaconPath(body: string): string | undefined {
   return path;
 }
 
+/**
+ * Where a visit came from: the referring site's host, "(none)" when the browser
+ * gave no usable one, or undefined when the ping isn't the first of a visit or
+ * the visitor came from our own pages. Reported in GA's existing `source`
+ * dimension. Only a public host name is kept: no page, query, port, IP address
+ * or single-label intranet name.
+ */
+export function beaconSource(body: string): string | undefined {
+  let referrer: unknown;
+  try {
+    referrer = (JSON.parse(body) as { referrer?: unknown } | null)?.referrer;
+  } catch {
+    return undefined;
+  }
+  if (typeof referrer !== "string") return undefined;
+  const host = referrer.toLowerCase().replace(/^www\./, "");
+  if (host === "tracert.site") return undefined;
+  const publicHost = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$/;
+  if (host.length > 100 || !publicHost.test(host) || /\.(local|internal|localhost|lan|home|corp|test)$/.test(host)) return "(none)";
+  return host;
+}
+
 /** Which kind of machine endpoint a path is, or undefined for ordinary pages. */
 export function endpointType(path: string): string | undefined {
   if (path === "/llms.txt") return "llms_txt";

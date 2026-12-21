@@ -3,7 +3,7 @@
 // so the cases are the evidence. Run: npm test (Node strips the TS types).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { beaconPath, browserLooksAutomated, callerFromHeaders, mcpClientKind, mcpEvents, realToolCalls, serverEventBody, tlsContradictsUa, trafficClass, zdrEvent } from "../src/lib/analytics.ts";
+import { beaconPath, beaconSource, browserLooksAutomated, callerFromHeaders, mcpClientKind, mcpEvents, realToolCalls, serverEventBody, tlsContradictsUa, trafficClass, zdrEvent } from "../src/lib/analytics.ts";
 
 const TOOLS = ["search_capabilities", "get_capability", "get_quote", "invoke_capability", "get_execution", "find_routes", "get_route", "report_route_outcome"];
 const NOV_2026 = Date.parse("2026-11-09");
@@ -269,6 +269,20 @@ test("zero data retention: counted, nothing the call contained is kept", () => {
   // The name of a missing argument survives (never a value).
   const poke = mcpEvents({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "get_route", arguments: {} } })[0];
   assert.equal(zdrEvent(poke).params.missing_arg, "slug");
+});
+
+test("page ping keeps only the host a visitor came from", () => {
+  const from = (referrer) => beaconSource(JSON.stringify({ path: "/", referrer }));
+  assert.equal(from("chatgpt.com"), "chatgpt.com");
+  assert.equal(from("www.Google.co.uk"), "google.co.uk");
+  assert.equal(from("com.google.android.googlequicksearchbox"), "com.google.android.googlequicksearchbox");
+  assert.equal(from("tracert.site"), undefined);
+  assert.equal(from("www.tracert.site"), undefined);
+  assert.equal(from(""), "(none)");
+  for (const bad of ["https://chatgpt.com/c/secret", "chatgpt.com/c/secret", "chatgpt.com?q=x", "a@b.com", "10.0.0.1", "intranet", "wiki.corp", "x".repeat(120) + ".com", "<b>.com"])
+    assert.equal(from(bad), "(none)", bad);
+  for (const none of ["not json", "null", JSON.stringify({ path: "/" }), JSON.stringify({ path: "/", referrer: 5 })])
+    assert.equal(beaconSource(none), undefined, none);
 });
 
 test("page ping keeps only a plain same-site path", () => {
