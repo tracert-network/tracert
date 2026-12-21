@@ -56,7 +56,8 @@ export default function Privacy() {
         <h3>In your browser</h3>
         <p>
           When a page on the live site loads, a few lines of our own script send one request back to our server with the
-          page&rsquo;s path. That tells us a browser that runs JavaScript visited, as opposed to a script that only
+          page&rsquo;s path. The first one in a visit also names the website you came from, such as chatgpt.com: the
+          host name only, never the page or what you searched for. That tells us a browser that runs JavaScript visited, as opposed to a script that only
           claims to be one. The request goes into the same server-side analytics as above. Nothing is stored in your
           browser: <strong>the site sets no cookies</strong> and loads no third-party scripts. If you block the request,
           the site works the same.
