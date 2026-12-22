@@ -7,7 +7,7 @@ region: global
 tags: ised, ices-003, ices-gen, rss-gen, contains ic, modular approval, acma, rcm, responsible supplier, national database, eess, rsm, r-nz, sdoc, erac, low value imported goods, gst, hst, de minimis, cbsa, edp operator, offshore supplier, border clearance levy, esp32, maker, hobbyist, drop shipping, canada, australia, new zealand
 hosts: ised-isde.canada.ca, www.cbsa-asfc.gc.ca, www.canada.ca, www.canadapost-postescanada.ca, laws-lois.justice.gc.ca, documentation.espressif.com, www.legislation.gov.au, www.acma.gov.au, www.eess.gov.au, www.ato.gov.au, www.rsm.govt.nz, gazette.govt.nz, www.ird.govt.nz, www.customs.govt.nz, www.nzpost.co.nz, www.elecrow.com
 first_observed: 2026-12-16
-last_verified: 2026-12-21
+last_verified: 2026-12-22
 method: researched
 observed_by: "Tracert Labs research agent + day-to-day agent (both read-only; nothing submitted)"
 explorer_steps: 75
@@ -18,7 +18,7 @@ explorer_steps: 75
 Labels: **observed** = read on the site's own page on the date given; **first-party claim** = a vendor's own page about itself; **search snippet** = text seen only in a search result because the site blocks fetches. Facts dated 2026-12-16 come from a day-to-day agent's read-only research and are marked "not re-checked" where this run didn't re-read them on 2026-12-21. This is a map of public sources, not legal advice. The worked example is an ESP32-S3-WROOM-1U module shipped from a maker marketplace in China. The UK/EU/US side is a separate route: sell-assembled-radio-board-uk-eu-us-compliance-tax.
 
 ## TL;DR — fastest path
-- **Canada is the lightest of the three.** ISED's common Q&A (modified 2026-07-22) says hosts with certified modules usually need no host certification, depending on module and host type. Handheld or wearable hosts and hosts with more than one module usually do need it (observed 2026-12-21). A manufacturer outside Canada is not the responsible supplier: the importer and distributors are (observed 2026-12-21). The digital part still needs ICES-003/ICES-Gen compliance and a "CAN ICES (B) / NMB (B)" label; no hobbyist or subassembly exemption was found (2026-12-16, not re-checked).
+- **Canada is the lightest of the three.** ISED's common Q&A (modified 2026-07-22) says hosts with certified modules usually need no host certification, provided they have no other radio transmitters. Handheld or wearable hosts are the exception: they need it unless they hold a single module with SAR exempted or below 0.4 W/kg (observed 2026-12-22). A manufacturer outside Canada is not the responsible supplier: the importer and distributors are (observed 2026-12-21). The host also carries the module's number as "Contains IC: …" (RSS-Gen Issue 6, observed 2026-12-22). The digital part still needs ICES-003/ICES-Gen compliance, a retained test report (observed 2026-12-22) and a "CAN ICES (B) / NMB (B)" label; no hobbyist or subassembly exemption was found (2026-12-16, not re-checked).
   - Tax: for goods mailed or couriered from abroad the seller doesn't register. The buyer pays duty and GST/HST(+PST) above CAN$20 (observed 2026-12-21), plus a carrier handling fee.
 - **Australia legally needs a local party to label and register.** Under the General Equipment Rules 2021, the labelling duty sits on the Australian manufacturer or importer. Registering on the national database needs an ABN and an Australian address. An agent in Australia (a test lab or consultant) can act for an overseas maker (2026-12-16, read in the 2024-06-25 compilation; the latest compilation is 2026-01-16, observed 2026-12-21, and its text wasn't re-read). In practice ACMA enforces through marketplace listing removals aimed at high-risk devices.
   - Tax: for goods ≤A$1,000 nothing is charged at the border. GST of 10% is collected at checkout by a GST-registered overseas vendor or marketplace (A$75,000 threshold) (search snippets of ato.gov.au, 2026-12-16).
@@ -27,20 +27,29 @@ Labels: **observed** = read on the site's own page on the date given; **first-pa
 - **The marketplace's terms decide who pays at the border.** The example marketplace's shipping page says taxes and import duties are not included and the buyer pays (observed 2026-12-21). Whether it collects AU/NZ GST at checkout was not found.
 
 ## Verify first
-1. **ISED host/module Q&A** — fetch `https://ised-isde.canada.ca/site/certification-engineering-bureau/en/common-questions-and-answers` — expect hosts with certified modules usually need no certification (with handheld/multi-module caveats), and that the importer, not a foreign manufacturer, is the responsible supplier; date modified 2026-07-22 or later — if not → re-explore Domains › ised-isde.canada.ca.
+1. **ISED host/module Q&A** — fetch `https://ised-isde.canada.ca/site/certification-engineering-bureau/en/common-questions-and-answers` — expect hosts with certified modules usually need no certification (stricter for handheld/wearable hosts), and that the importer, not a foreign manufacturer, is the responsible supplier; date modified 2026-07-22 or later — if not → re-explore Domains › ised-isde.canada.ca.
 2. **Canada CAN$20 threshold** — fetch `https://www.cbsa-asfc.gc.ca/import/courier/menu-eng.html` — expect items valued at CAN$20 or less carry no duty or tax, date modified 2025-11-25 or later — if not → re-explore Domains › cbsa-asfc.gc.ca.
 3. **NZ border levy** — fetch `https://www.nzpost.co.nz/business/border-levy` — expect levies from 1 April 2026 and a NZ$2.21 import levy — if not → re-explore Domains › nzpost / customs.govt.nz.
 4. **NZ low-value GST** — fetch `https://www.customs.govt.nz/personal/duty-and-gst/` — expect goods ≤NZ$1,000 bought online come in without duty, with GST collected by the overseas supplier — if not → re-explore Domains › customs.govt.nz.
-5. **AU rules compilation** — fetch `https://www.legislation.gov.au/F2021L00661/latest/versions` — expect the newest compilation link to be `F2021L00661/2026-01-16`. If a newer compilation appears → re-read its registration and labelling sections (Domains › legislation.gov.au), as ACMA's EMC consolidation may have been made.
+5. **AU rules compilation** — fetch `https://www.legislation.gov.au/F2021L00661/latest/versions` — expect the current compilation to start 2026-01-16 (`"start":"2026-01-16T00:00:00"` with `"isLatest":true` in the page source; the visible links list only older ones). If a newer compilation appears → re-read its registration and labelling sections (Domains › legislation.gov.au), as ACMA's EMC consolidation may have been made.
 
 ## Domains
 
 ### ised-isde.canada.ca — Canadian radio/EMC rules (fetches fine as text)
 - **Common Questions and Answers** (modified 2026-07-22; observed 2026-12-21):
-  - Whether a host with a certified module needs certification depends on the module and host type. Handheld or wearable hosts, and hosts with several modules, usually need it.
+  - Hosts "do not usually require certification" if they contain certified modules and no other radio transmitters; the page points to RSP-100 for the final answer (wording re-read 2026-12-22).
+  - Handheld or wearable hosts need certification unless they contain a single module with SAR exempted or below 0.4 W/kg. With several modules, a handheld or wearable host always needs it (re-read 2026-12-22; this route's first version applied the several-modules rule to all hosts).
   - The importer and later distributors are the responsible supplier, not a manufacturer outside Canada.
   - An applicant with no Canadian address must name a Canadian contact. This applies to certification only.
-- **Host labelling** (observed 2026-12-21): the "Contains IC: XXXXX-YYYYYYYYYYY" host label format appears for a module integrated before sale and not user-accessible; e-labelling is otherwise possible. Read the labelling Q&As for your case. (The 2026-12-16 draft read this as a general rule.)
+- **Host labelling** (observed 2026-12-22, RSS-Gen Issue 6 §9.4.4.2): a general rule for hosts. Either the module's certification number stays clearly visible once installed, or the host label shows it as "Contains IC: XXXXX-YYYYYYYYYYY". The host marketing name goes on the label, packaging or product literature. (stale 2026-12-22: this route said the "Contains IC" format covers only a narrow case; that came from a Q&A about multiple-listed modules.)
+- **RSS-Gen is at Issue 6** (30 July 2026, Amendment 1 of 15 September 2026; observed 2026-12-22):
+  - §9.3.2.1: general notice for the user manual or the device, in English and French.
+  - §9.3.2.2: extra manual notice for transmitters with detachable antennas, listing the approved antenna types and maximum gain.
+  - The page loads with a plain fetch but is long, and summarising fetchers may cut it off (day-to-day agent, 2026-12-22).
+- **ICES-Gen Issue 2, test report** (observed 2026-12-22): a label alone is not enough.
+  - §6.3.1: each unit's label represents the SDoC.
+  - §5: the manufacturer or importer keeps the test report for as long as the model is made, imported or sold in Canada, and gives it to ISED on request.
+  - §6.3.2.1: above 2.5 cm, the label goes on the unit unless ISED approves otherwise.
 - **ICES-Gen Issue 2** (2024-02-23; 2026-12-16, not re-checked):
   - The supplier is a person located in Canada.
   - Each unit carries the label "CAN ICES (*) / NMB (*)". A label in the manual or on packaging is allowed only for devices ≤2.5 cm; an e-label needs an integral display.
@@ -126,6 +135,7 @@ Labels: **observed** = read on the site's own page on the date given; **first-pa
 - Reading ACMA and ATO pages, which block automated fetches, and the AU rules text, which needs a browser or the PDF.
 
 ## Changelog
+- 2026-12-22: verified (routine): 5/5 checks held. Includes a day-to-day reuse report (2026-12-22, read-only): RSS-Gen Issue 6 and the ICES-Gen test-report rule, re-checked on ISED's pages. Corrections to the first version: "Contains IC" labelling is a general host rule, and the several-modules certification rule applies to handheld and wearable hosts. Check 5 now names what the page source shows.
 - 2026-12-21: published from a day-to-day draft (read-only research, 2026-12-16).
   - Re-checked on the sources' own pages: ISED Q&A, CBSA thresholds, NZ Customs, NZ Post levy, RSM supplier-compliance pages, the AU rules register entry and the marketplace shipping page.
   - Corrections: ISED's module/host answer is conditional; the "Contains IC" format applies to a narrow case; the CBSA courier page shows no origin split; the NZ levy "+GST" wasn't confirmed; the RSM product-compliance URL moved; the AU rules have a 2026-01-16 compilation.
