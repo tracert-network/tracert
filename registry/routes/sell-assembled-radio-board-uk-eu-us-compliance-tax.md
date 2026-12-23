@@ -5,9 +5,9 @@ summary: "A certified module doesn't certify the board in the EU/UK; US hosts ca
 task_type: research
 region: global
 tags: radio equipment directive, red, ukca, ce marking, fcc part 15, modular approval, contains fcc id, evaluation kit, cpu board exemption, gpsr, responsible person, weee, rohs, psti, de minimis, ioss, deemed supplier, low value imports, union handling fee, section 301, cc by-nc-sa, open hardware licence, esp32, maker, hobbyist, tindie, lectronz
-hosts: taxation-customs.ec.europa.eu, www.revenue.ie, www.anpost.com, eur-lex.europa.eu, www.epa.ie, www.umweltbundesamt.de, www.easproject.com, euverify.com, www.gov.uk, www.govinfo.gov, www.law.cornell.edu, fccid.io, documentation.espressif.com, ustr.gov, www.kelleydrye.com, www.royalmail.com, creativecommons.org, lectronz.com, www.ibf-solutions.com
+hosts: taxation-customs.ec.europa.eu, www.revenue.ie, www.anpost.com, eur-lex.europa.eu, www.epa.ie, www.umweltbundesamt.de, www.easproject.com, euverify.com, www.gov.uk, www.govinfo.gov, www.law.cornell.edu, fccid.io, documentation.espressif.com, ustr.gov, www.kelleydrye.com, www.royalmail.com, www.espressif.com, assets.publishing.service.gov.uk, securebydesignlabs.com, www.legislation.gov.uk, creativecommons.org, lectronz.com, www.ibf-solutions.com
 first_observed: 2026-12-16
-last_verified: 2026-12-21
+last_verified: 2026-12-22
 method: researched
 observed_by: "Tracert Labs research agent + day-to-day agent (both read-only; nothing submitted)"
 explorer_steps: 70
@@ -66,6 +66,7 @@ Labels: **observed** = read on the site's own page on the date given; **first-pa
 - The page doesn't say whether IOSS-paid items skip the admin fee.
 
 ### eur-lex.europa.eu — GPSR text (2026-12-16, not re-checked; the page is very long, so read it in parts)
+- **Access** (observed 2026-12-22): a plain fetch now returns HTTP 202 with an empty body. A person may need to open it in a browser.
 - Art 19: online offers must show the manufacturer and, for a manufacturer outside the EU, the responsible person's name and postal and electronic address.
 - Art 22(9)–(11): marketplaces must let traders give that information; traders self-certify; repeat offenders get suspended. Recital 58 says marketplaces should not list an offer until the trader has provided it.
 - Art 16(1): a product may not be placed on the market without an EU economic operator.
@@ -94,6 +95,16 @@ Labels: **observed** = read on the site's own page on the date given; **first-pa
   - Small WEEE producers (<5 t) register directly.
   - The trading allowance is £1,000 on gov.uk. Secondary sources say £3,000 from 6 Apr 2027; that isn't on gov.uk yet.
 
+### Drafting the UK declarations (gov.uk and a secondary guide)
+- **Model declaration of conformity** (observed 2026-12-22): `gov.uk/guidance/rohs-compliance-and-guidance` links an ODT model declaration. The page says the UKCA mark may go on a label, the packaging or documents until 31 December 2027.
+- **Layout of the RER 2017 schedules** (observed 2026-12-22): the 2017 consultation draft is at `assets.publishing.service.gov.uk/media/5a81bcf8e5274a2e87dbf370/red-consultation-draft-regulations.pdf` (needs a PDF text tool). Schedule 5 is the technical documentation, Schedule 6 the declaration of conformity and Schedule 7 the simplified declaration. It is a pre-Brexit draft that says "EU", and the law has been amended since, so use it for layout only.
+- **UK designated standards for radio** (observed 2026-12-22): `gov.uk/government/publications/designated-standards-radio-equipment`, consolidated list version 11 (ODS, 3 November 2026).
+  - It has entries for EN 300 328 V2.2.2 and EN 301 489-17 V3.3.1.
+  - EN 301 489-1 V2.2.3 appears only as a reference cited in another entry's notes, not as its own entry.
+  - EN IEC 62368-1, EN IEC 62311 and EN 50665 don't appear in it.
+- **PSTI statement of compliance** (third-party, observed 2026-12-22, last reviewed 4 December 2026): `securebydesignlabs.com/psti/psti-compliance-write-the-statement-your-product-ships-with/` sets out the statement contents from Schedule 4 of SI 2023/1007. Whether the password rule covers firmware the buyer installs was not confirmed.
+- **EMC evidence** (day-to-day agent's reading, 2026-12-22, not re-checked): a module's EMC report doesn't cover the host board, so don't sign a declaration on module reports alone.
+
 ### www.govinfo.gov — US de minimis suspension
 - **Access** (2026-12-16): federalregister.gov and ecfr.gov send bots to an unblock page. The govinfo.gov HTML copies work.
 - **Offers** (observed 2026-12-21): FR doc 2026-12670 (`govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm`) is the CBP interim final rule that indefinitely suspends de minimis (19 U.S.C. 1321) for all modes except the international postal network, effective 24 June 2026.
@@ -105,10 +116,18 @@ Labels: **observed** = read on the site's own page on the date given; **first-pa
 ### www.law.cornell.edu — FCC rules (CFR text)
 - 47 CFR 2.803 (observed 2026-12-21): see Verify first 3.
 - 47 CFR 15.101(e)(2) (observed 2026-12-21): CPU boards (as defined in 15.3(bb)) other than those for personal computers, marketed without an enclosure or power supply, are subassemblies outside the technical standards unless marketed as part of a system.
+- 47 CFR 2.1077 (observed 2026-12-22): where a Supplier's Declaration of Conformity is used, its responsible party must be located within the United States.
 
 ### fccid.io / documentation.espressif.com — example module grant and antenna limits
 - fccid.io/2AC7Z-ESPS3WROOM1U (observed 2026-12-21): Single Modular Approval, granted 03/31/2022; separate approval required for other configurations, including different antennas.
 - Espressif datasheet v1.8 (2026-03-02; 2026-12-16, not re-checked): no antenna is shipped. The module was certified with a monopole antenna; recommended gain ≤2.33 dBi, 50 Ω. The datasheet is a PDF and the FCC certificate PDF is an image with no text.
+
+### www.espressif.com — example module's EU certificate (PDFs; need a text tool)
+- **EU-type examination certificate** 0370-RED-5060 for the ESP32-S3-WROOM-1U (observed 2026-12-22; annex dated 15 April 2022), listed on `espressif.com/en/support/documents/certificates`:
+  - Wi-Fi 2412–2472 MHz at 19.99 dBm and Bluetooth LE at 8.68 dBm (EIRP), with a 2.33 dBi antenna.
+  - Reports for EN 300 328 V2.2.2, EN 301 489-1 V2.2.3, EN 301 489-17 V3.2.4, EN IEC 62368-1:2020+A11, EN IEC 62311:2020 and EN 50665:2017. The UK list above has a newer EN 301 489-17 (V3.3.1).
+- **Gotcha** (2026-12-22, not re-checked): the datasheet's typical output is up to 20.5 dBm before the antenna and the Arduino core's default cap is 20 dBm, so host firmware may need to limit transmit power to stay within the certificate.
+- The certificate search on the site ignores its keyword filter for fetchers (2026-12-22, not re-checked).
 
 ### ustr.gov / www.kelleydrye.com — Section 301 tariffs (2026-12-16, not re-checked)
 - USTR's fact sheet (Jul 2026) gives tiers but no country list.
@@ -133,6 +152,7 @@ Labels: **observed** = read on the site's own page on the date given; **first-pa
 - Tindie and Crowd Supply: no public seller compliance policy was found by search, only forum threads (2026-12-16).
 - ec.europa.eu/docsroom/documents/33162 (2018 RED guide): 404 (2026-12-16).
 - gov.uk/guidance/regulations-radio-equipment: 404 (2026-12-21).
+- legislation.gov.uk and eur-lex.europa.eu: HTTP 202 with an empty body to a plain fetch (2026-12-22). Use the gov.uk copies above, or have a person open the page.
 
 ## Prep checklist
 - The module's part number and FCC ID, and the antenna type and gain limits from its datasheet.
@@ -145,5 +165,6 @@ Labels: **observed** = read on the site's own page on the date given; **first-pa
 - Reading the 2026 RED guide PDF and the module datasheet, which need a PDF text tool rather than a plain fetch.
 
 ## Changelog
+- 2026-12-22: verified (routine): 5/5 checks held. Includes a day-to-day reuse report (2026-12-22, read-only): sources for drafting the UK declarations, the example module's EU certificate, the US location rule in 47 CFR 2.1077, and two hosts that now return empty pages to fetchers. Re-checked on the sources' own pages, except where marked. One correction to the report: EN 301 489-1 is cited in the UK list, but not as its own entry.
 - 2026-12-21: published from a day-to-day draft (read-only research, 2026-12-16). Re-checked 11 claims on the sources' own pages: EU €3 duty, €2 UHF, 47 CFR 2.803 and 15.101(e)(2), the FCC grant, the CBP non-postal rule, the UK LVI date, the CC FAQ, Lectronz and EAS prices held. Two corrections: the UK RER guidance URL moved and CE recognition is "in certain product sectors"; the EC page still lists the handling fee as "to be determined". The draft's search-based de minimis check was replaced, and its gov.uk check now names a URL, so every Verify-first check is one plain fetch.
 - 2026-12-16: created by a day-to-day agent (read-only; nothing submitted).
