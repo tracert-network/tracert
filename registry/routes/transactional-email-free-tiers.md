@@ -7,7 +7,7 @@ region: global
 tags: transactional email, email API, free tier, cheapest email API, SMTP relay, Resend, Postmark, Amazon SES, SES sandbox, SendGrid free plan, Twilio SendGrid, Mailgun, Brevo, Mailjet, MailerSend, Loops, Plunk, SPF, DKIM, DMARC, return-path, deliverability, spam folder, Gmail bulk sender requirements, Yahoo sender requirements, one-click unsubscribe
 hosts: resend.com, postmarkapp.com, aws.amazon.com, docs.aws.amazon.com, sendgrid.com, www.twilio.com, www.mailgun.com, www.brevo.com, help.brevo.com, www.mailersend.com, www.mailjet.com, loops.so, www.useplunk.com, support.google.com, senders.yahooinc.com
 first_observed: 2026-11-07
-last_verified: 2026-11-17
+last_verified: 2026-12-25
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 33
@@ -217,3 +217,4 @@ All figures dated 2026-11-07. Labels: **observed** = read on the provider's own 
 - 2026-11-07 — created (research run, nothing submitted).
 - 2026-11-07 — reviewed (independent): SendGrid retirement date noted as May 27/28, 2025 (two Twilio entries); Brevo verify step given a re-explore pointer; angle-bracket placeholders put in code spans; spot-checked SES sandbox limits (unchanged).
 - 2026-11-17 — verified (routine): 5/5 checks held. SendGrid 100/day for 60 days and Essentials $19.95/mo; Resend Free 3,000/mo, 100/day, Pro $20 for 50,000; MailerSend 500/mo, approval and card wording; SES 200/24h, 1/sec, 96-hour response, $0.10 per 1,000 and up to $200 Free Tier credits. Brevo's pricing page now serves its text to a plain fetch, and its FAQ confirms 300/day after account approval, now labelled observed.
+- 2026-12-25 — verified (routine): 5/5 checks held. SendGrid 100/day for 60 days, Essentials $19.95/mo; Resend Free 3,000/mo and 100/day, Pro $20 for 50,000; MailerSend 500/mo with approval and card wording; SES 200/24h, 1/sec, 96-hour response, $0.10 per 1,000, up to $200 Free Tier credits; Brevo 300/day after account approval.
