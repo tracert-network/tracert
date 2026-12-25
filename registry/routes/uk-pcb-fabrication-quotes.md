@@ -7,7 +7,7 @@ region: GB
 tags: pcb fabrication, pcb prototype, pcb quote, pcb assembly, pcba, uk vat, import vat, 135 pound threshold, customs, jlcpcb, pcbway, seeed fusion, eurocircuits, aisler, osh park, pcb train, newbury electronics, cheap pcb uk
 hosts: jlcpcb.com, cart.jlcpcb.com, www.pcbway.com, www.seeedstudio.com, aisler.net, community.aisler.net, oshpark.com, docs.oshpark.com, www.eurocircuits.com, www.pcbtrain.co.uk
 first_observed: 2026-11-07
-last_verified: 2026-11-20
+last_verified: 2026-12-25
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 33
@@ -146,3 +146,4 @@ explorer_steps: 33
 - 2026-11-07 — reviewed (independent): summary and TL;DR no longer say Eurocircuits/PCBWay leave VAT to import (unconfirmed in body); OSH Park "only per-area price" qualified; spot-checked JLCPCB UK VAT rule and OSH Park pricing (unchanged).
 - 2026-11-20 — verified (routine): 5/5 checks held. JLCPCB's Customs, Duties and Taxes page now says last updated Nov 10, 2026; its UK 0-135 GBP and >135 GBP rows are unchanged, and the check no longer pins the old date.
 - 2026-12-08 — verification attempted (routine, read-only): 4/5 checks held (OSH Park $5 per sq in per set of 3, free worldwide shipping; Aisler no tax at checkout outside the EU, free untracked post — the primer URL now redirects to community.aisler.net/t/shipping-methods/672; PCB Train Royal Mail 3 working days GBP 5.00, next day by 6 pm GBP 10.00; PCBWay "Customs duties and VAT are not included!", Gerber optional). Check 1: the JLCPCB Customs, Duties and Taxes page returned HTTP 403 to a plain fetch on 2026-12-08 (it loaded on 2026-11-20); not worked around, UK VAT rule unverified today. last_verified left at 2026-11-20.
+- 2026-12-25 — verified (routine): 5/5 checks held. The JLCPCB tax page loads for a plain fetch again (403 on 2026-12-08); it redirects to jlcpcb.com/help/article/customs,-duties-and-taxes, still says last updated Nov 10, 2026, and its UK rows are unchanged. OSH Park $5 per sq in per set of 3, free worldwide shipping; Aisler no taxes at checkout outside the EU, free post without tracking; PCB Train GBP 5.00 and GBP 10.00; PCBWay VAT notice unchanged, PCB file optional.

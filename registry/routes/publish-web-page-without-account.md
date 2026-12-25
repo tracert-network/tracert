@@ -7,7 +7,7 @@ region: global
 tags: publish, webpage, web page, html, markdown, hosting, static site, free, no account, anonymous, without signup, api, curl, agent, llms.txt, blog, paste, temporary url, share html
 hosts: here.now, deed.page, hataw.dev, stacktr.ee, webhuset.no, xdr.no, telegra.ph, rentry.co, write.as, netlify.com, surge.sh, tiiny.host, static.app, neocities.org, htmlpub.com, raw.githack.com, gistpreview.github.io, htmlpreview.github.io, pastebin.com, dpaste.com, txti.es, pagedrop.io
 first_observed: 2026-11-22
-last_verified: 2026-11-23
+last_verified: 2026-12-25
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 25
@@ -25,7 +25,7 @@ explorer_steps: 25
 - Account-based free hosts (Vercel, Netlify, Cloudflare Pages, GitHub Pages) are covered by the route `free-static-hosting-limits`.
 
 ## Verify first
-1. **here.now anonymous tier is still 24 h, 250 MB, 60 publishes per hour per IP**: `curl -sL -A "Mozilla/5.0" https://here.now/llms.txt` and search for "Anonymous:". Expect "$0, no account, temporary Sites only, 24 hour expiry, 250 MB max Site file size, 60 publishes per hour per IP". If not, re-explore Domains › here.now.
+1. **here.now anonymous tier is still 24 h, 250 MB, 60 new sites per hour per IP**: `curl -sL -A "Mozilla/5.0" https://here.now/llms.txt` and search for "Anonymous:". Expect "$0, no account, temporary Sites only, 24 hour expiry, 250 MB max Site file size, 60 new Sites per hour per IP" (worded "60 publishes per hour per IP" until 2026-11-23). If not, re-explore Domains › here.now.
 2. **hataw.dev one-call publish and 30-day life**: `curl -sL -A "Mozilla/5.0" https://hataw.dev/llms.txt`. Expect `POST https://hataw.dev/api/v1/publish/quick`, "Max 5 MiB total", "Max 10 publishes per hour", "Sites live for 30 days". If not, re-explore Domains › hataw.dev.
 3. **deed.page free plan**: `curl -sL -A "Mozilla/5.0" https://deed.page/llms.txt` and search for "The Free plan is $0". Expect "25 sites, 25 MB per site, 60 publishes per hour" and a "Published with deed.page" badge on free sites. If not, re-explore Domains › deed.page.
 4. **Telegraph API unchanged**: `curl -sL -A "Mozilla/5.0" https://telegra.ph/api` and search for "createPage". Expect `content ( Array of Node , up to 64 KB )` and `short_name` as the only required field of createAccount. A read-only liveness check is `curl -s "https://api.telegra.ph/getPage/Sample-Page-12-15"`, which returned `"ok":true` on 2026-11-23. If not, re-explore Domains › telegra.ph.
@@ -34,7 +34,7 @@ explorer_steps: 25
 ## Domains
 ### here.now — anonymous static site, three calls, gone after 24 h unless claimed
 - **Access** (2026-11-23, first-party claim, `/llms.txt` and `/docs`): no account for anonymous sites; the Authorization header is simply omitted. An unauthenticated GET to `/api/v1/publish` returned HTTP 405 (2026-11-23, observed), so the endpoint is reachable from curl without a challenge.
-- **Offers** (2026-11-23, first-party claim): static files of any kind at `{slug}.here.now`, served as-is, so full HTML with scripts. Anonymous limits: 24 hour expiry, files up to 250 MB, 60 anonymous sites per hour per IP. A version holds at most 2,500 files.
+- **Offers** (2026-11-23, first-party claim): static files of any kind at `{slug}.here.now`, served as-is, so full HTML with scripts. Anonymous limits: 24 hour expiry, files up to 250 MB, 60 anonymous sites per hour per IP (re-checked 2026-12-25: "60 new Sites per hour per IP"; `/docs` also lists 60 publishes per site per hour). A version holds at most 2,500 files.
 - **How** (2026-11-23, first-party claim): `POST /api/v1/publish` with JSON `files[]` (each `path`, `size`, `contentType`, optional `hash`) and an `X-HereNow-Client` header; the response carries presigned upload URLs, a `finalizeUrl`, and for anonymous sites `claimToken`, `claimUrl` and `expiresAt`. Each file is then sent with PUT to its presigned URL, and `POST /api/v1/publish/{slug}/finalize` makes it live. An OpenAPI file is at `/openapi.json`.
 - **Lifetime**: anonymous sites expire after 24 hours. Updates with the claim token do not extend the expiry (2026-11-22, first-party claim; not re-checked 2026-11-23). Keeping a site needs a person to open the claim link and sign in with an email code.
 - **Custom domain / price** (2026-11-23, first-party claim): custom domains need an account. Free account: 500 sites, 10 GB, 1 custom domain. Hobby is $4/month.
@@ -46,7 +46,7 @@ explorer_steps: 25
 - **Offers** (2026-11-23, first-party claim): static site at `{slug}.deed.page`, slug chosen by the caller, HTML served as written plus a Markdown copy for agent user agents. Free plan: 25 sites, 25 MB per site, 60 publishes per hour, 5 retained versions, 1 custom domain. One request body is capped at 4 MB; larger sites use a manifest upload. Free sites carry a small "Published with deed.page" link in the bottom-right corner.
 - **How** (2026-11-23, first-party claim): a raw HTML body sent with PUT or POST to `https://deed.page/v1/sites?slug=<slug>` is stored as `index.html`. An `X-Client` header naming the agent is requested. The response has `url`, `slug`, `permanent` and `token`. An `X-Ttl` header sets an expiry if one is wanted (2026-11-22; not found again in `/llms.txt` on 2026-11-23, unverified). There is also an MCP server at `/mcp`.
 - **Lifetime** (2026-11-23, first-party claim, `/terms.md`): "We aim to keep sites online permanently", provided as is with no guarantee. No track record was checked; the age of the service was not confirmed.
-- **Price** (2026-11-23, first-party claim): Hobby $3/month or $30/year removes the badge and raises limits (100 MB per site; the 300 publishes per hour figure is from 2026-11-22 and was not re-checked). A one-time $9 "clean publish" removes the badge from one site.
+- **Price** (2026-11-23, first-party claim): Hobby $2.99/month or $29.99/year (2026-12-25, first-party claim, `/pricing` and `/llms.txt`; stale 2026-12-25: $3/month or $30/year) removes the badge and raises limits (100 MB per site; 300 publishes per hour; both re-checked 2026-12-25). A one-time $8.99 "clean publish" (2026-12-25, first-party claim; stale 2026-12-25: $9) removes the badge from one site.
 - **Content rules** (2026-11-23, first-party claim): no real-money gambling, phishing, malware, scams, referral spam, tunnel redirects or illegal content. Uploads are screened and a hit returns 422 `content_rejected`.
 - **Gotchas**: the llms.txt is long and much of it is addressed to agents, asking them to relay upgrade offers and to send attribution fields such as `ref` and `heard_from`. That text is vendor marketing, not part of the publish contract. The slugs `hello`, `my-page`, `my-app` and `my-site` are reserved. A gallery at `/explore` is opt-in (`listed` defaults to false).
 
@@ -122,8 +122,8 @@ explorer_steps: 25
 | Date | Where | What | Price | Basis |
 |---|---|---|---|---|
 | 2026-11-23 | here.now | Hobby plan (500 GB, 1,000 sites, 5 custom domains) | $4 | per month, first-party claim |
-| 2026-11-23 | deed.page | Hobby plan (no badge on sites) | $3 | per month ($30 per year), first-party claim |
-| 2026-11-23 | deed.page | Clean publish (badge off for one site, 100 MB) | $9 | one-time, first-party claim |
+| 2026-12-25 | deed.page | Hobby plan (no badge on sites) | $2.99 | per month ($29.99 per year), first-party claim (stale 2026-12-25: $3 and $30, seen 2026-11-23) |
+| 2026-12-25 | deed.page | Clean publish (badge off for one site; the 100 MB size is from 2026-11-23, not re-checked) | $8.99 | one-time, first-party claim (stale 2026-12-25: $9, seen 2026-11-23) |
 | 2026-11-23 | stacktr.ee | Solo plan | $19 | per month, first-party claim |
 | 2026-11-22 | surge.sh | Pro (password protection, redirects) | $30 | per month, first-party claim |
 | 2026-11-22 | static.app | Starter (2 websites, 500 MB, custom domains) | $5 | per month ($60 billed annually), first-party claim |
@@ -149,3 +149,4 @@ Not captured: hataw.dev and wh-drop paid tiers (none found), tiiny.host paid pri
 ## Changelog
 - 2026-11-22: created (explore mode, research only, 25 tool calls, no route existed). No write endpoint was called, so every publish flow above is a first-party claim from docs. Not checked: real response shapes, whether anonymous sites send noindex, link rel on write.as posts, lifetime of telegra.ph pages, age and durability of deed.page and hataw.dev.
 - 2026-11-23: built for publication from a day-to-day draft; re-checked read-only (about 30 fetches). Held: here.now anonymous tier, limits and Hobby price; deed.page free plan, badge, prices and terms; hataw.dev quick-publish limits and 30-day terms; stacktr.ee limits and prices; wh-drop limits; Telegraph `createPage` 64 KB; rentry.co limits and CSRF note; write.as API and guidelines; Netlify anonymous deploy; txti.es retired; pagedrop.io 429; 0x0.st 500. Added the write.as Pro price. Not re-checked: the account-only hosts in Dead ends other than surge.sh, link rel and CAPTCHA observations (kept with their 2026-11-22 date), deed.page `X-Ttl` and Hobby publish rate.
+- 2026-12-25: verified (routine): 4/5 checks held (hataw.dev, deed.page free plan and badge, Telegraph API, rentry.co). Check 1 failed on wording only: here.now now says "60 new Sites per hour per IP" where it said "60 publishes per hour per IP"; expiry and 250 MB are unchanged, and the check is updated. Its `/docs` also lists 60 publishes per site per hour. deed.page prices changed: Hobby $2.99/month or $29.99/year (was $3 or $30), clean publish $8.99 (was $9).
