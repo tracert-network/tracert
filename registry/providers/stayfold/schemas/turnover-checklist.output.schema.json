@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string"
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "area",
+          "tasks"
+        ]
+      }
+    },
+    "restock_targets": {
+      "type": "object",
+      "properties": {
+        "sheet_sets_per_bed": {
+          "type": "number"
+        },
+        "bath_towels_per_guest": {
+          "type": "number"
+        },
+        "hand_towels_per_bathroom": {
+          "type": "number"
+        },
+        "toilet_rolls_per_bathroom": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sheet_sets_per_bed",
+        "bath_towels_per_guest",
+        "hand_towels_per_bathroom",
+        "toilet_rolls_per_bathroom"
+      ]
+    },
+    "rule": {
+      "type": "string"
+    },
+    "handoff": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limits": {
+      "type": "string"
+    },
+    "product": {
+      "type": "string"
+    },
+    "home": {
+      "type": "string"
+    },
+    "download_and_license": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "checklist",
+    "restock_targets",
+    "rule",
+    "handoff",
+    "limits",
+    "product",
+    "home",
+    "download_and_license",
+    "scope"
+  ]
+}
