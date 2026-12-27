@@ -1,0 +1,77 @@
+schema: https://tracert.site/schemas/manifest/v0.1
+provider:
+  id: tuckbench
+  name: TuckBench
+  url: https://tuckbench.agenturl.dev
+service:
+  id: tuckbench-uk
+  name: UK mail format reference
+  url: https://tuckbench.agenturl.dev/guide.txt
+capability:
+  id: tuckbench.uk-mail-sizes
+  version: 1.0.0
+  status: active
+  promise: Look up the Royal Mail UK rectangular letter and parcel size and weight
+    limits for one service and postage purchase method.
+  description: Return ordered upper limits in millimetres and grams for 1st Class,
+    2nd Class, Tracked 24 or Tracked 48. Tracked Large Letter weight varies by
+    online or Post Office purchase. Each table includes the carrier source and
+    snapshot date of 27 December 2026. Recheck current rules with the carrier.
+    Independent reference for packing checks. The size tables are free for any
+    use.
+  tags:
+    - uk
+    - shipping
+    - postal-services
+    - royal-mail
+    - packaging
+    - parcel-sizes
+    - ecommerce
+  excludes:
+    - Postage rates, label creation or postage purchase
+    - Eligibility, minimum sizes or contents restrictions
+    - Tubes, rolls and international services
+  input:
+    schema_ref: ../schemas/uk-mail-sizes.input.schema.json
+    media_types:
+      - application/json
+    notes: Use the service key in the path. For example GET
+      /sizes/tracked48online.json. No body or query parameters.
+  output:
+    schema_ref: ../schemas/uk-mail-sizes.output.schema.json
+    media_types:
+      - application/json
+    notes: One JSON document with service, name, as_of, source, scope and formats.
+      Compare sealed outside dimensions longest first with each format mm array
+      and weight with g.
+  errors:
+    - code: not_found
+      meaning: Unknown service. Use first, second, tracked24online, tracked24branch,
+        tracked48online or tracked48branch.
+      retriable: false
+  interfaces:
+    - type: native_api
+      endpoint: https://tuckbench.agenturl.dev/sizes
+      openapi_url: https://tuckbench.agenturl.dev/openapi.json
+      docs_url: https://tuckbench.agenturl.dev/guide.txt
+      notes: GET {endpoint}/{service}.json, for example
+        https://tuckbench.agenturl.dev/sizes/second.json. Public static JSON. No
+        account or authentication.
+  pricing:
+    free: true
+    mode: free
+  operations:
+    idempotency: supported
+  data_policy:
+    input_retention:
+      policy: undisclosed
+    training_use: undisclosed
+    subprocessors:
+      - AgentURL (static hosting)
+    notes: Only send the service key. Keep all personal, shipment and customer
+      information local. Hosting provider request log retention and training
+      policy are unspecified.
+  provenance:
+    integration_status: first_party
+    notes: TuckBench operates the lookup independently using facts from the linked
+      Royal Mail domestic service pages. No carrier affiliation.
