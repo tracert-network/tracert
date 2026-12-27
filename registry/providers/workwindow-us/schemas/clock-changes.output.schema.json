@@ -1,0 +1,103 @@
+{
+  "type": "object",
+  "properties": {
+    "year": {
+      "type": "integer",
+      "enum": [
+        2026,
+        2027,
+        2028,
+        2029,
+        2030
+      ]
+    },
+    "tzdb": {
+      "type": "string"
+    },
+    "zones": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "januaryOffsetMinutes": {
+            "type": "integer",
+            "minimum": -720,
+            "maximum": 840
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "atUTC": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "kind": {
+                  "enum": [
+                    "skipped",
+                    "repeated"
+                  ],
+                  "type": "string"
+                },
+                "offsetBeforeMinutes": {
+                  "type": "integer",
+                  "minimum": -720,
+                  "maximum": 840
+                },
+                "offsetAfterMinutes": {
+                  "type": "integer",
+                  "minimum": -720,
+                  "maximum": 840
+                },
+                "lastSecondBefore": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "firstSecondAfter": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "atUTC",
+                "kind",
+                "offsetBeforeMinutes",
+                "offsetAfterMinutes",
+                "lastSecondBefore",
+                "firstSecondAfter"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "januaryOffsetMinutes",
+          "changes"
+        ]
+      },
+      "minProperties": 34
+    },
+    "notes": {
+      "type": "string"
+    },
+    "guide": {
+      "type": "string",
+      "format": "uri"
+    },
+    "planner": {
+      "type": "string",
+      "format": "uri"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "year",
+    "tzdb",
+    "zones",
+    "notes",
+    "guide",
+    "planner"
+  ]
+}
