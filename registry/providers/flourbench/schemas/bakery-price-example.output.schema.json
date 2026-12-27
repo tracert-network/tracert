@@ -1,0 +1,110 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "ingredients": {
+          "type": "number"
+        },
+        "packaging": {
+          "type": "number"
+        },
+        "other": {
+          "type": "number"
+        },
+        "hourly_wage": {
+          "type": "number"
+        },
+        "minutes": {
+          "type": "number"
+        },
+        "sellable_units": {
+          "type": "number"
+        },
+        "fee_percent": {
+          "type": "number"
+        },
+        "target_margin_percent": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "ingredients",
+        "packaging",
+        "other",
+        "hourly_wage",
+        "minutes",
+        "sellable_units",
+        "fee_percent",
+        "target_margin_percent"
+      ]
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "cost_before_fees": {
+          "type": "number"
+        },
+        "price_per_unit": {
+          "type": "number"
+        },
+        "gross_sales": {
+          "type": "number"
+        },
+        "fee_rounded": {
+          "type": "number"
+        },
+        "surplus_rounded": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "cost_before_fees",
+        "price_per_unit",
+        "gross_sales",
+        "fee_rounded",
+        "surplus_rounded"
+      ]
+    },
+    "limits": {
+      "type": "string"
+    },
+    "product": {
+      "type": "string"
+    },
+    "home": {
+      "type": "string"
+    },
+    "download_and_license": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "currency",
+    "inputs",
+    "rules",
+    "result",
+    "limits",
+    "product",
+    "home",
+    "download_and_license",
+    "scope"
+  ]
+}
