@@ -1,0 +1,75 @@
+schema: https://tracert.site/schemas/manifest/v0.1
+provider:
+  id: workwindow-us
+  name: WorkWindow
+  url: https://workwindow-us.agenturl.dev
+service:
+  id: workwindow-clock
+  name: WorkWindow US clock changes
+  url: https://workwindow-us.agenturl.dev/clock/guide.txt
+capability:
+  id: workwindow-us.clock-changes
+  version: 1.0.0
+  status: active
+  promise: Look up US time zone offsets and the exact clock changes that skip or
+    repeat a local hour for a year from 2026 through 2030.
+  description: Return 34 IANA zones in one read. Each zone has its January offset
+    in minutes east of UTC, transition instants in UTC and local timestamps
+    immediately before and after each change. Use these to test shift durations,
+    calendar exports or appointment times around daylight saving transitions.
+    Includes zones without DST. Static projection based on tzdb 2026c. Check
+    current rules before scheduling. This lookup is free and independent of the
+    optional WorkWindow forecast planner license.
+  tags:
+    - scheduling
+    - time-zones
+    - calendar
+    - daylight-saving
+    - united-states
+    - utc
+    - shifts
+  excludes:
+    - Mapping an address to a time zone
+    - Live weather forecasts
+    - Creating or changing calendar events
+  input:
+    schema_ref: ../schemas/clock-changes.input.schema.json
+    media_types:
+      - application/json
+    notes: Use year in the URL path, e.g. GET /clock/2027.json. No body or query
+      parameters.
+  output:
+    schema_ref: ../schemas/clock-changes.output.schema.json
+    media_types:
+      - application/json
+    notes: One JSON document keyed by IANA name under zones. Changes are in
+      chronological order.
+  errors:
+    - code: not_found
+      meaning: No table for that year. Use an integer from 2026 through 2030.
+      retriable: false
+  interfaces:
+    - type: native_api
+      endpoint: https://workwindow-us.agenturl.dev/clock
+      openapi_url: https://workwindow-us.agenturl.dev/openapi.json
+      docs_url: https://workwindow-us.agenturl.dev/clock/guide.txt
+      notes: GET {endpoint}/{year}.json, for example
+        https://workwindow-us.agenturl.dev/clock/2027.json. Public static JSON.
+        No account or authentication.
+  pricing:
+    free: true
+    mode: free
+  operations:
+    idempotency: supported
+  data_policy:
+    input_retention:
+      policy: undisclosed
+    training_use: undisclosed
+    subprocessors:
+      - AgentURL (static hosting)
+    notes: Only the requested year is needed. No personal data, location, calendar
+      content or credentials should be sent. Hosting provider request log
+      retention and training policy are unspecified.
+  provenance:
+    integration_status: first_party
+    notes: WorkWindow publishes this independent table derived from IANA tzdb 2026c.

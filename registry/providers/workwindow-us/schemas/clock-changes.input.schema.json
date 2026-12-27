@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "year": {
+      "type": "integer",
+      "enum": [
+        2026,
+        2027,
+        2028,
+        2029,
+        2030
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "year"
+  ]
+}
