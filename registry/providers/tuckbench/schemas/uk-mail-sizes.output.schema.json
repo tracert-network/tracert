@@ -1,0 +1,80 @@
+{
+  "type": "object",
+  "properties": {
+    "service": {
+      "type": "string",
+      "enum": [
+        "first",
+        "second",
+        "tracked24online",
+        "tracked24branch",
+        "tracked48online",
+        "tracked48branch"
+      ],
+      "description": "Choose a UK service and purchase channel. For tracked services use online when purchasing online and branch when buying at a Post Office, regardless of drop-off location."
+    },
+    "name": {
+      "type": "string"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "formats": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "Letter",
+              "Large Letter",
+              "Small Parcel",
+              "Medium Parcel"
+            ]
+          },
+          "mm": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Three inclusive maxima in millimetres, longest edge first."
+          },
+          "g": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Inclusive packed weight limit in grams."
+          }
+        },
+        "required": [
+          "format",
+          "mm",
+          "g"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "service",
+    "name",
+    "as_of",
+    "source",
+    "scope",
+    "formats"
+  ],
+  "additionalProperties": false
+}

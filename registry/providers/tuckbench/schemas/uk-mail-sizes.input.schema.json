@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "service": {
+      "type": "string",
+      "enum": [
+        "first",
+        "second",
+        "tracked24online",
+        "tracked24branch",
+        "tracked48online",
+        "tracked48branch"
+      ],
+      "description": "Choose a UK service and purchase channel. For tracked services use online when purchasing online and branch when buying at a Post Office, regardless of drop-off location."
+    }
+  },
+  "required": [
+    "service"
+  ],
+  "additionalProperties": false
+}
