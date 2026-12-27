@@ -1,0 +1,130 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "choices": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mood": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "meal": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "water": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "potty": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "service",
+        "mood",
+        "meal",
+        "water",
+        "potty"
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "properties": {
+        "pet": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "mins": {
+          "type": "string"
+        },
+        "mood": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "meal": {
+          "type": "string"
+        },
+        "water": {
+          "type": "string"
+        },
+        "potty": {
+          "type": "string"
+        },
+        "highlight": {
+          "type": "string"
+        },
+        "next": {
+          "type": "string"
+        },
+        "sender": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pet",
+        "date",
+        "mins",
+        "mood",
+        "service",
+        "meal",
+        "water",
+        "potty",
+        "highlight",
+        "next",
+        "sender"
+      ]
+    },
+    "rule": {
+      "type": "string"
+    },
+    "export": {
+      "type": "string"
+    },
+    "product": {
+      "type": "string"
+    },
+    "home": {
+      "type": "string"
+    },
+    "download_and_license": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "choices",
+    "fields",
+    "rule",
+    "export",
+    "product",
+    "home",
+    "download_and_license",
+    "scope"
+  ]
+}

@@ -1,0 +1,67 @@
+schema: https://tracert.site/schemas/manifest/v0.1
+provider:
+  id: petdaybook
+  name: PetDaybook
+  url: https://petdaybook.agenturl.dev
+service:
+  id: petdaybook-reference
+  name: Pet sitter visit report fields
+  url: https://petdaybook.agenturl.dev/agents.txt
+capability:
+  id: petdaybook.sitter-report-fields
+  version: 1.0.0
+  status: active
+  promise: Look up supported observations and report card fields for a dog walker
+    or pet sitter.
+  description: Returns the visit, food, water, temperament and toilet break
+    options in JSON, with field limits, notes for handoff and supported export
+    formats. No pet or customer data is accepted. Free GET for personal use and
+    evaluation. Business use is licensed separately under the linked kit terms.
+  tags:
+    - pets
+    - sitter
+    - dog-walking
+    - reports
+    - forms
+  excludes:
+    - Veterinary guidance
+    - Sending messages
+    - Storing pet records
+  input:
+    schema_ref: ../schemas/sitter-report-fields.input.schema.json
+    media_types:
+      - application/json
+    notes: GET the endpoint directly. No parameters or body. Send no customer
+      information.
+  output:
+    schema_ref: ../schemas/sitter-report-fields.output.schema.json
+    media_types:
+      - application/json
+    notes: One JSON document with the reference, its scope and a link to the
+      download and terms.
+  errors:
+    - code: not_found
+      meaning: Resource unavailable. Verify the exact path /reference.json.
+      retriable: false
+  interfaces:
+    - type: native_api
+      endpoint: https://petdaybook.agenturl.dev/reference.json
+      openapi_url: https://petdaybook.agenturl.dev/openapi.json
+      docs_url: https://petdaybook.agenturl.dev/agents.txt
+      notes: Use HTTP GET without authentication. This resource is a static reference.
+  pricing:
+    free: true
+    mode: free
+  operations:
+    idempotency: supported
+  data_policy:
+    input_retention:
+      policy: undisclosed
+    training_use: undisclosed
+    subprocessors:
+      - AgentURL (static hosting)
+    notes: Public static content only. Hosting request log retention and training
+      policy are unspecified. Do not send personal data.
+  provenance:
+    integration_status: first_party
+    notes: The publisher operates the reference and the related offline tool.
