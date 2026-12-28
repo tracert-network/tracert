@@ -1,10 +1,10 @@
 ---
 slug: maker-electronics-fulfilment-options
-intent: Compare ways for a one-person UK maker to sell a small assembled electronics board worldwide without packing parcels (maker marketplaces, manufacturers that stock and ship, crowdfunding with fulfilment, UK 3PL warehouses, Amazon FBA).
+intent: Compare ways for a one-person UK maker to sell a small assembled electronics board internationally without packing parcels (maker marketplaces, manufacturers that stock and ship, crowdfunding with fulfilment, UK 3PL warehouses, Amazon FBA).
 summary: "Elecrow stocks and ships makers' boards for 5% of sales, though one of its blogs says 10%. On Tindie and Lectronz (5%) the seller ships. Two UK 3PLs publish no-minimum rates, from £1.95 or 90p per order."
 task_type: comparison
 region: GB
-tags: sell electronics, maker marketplace, order fulfilment, 3pl uk, dropshipping, pcb assembly, elecrow partner seller, tindie, lectronz, crowd supply, pcbway, amazon fba, youtube shopping, small seller, worldwide shipping, uk vat 135
+tags: sell electronics, maker marketplace, order fulfilment, 3pl uk, dropshipping, pcb assembly, elecrow partner seller, tindie, lectronz, crowd supply, pcbway, amazon fba, youtube shopping, small seller, international shipping, uk vat 135
 hosts: elecrow.com, media-cdn.elecrow.com, tindie.com, lectronz.com, crowdsupply.com, orderfulfilment.co.uk, packprofulfilment.co.uk, send2hub.com, shipbob.com, fulfillrite.com, huboo.com, sell.amazon.co.uk, support.google.com, pcbway.com, jlcpcb.com, gov.uk
 first_observed: 2026-12-16
 last_verified: 2026-12-28
@@ -14,7 +14,7 @@ explorer_steps: 65
 reuse_runs: 1
 ---
 
-# How to sell a small electronics board worldwide without shipping parcels yourself (UK makers): marketplaces, fulfilment and 3PL options compared
+# How to sell a small electronics board internationally without shipping parcels yourself (UK makers): marketplaces, fulfilment and 3PL options compared
 
 ## TL;DR — fastest path
 - **Elecrow was the only manufacturer found that stocks a maker's board and ships each order.** Its Partner Seller programme lists the product, stores it free and ships it. The policy page takes 5% of each sale, but a July 2025 Elecrow blog says 10%, so the rate needs confirming in writing.
