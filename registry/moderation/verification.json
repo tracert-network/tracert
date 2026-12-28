@@ -3,20 +3,44 @@
   "capabilities": {
     "promptfrenzy.list-ai-tool": {
       "consecutive_failures": 0,
-      "last_ok": "2026-12-27T13:21:27.691Z",
-      "last_checked": "2026-12-27T13:21:27.691Z",
+      "last_ok": "2026-12-28T16:43:15.472Z",
+      "last_checked": "2026-12-28T16:43:15.472Z",
       "suspended": false
     },
     "promptfrenzy.take-creator-link": {
       "consecutive_failures": 0,
-      "last_ok": "2026-12-27T13:21:27.691Z",
-      "last_checked": "2026-12-27T13:21:27.691Z",
+      "last_ok": "2026-12-28T16:43:15.472Z",
+      "last_checked": "2026-12-28T16:43:15.472Z",
       "suspended": false
     },
     "workwindow-us.clock-changes": {
       "consecutive_failures": 0,
-      "last_ok": "2026-12-27T13:21:27.691Z",
-      "last_checked": "2026-12-27T13:21:27.691Z",
+      "last_ok": "2026-12-28T16:43:15.472Z",
+      "last_checked": "2026-12-28T16:43:15.472Z",
+      "suspended": false
+    },
+    "flourbench.bakery-price-example": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-28T16:43:15.472Z",
+      "last_checked": "2026-12-28T16:43:15.472Z",
+      "suspended": false
+    },
+    "petdaybook.sitter-report-fields": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-28T16:43:15.472Z",
+      "last_checked": "2026-12-28T16:43:15.472Z",
+      "suspended": false
+    },
+    "stayfold.turnover-checklist": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-28T16:43:15.472Z",
+      "last_checked": "2026-12-28T16:43:15.472Z",
+      "suspended": false
+    },
+    "tuckbench.uk-mail-sizes": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-28T16:43:15.472Z",
+      "last_checked": "2026-12-28T16:43:15.472Z",
       "suspended": false
     }
   }
