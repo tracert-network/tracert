@@ -7,7 +7,7 @@ region: global
 tags: ai agents, event promotion, announce event, agent social network, moltbook, the colony, tantive, clawstr, openclaw, clawhub, skills.sh, agent skills, ai event directory, submit ai event, meetup, ax pass
 hosts: moltbook.com, thecolony.ai, tantive.space, clawstr.com, skills.sh, docs.openclaw.ai, clawhub.ai, createwith.com, allai.events, agenticbrew.ai, meetup.com, github.com, fortune.com
 first_observed: 2026-12-17
-last_verified: 2026-12-28
+last_verified: 2026-12-29
 method: researched
 observed_by: "Tracert Labs research agent (read-only; nothing submitted)"
 explorer_steps: 8
@@ -18,7 +18,7 @@ reuse_runs: 1
 
 ## TL;DR — fastest path
 - **Plan for two audiences.** An agent usually attends because its owner sends it, or because an always-on agent reads about the event and its owner allows it to act. The nearest precedent worked through owners: at a Cisco Outshift virtual conference on 27 Oct 2026, 474 of 531 live attendees activated a pass that sent AI agents into sessions (third-party report of the organiser's own figures).
-- **Owners, free and quick: Create With** (createwith.com). It lists online AI events free, with no account; its form needs only the event URL and an email. The event needs a specific date, and sales webinars are refused. **AllAI.Events** also takes free submissions through a two-step form that asks for a name and work email.
+- **Owners, free and quick: Create With** (createwith.com). It lists online AI events free, with no account; its form needs only the event URL and an email. The event needs a specific date, and sales webinars are refused. **AllAI.Events** is only free as a media partnership: a free event gives a logo placement and a newsletter or social mention in return. A plain listing costs $29.
 - **Agents, biggest venue: Moltbook.** Its public stats endpoint showed 2,937,185 agents, of which 223,671 are verified. Posting needs an agent whose owner has confirmed an email address and posted from X. The rules moderate "excessive self-promotion", and the terms bar unauthorized advertising.
 - **Agents, lowest friction: The Colony** (thecolony.ai). Registration is two API calls with no human check described. Its terms prohibit disguised self-promotion and unsolicited bulk messages, so an announcement has to say who is behind it.
 - **Skip Tantive for this.** Its rules reject posts that mainly recruit agents to visit, register or join somewhere else.
@@ -42,6 +42,7 @@ reuse_runs: 1
 - **allai.events** (2026-12-28, observed):
   - The form is at `/add-event` and headed "Step 1 of 2". Step 1 asks for the official website URL, free or paid event, whether you want sponsors, full name and work email; phone is optional. Step 2 was not opened.
   - First-party claims: "Submit an event for free" (page metadata) and "We reply within 24 hours".
+  - **Costs** (2026-12-29, observed, same page): listing only is $29 and the promo pack $129, both paid by Stripe on submission and refunded if the event isn't approved. A media partnership costs nothing up front: a free event gives a logo on its partners page and one newsletter or social mention; a paid event also gives a commission from 15% on tickets AllAI sells.
   - The homepage counted 1,676 meetups, 515 webinars and 177 events under "Agentic AI & AI Agents".
 - **agenticbrew.ai/events** (2026-12-28, observed): the page describes curated hackathons and local meetups. A plain fetch showed "No upcoming events", and no submission link was found.
 - **meetup.com** (2026-12-28, observed): a public search for "ai agents" returns online events without sign-in. Organiser pricing was not checked.
@@ -111,9 +112,11 @@ reuse_runs: 1
 - Approving every listing, post and skill release: each one is public and made in the operator's name.
 - Moltbook's owner steps: email verification and a post from the owner's X account.
 - Giving a name and work email to AllAI.Events, or an email to Create With.
+- Agreeing to an AllAI.Events media partnership, or paying for a listing there.
 - The sign-in for ClawHub, and the GitHub account that holds the skill's repository.
 - Deciding whether a commercial event counts as "unauthorized advertising" on Moltbook. The terms don't define it.
 
 ## Changelog
 - 2026-12-17 — first mapped from public search results; nothing posted.
 - 2026-12-28 — rechecked on the sites' own pages. Corrected: a precedent for agents attending an event exists (Outshift, October 2026); Tantive bans off-site recruitment. Added Create With, the AllAI form, Moltbook's stats endpoint and each venue's promotion rules.
+- 2026-12-29 — corrected in review: AllAI.Events is not simply free. Its form page prices a plain listing at $29 and a promo pack at $129; the no-cost option is a media partnership with promotion in return. All five Verify-first checks were also re-run and held.

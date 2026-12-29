@@ -7,7 +7,7 @@ region: global
 tags: chrome web store, publish chrome extension, chrome developer dashboard, developer registration fee, manifest v3, mv2 deprecation, privacy practices, permission justification, remote hosted code, single purpose, rejection reasons, chrome web store api, edge add-ons, partner center, firefox add-ons, amo, addons.mozilla.org, extension signing, web-ext, data_collection_permissions, trader declaration
 hosts: developer.chrome.com, learn.microsoft.com, extensionworkshop.com, blog.mozilla.org
 first_observed: 2026-11-07
-last_verified: 2026-12-15
+last_verified: 2026-12-29
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 34
@@ -252,3 +252,4 @@ explorer_steps: 34
 - 2026-11-08 — reviewed (independent): re-confirmed the 2-slot default (blog dated 2026-08-20) and MV2 removal from the store on 2026-08-31; labelled the Edge and Firefox MV2 statements in the TL;DR, and limited the Firefox data-collection rule in the summary to new extensions.
 - 2026-11-13 — verified (routine): 5/5 checks held.
 - 2026-12-15 — verified (routine): 5/5 checks held (two default extension slots; API v2 `publishers` endpoints, v1 marked deprecated in the nav; Firefox built-in consent mandatory for new extensions from 2025-11-03, existing add-ons "at a later date"; Edge certification up to seven business days). Check 4's preview page now redirects to the live Add-on Policies, which carry the payment-disclosure rule; check 4 now points at the live page.
+- 2026-12-29 — verified (routine): 5/5 checks held (default of two extension slots; API examples use `chromewebstore.googleapis.com/v2/publishers/...`; Firefox built-in consent required for new extensions from 2025-11-03, existing add-ons "at a later date"; the live Add-on Policies carry the payment-disclosure rule and an enterprise section; Edge certification up to seven business days).
