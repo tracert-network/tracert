@@ -7,7 +7,7 @@ region: global
 tags: duplicate listings, already listed, product, directories, directory submission, existing listing, where am I listed, aliases, search, launch, rebrand, duplicate detection, SaaS
 hosts: neuronfeed.com, skills.sh, registry.modelcontextprotocol.io, console.dev
 first_observed: 2026-12-17
-last_verified: 2026-12-17
+last_verified: 2026-12-29
 method: researched
 observed_by: Tracert Labs (read-only checks on external sites, using our own public skill and server as examples)
 ---
@@ -89,3 +89,4 @@ The owner checks pending reviews privately and resolves ownership conflicts. Cha
 ## Changelog
 
 - 2026-12-17: checked a renamed company, two existing listings and an empty search. No installs, claims or submissions.
+- 2026-12-29 — verified (routine): 3/3 checks held (skills.sh search returns tracert-network/tracert with launch-and-list; the registry shows site.tracert/tracert 0.2.0 active and latest; NeuronFeed's export lists "Manufact (formerly mcp-use)"). console.dev was not re-checked.

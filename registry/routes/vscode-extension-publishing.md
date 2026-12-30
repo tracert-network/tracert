@@ -7,7 +7,7 @@ region: global
 tags: vs code extension, publish extension, vsce, ovsx, open vsx, visual studio marketplace, cursor extensions, windsurf extensions, vscodium, gitpod, personal access token, trusted publishing, oidc, verified publisher, namespace claim, pre-release, vsix
 hosts: code.visualstudio.com, devblogs.microsoft.com, developer.microsoft.com, aka.ms, cdn.vsassets.io, github.com, cursor.com, docs.windsurf.com, docs.devin.ai, ona.com, blogs.eclipse.org
 first_observed: 2026-11-07
-last_verified: 2026-12-15
+last_verified: 2026-12-29
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 35
@@ -26,9 +26,9 @@ explorer_steps: 35
 ## Verify first
 1. **Global PAT retirement date** — fetch devblogs.microsoft.com/devops/retirement-of-global-personal-access-tokens-in-azure-devops/ — expect the decommission date to be 27 Jan 2027 and global PAT creation not blocked — if not, re-explore *code.visualstudio.com* (auth options).
 2. **Marketplace Trusted Publishing still GitHub-only** — fetch code.visualstudio.com/api/working-with-extensions/publishing-extension — expect a "Trusted Publishing" section with `vsce publish --oidc`, `id-token: write`, a 15-minute credential and the 48-hour private-repo rule — if not, re-explore *code.visualstudio.com*.
-3. **Cursor still on Open VSX** — fetch cursor.com/docs/configuration/extensions (on 2026-12-15 it redirected with a 308 to a docs.grok.com page about "Grok Build", so search cursor.com/docs for the current extensions page) — expect "Cursor uses the Open VSX extension registry for third-party extensions" — if not, re-explore *cursor.com* and the fork matrix.
-4. **Open VSX publish steps unchanged** — fetch github.com/eclipse/openvsx/wiki/Publishing-Extensions — expect: Eclipse account, Publisher Agreement, access token, `ovsx create-namespace`, and a scanning section — if not, re-explore *Open VSX*.
-5. **Marketplace ToU scope** — aka.ms/vsmarketplace-ToU redirects to a PDF that WebFetch returns as binary, so read the saved file with a PDF reader — expect "Last Updated September 2025" and clause 2b's "In-Scope Products and Services" list — if not, re-read the ToU.
+3. **Cursor's docs still lead to an Open VSX statement** — fetch cursor.com/docs/configuration/extensions — expect a redirect to a docs.grok.com page saying "Grok Build uses the Open VSX extension registry for third-party extensions" (observed 2026-12-29; until 2026-11 the page was Cursor's own and named Cursor) — if it names another registry, or Cursor again, re-explore *cursor.com* and the fork matrix.
+4. **Open VSX publish steps unchanged** — fetch github.com/eclipse-openvsx/openvsx/wiki/Publishing-Extensions (the old github.com/eclipse/openvsx address redirects there, 2026-12-29) — expect: Eclipse account, Publisher Agreement, access token, `ovsx create-namespace`, and a scanning section — if not, re-explore *Open VSX*.
+5. **Marketplace ToU scope** — aka.ms/vsmarketplace-ToU redirects to a PDF that WebFetch returns as binary, so read the saved file with a PDF reader — expect "Last Updated December 2026", clause 2b's "In-Scope Products and Services" limit and section 3's "Security Research Exception" — if not, re-read the ToU.
 
 ## Domains
 
@@ -112,12 +112,13 @@ explorer_steps: 35
   - The post gives no time to availability.
 
 ### aka.ms/vsmarketplace-ToU then cdn.vsassets.io — Marketplace Terms of Use (PDF)
-- **Access** (2026-11-07, observed): the aka.ms link 301-redirects to a PDF, version path M264_20251020.18. WebFetch returns compressed binary, so the PDF has to be read with a PDF reader. The document header says "Last Updated September 2025".
-- **Rules** (2026-11-07, observed):
+- **Access** (2026-11-07, observed): the aka.ms link 301-redirects to a PDF, version path M264_20251020.18. WebFetch returns compressed binary, so the PDF has to be read with a PDF reader. The document header says "Last Updated September 2025" (stale 2026-12-29: the link now resolves to version path M283_20261213.2, headed "Last Updated December 2026").
+- **Rules** (2026-11-07, observed; the first three points re-read and unchanged in the December 2026 version, 2026-12-29):
   - "In-Scope Products and Services" means Visual Studio, Visual Studio Code, GitHub Codespaces, Azure DevOps, Azure DevOps Server and successors.
   - Clause 2b: "Marketplace Offerings are intended for use only with In-Scope Products and Services and you may not install, reverse-engineer, import or use Marketplace Offerings in products and services except for the In-Scope Products and Services."
   - Clause 3 separately bars using Microsoft- or GitHub-published offerings outside in-scope products.
   - Practical effect for publishers: forks cannot legitimately serve your extension from the Microsoft Marketplace, so publish it to Open VSX yourself.
+  - Section 3 has a "Security Research Exception" (2026-12-29, observed; not in this route's notes on the September 2025 version, which was not re-read to compare). It allows automated collection of listed extension data and packages only to find vulnerabilities and malicious code, after advance notice to Microsoft. It bars using that data to run a catalog, mirror or feed, and names Cursor and other VS Code forks. Curated catalogs for VS Code must use Private Marketplace.
 
 ### github.com/eclipse/openvsx (wiki + cli README) — authoritative Open VSX publishing guide
 - **Access** (2026-11-07, observed): public wiki pages.
@@ -163,7 +164,7 @@ explorer_steps: 35
 - **Related** (third-party, search snippets, Oct 2026): security researchers reported a fail-open bug in Open VSX's new scanner. The same reports describe new extensions being held inactive until all scanners approve them. Expect a short, undocumented delay before a new version is visible.
 
 ### cursor.com — Cursor reads Open VSX through its own proxy
-- **Access** (2026-11-07, observed): public docs page. (stale 2026-12-15: cursor.com/docs/configuration/extensions now returns a 308 redirect to docs.grok.com/build/agents-window/help/customization/extensions, a page titled "Extensions | SpaceXSI Docs" that says "Grok Build uses the Open VSX extension registry for third-party extensions" with its own marketplace proxy. cursor.com's homepage still carried the Cursor title. Why the docs URL redirects was not researched; Cursor's own current statement is unverified as of 2026-12-15.)
+- **Access** (2026-11-07, observed): public docs page. (stale 2026-12-15: cursor.com/docs/configuration/extensions now returns a 308 redirect to docs.grok.com/build/agents-window/help/customization/extensions, a page titled "Extensions | SpaceXSI Docs" that says "Grok Build uses the Open VSX extension registry for third-party extensions" with its own marketplace proxy. cursor.com's homepage still carried the Cursor title. Why the docs URL redirects was not researched; Cursor's own current statement is unverified as of 2026-12-15.) On 2026-12-29 cursor.com/docs and cursor.com/llms.txt also redirected to docs.grok.com, so no Cursor-branded docs page was found; the Grok Build statement was unchanged.
 - **Rules** (2026-11-07, observed; not re-checked 2026-12-15):
   - "Cursor uses the Open VSX extension registry for third-party extensions", served through Cursor's proxy.
   - Cursor runs malware and supply-chain analysis "Before an extension is shown in search or served as a download". Extensions that fail are blocked.
@@ -248,3 +249,4 @@ explorer_steps: 35
 - 2026-11-07 — reviewed (independent): no changes (spot-checked global PAT decommission date 27 Jan 2027 on devblogs and Marketplace Trusted Publishing via `vsce publish --oidc` plus the 1 Dec 2026 date on code.visualstudio.com).
 - 2026-11-20 — verified (routine): 5/5 checks held.
 - 2026-12-15 — verified (routine): 4/5 checks held; check 3 failed. Held: global PATs fully decommissioned 2027-01-27; Trusted Publishing with `vsce publish --oidc`, `id-token: write`, 15-minute credential and the 48-hour private-repo rule; Open VSX wiki still lists Eclipse account, Publisher Agreement, `ovsx create-namespace` and an Extension Scanning page; Marketplace ToU PDF "Last Updated September 2025" with the In-Scope Products and Services clause. Failed: cursor.com/docs/configuration/extensions now redirects to a docs.grok.com "Grok Build" extensions page, so Cursor's Open VSX statement could not be re-confirmed; the cursor.com section is marked stale and check 3 notes the redirect.
+- 2026-12-29 — verified (routine): 3/5 checks held as written; checks 3 and 5 re-explored and updated. Held: global PATs fully decommissioned 2027-01-27; Trusted Publishing with `vsce publish --oidc`, 15-minute credential and the 48-hour private-repo rule; Open VSX publishing steps and scanning section (the wiki moved to github.com/eclipse-openvsx/openvsx). Changed: the Marketplace ToU is now "Last Updated December 2026"; the in-scope-products limit is unchanged and a Security Research Exception that bars mirrors and feeds is recorded. Cursor's docs still redirect to docs.grok.com, whose Grok Build page names Open VSX; Cursor's own statement stays unverified, and check 3 now describes the redirect.

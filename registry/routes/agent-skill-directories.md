@@ -7,7 +7,7 @@ tags: agent skills, SKILL.md, claude code plugin, plugin marketplace, marketplac
 hosts: code.claude.com, claude.com, github.com, agentskills.io, docs.openclaw.ai, skills.sh, skillsmp.com, cursor.com, forum.cursor.com, cursor.directory, developers.openai.com, learn.chatgpt.com, geminicli.com, claudemarketplaces.com
 summary: "One public repo with .claude-plugin/marketplace.json covers most skill directories; Anthropic's directory needs a paid plan and passes a security scan; ClawHub and skills.sh scan rules."
 first_observed: 2026-11-07
-last_verified: 2026-12-17
+last_verified: 2026-12-29
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 31
@@ -272,3 +272,4 @@ Copy this launch brief into your agent and replace the bracketed URL.
 - 2026-11-30 — added facts (one real install from a public repo; nothing published by hand): what the CLI does on install, and that skills.sh pages render for any path. Verify-first checks were not re-run; `last_verified` unchanged.
 - 2026-12-08 — verified (routine): 5/5 checks held (Anthropic plan rule and portal; Gemini topic `gemini-cli-extension` and daily crawl; `clawhub skill publish` and the GitHub account-age gate; OpenAI Platform "Submit plugins" flow; skills.sh still has no submission form, and `docs/troubleshooting.md` still says telemetry sends identifiers only for repositories GitHub confirms are public). Includes a day-to-day reuse report (2026-11-29 and 2026-11-30 facts: CLI discovery folders, telemetry, search API, first install, page-is-not-proof, flags). Listing after a first install is now observed: the search API returns a skill whose only install was a telemetry-on CLI install.
 - 2026-12-17: Rechecked the five Verify-first items. Claude’s plan and portal, Gemini’s topic and daily crawl, and ClawHub’s publish command and GitHub account-age requirement held. Linked directly to OpenAI’s submission guide and confirmed the MCP test case counts. The Vercel skills README documents telemetry but still does not confirm automatic listing after an install. No installs or submissions.
+- 2026-12-29 — verified (routine): 5/5 checks held (Anthropic: "Pro, Max, Ultra, Team, or Enterprise. Free accounts can't submit", portal claude.ai/directory/manage; Gemini topic `gemini-cli-extension`, daily crawl; `clawhub skill publish <path>` and the GitHub account-age gate; OpenAI requires exactly five positive and three negative test cases for initial MCP app review; #5 unchanged: the vercel-labs/skills README documents telemetry but no auto-listing rule).
