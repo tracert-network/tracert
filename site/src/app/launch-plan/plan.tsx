@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { Icon, planKey } from "@/components/launch-planner";
 import {
   accessNote,
+  planDownload,
+  hasBrief,
   directoryGuide,
   guides,
   isEntry,
@@ -213,7 +215,7 @@ function EmailPlan({
   );
 }
 
-function track(event: "launch_plan_built" | "launch_plan_dialog_opened", entry: Entry) {
+function track(event: "launch_plan_download_clicked" | "launch_plan_built" | "launch_plan_dialog_opened", entry: Entry) {
   const body = JSON.stringify({ event, entry });
   void fetch("/api/pv", { method: "POST", body, keepalive: true }).catch(() => {});
 }
@@ -322,7 +324,7 @@ export function Plan({ emailEnabled, preview }: { emailEnabled: boolean; preview
         setProduct({ url, guide: saved.guide, entry });
         if (!id && saved.fresh === true) {
           sessionStorage.setItem(planKey, JSON.stringify({ url, guide: saved.guide, entry }));
-          track("launch_plan_built", entry);
+          if (!preview) track("launch_plan_built", entry);
         }
         if (id && saved.removal) setRemoval(saved.removal);
         if (id && saved.pending) setConsent({ id });
@@ -350,9 +352,7 @@ export function Plan({ emailEnabled, preview }: { emailEnabled: boolean; preview
     );
   const { url, guide } = product;
   const steps = recommendations(guide, url);
-  const download = [url, ...(guide === directoryGuide ? [accessNote] : []), ...steps.map((s) => [s.name, s.why, s.source, s.draft].filter(Boolean).join("\n"))].join(
-    "\n\n",
-  );
+  const download = planDownload(guide, url);
   const open = () => {
     modal.current?.showModal();
     if (!preview) track("launch_plan_dialog_opened", product.entry);
@@ -427,7 +427,7 @@ export function Plan({ emailEnabled, preview }: { emailEnabled: boolean; preview
             <div className="border">
               <Icon name="mail" size={32} />
               <h2>Keep your plan handy</h2>
-              <p>Save the shortlist, source links and drafts for later.</p>
+              <p>{hasBrief(guide) ? "Download your drafts and an agent prompt for AI directories, newsletters and startup listings." : "Save the shortlist, source links and drafts for later."}</p>
               {emailEnabled && (
                 <button className="btn white" onClick={open}>
                   Email me this plan <Icon name="arrow" />
@@ -435,6 +435,7 @@ export function Plan({ emailEnabled, preview }: { emailEnabled: boolean; preview
               )}
               <a
                 className="download"
+                onClick={() => { if (!preview) track("launch_plan_download_clicked", product.entry); }}
                 href={"data:text/plain;charset=utf-8," + encodeURIComponent(download)}
                 download="tracert-launch-plan.txt"
               >

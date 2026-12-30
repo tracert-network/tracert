@@ -6,6 +6,7 @@ import {
   duplicateGuide,
   isEntry,
   plannerBeacon,
+  planDownload,
 } from "../src/lib/launch-plan.ts";
 
 import test from "node:test";
@@ -40,7 +41,7 @@ test("only accept public product links without secrets or tracking", () => {
 });
 
 test("each guide offers three different sources and a draft for this product", () => {
-  assert.equal(Object.keys(guides).length, 5);
+  assert.equal(Object.keys(guides).length, 6);
   assert.equal(isGuide("__proto__"), false);
   const url = "https://github.com/acme/clock";
   for (const guide of Object.keys(guides)) {
@@ -105,7 +106,7 @@ test("only allowlisted browser stages and guide slugs reach planner analytics", 
     plannerBeacon(
       JSON.stringify({ event, entry, url: "https://private.example", email: "test@example.org", id: "private" }),
     );
-  for (const event of ["launch_plan_built", "launch_plan_dialog_opened"]) {
+  for (const event of ["launch_plan_built", "launch_plan_dialog_opened", "launch_plan_download_clicked"]) {
     assert.deepEqual(beacon(event), {
       name: event,
       params: { route_slug: duplicateGuide, path: "/routes/" + duplicateGuide },
@@ -241,4 +242,19 @@ test("route and snapshot preserve POST attribution, example bodies and source ha
   const bodies = [...row.body.matchAll(/```json\n([^]*?)\n```/g)].map(m => JSON.parse(m[1]));
   assert.equal(bodies[1].dry, true);
   for (const body of bodies) assert.equal(body.discovery_source, directoryRoute);
+});
+
+test("combined briefs include all three sources, the chosen drafts and private follow-up", () => {
+  const url = "https://example.com/demo";
+  const channels = ["free-ai-tool-directories", "tool-newsletters-free-submission", "startup-launch-directories"];
+  for (const guide of channels) {
+    const text = planDownload(guide, url);
+    for (const slug of channels) assert.ok(text.includes("/routes/" + slug + "/route.md"));
+    for (const step of recommendations(guide, url)) assert.ok(text.includes(step.source));
+    assert.ok(text.includes(url));
+    assert.match(text, /Tagline:.*[\s\S]*Subject:.*[\s\S]*Availability:/);
+    assert.match(text, /Provider receipt.*Verified live URL/);
+    assert.match(text, /Draft only/);
+  }
+  assert.doesNotMatch(planDownload("public-api-directories", url), /Launch brief/);
 });
