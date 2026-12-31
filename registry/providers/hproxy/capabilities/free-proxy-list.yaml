@@ -1,0 +1,52 @@
+schema: https://tracert.site/schemas/manifest/v0.1
+
+provider:
+  id: hproxy
+  name: HProxy
+  url: https://hproxy.com
+
+service:
+  id: hproxy-mcp
+  name: HProxy MCP
+  url: https://hproxy.com/proxies-for-ai-agents
+
+capability:
+  id: hproxy.free-proxy-list
+  version: 1.0.0
+  status: active
+  promise: Return live free public proxies, re-checked around the clock, filtered by country, protocol and anonymity.
+  description: >-
+    Reads HProxy's public pool of free HTTP, HTTPS, SOCKS4 and SOCKS5 proxies. Each proxy comes with its
+    protocols, anonymity grade, country, network, latency, 24-hour uptime and the time it was last verified.
+    No key and no account.
+  tags: [proxies, free-proxies, proxy-list, http-proxy, socks5, web-scraping, free]
+  excludes:
+    - Paid or private proxies (residential, ISP, datacenter, mobile)
+    - Checking a proxy you bring yourself
+    - Any promise that a public proxy stays up after it is listed
+  input:
+    schema_ref: ../schemas/free-proxy-list.input.schema.json
+    media_types: [application/json]
+    max_bytes: 1024
+  output:
+    schema_ref: ../schemas/free-proxy-list.output.schema.json
+    media_types: [application/json]
+  interfaces:
+    - type: mcp
+      server_url: https://mcp.hproxy.com/mcp
+      notes: Tool proxy_list over streamable HTTP. No key, no account.
+  pricing:
+    free: true
+    mode: free
+  operations:
+    idempotency: supported
+  data_policy:
+    input_retention:
+      policy: undisclosed
+      notes: The input is filter values only (country, protocol, anonymity, limit); no personal data is asked for.
+    training_use: none
+  evidence:
+    public_examples: https://thefreeproxylist.com/
+  provenance:
+    integration_status: first_party
+    adapter_operator: hproxy

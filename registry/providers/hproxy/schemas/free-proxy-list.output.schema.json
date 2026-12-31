@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hproxy.free-proxy-list output",
+  "type": "object",
+  "required": ["count", "total_available", "proxies"],
+  "properties": {
+    "count": { "type": "integer", "minimum": 0, "description": "Proxies in this answer." },
+    "total_available": { "type": "integer", "minimum": 0, "description": "Proxies in the pool that match the filters." },
+    "filters": {
+      "type": "object",
+      "properties": {
+        "country": { "type": ["string", "null"] },
+        "protocol": { "type": ["string", "null"] },
+        "anonymity": { "type": ["string", "null"] }
+      }
+    },
+    "proxies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ip", "port", "protocols", "anonymity", "country_code"],
+        "properties": {
+          "ip": { "type": "string" },
+          "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+          "protocols": { "type": "array", "items": { "type": "string", "enum": ["http", "https", "socks4", "socks5"] } },
+          "anonymity": { "type": "string", "enum": ["elite", "anonymous", "transparent"] },
+          "country_code": { "type": "string" },
+          "asn_org": { "type": ["string", "null"] },
+          "latency_ms": { "type": ["number", "null"] },
+          "uptime_24h": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+          "last_verified_at": { "type": ["string", "null"], "format": "date-time" }
+        }
+      }
+    }
+  }
+}
