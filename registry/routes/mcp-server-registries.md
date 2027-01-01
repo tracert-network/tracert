@@ -5,9 +5,9 @@ task_type: research
 region: global
 tags: mcp, model context protocol, mcp registry, server.json, mcp-publisher, smithery, glama, pulsemcp, mcp.so, mcpservers.org, mcp market, awesome-mcp-servers, awesome-remote-mcp-servers, cline marketplace, cursor directory, claude connectors directory, remote mcp, streamable http, list mcp server, submit mcp server
 hosts: registry.modelcontextprotocol.io, github.com, smithery.ai, glama.ai, www.pulsemcp.com, mcp.so, mcpservers.org, mcpmarket.com, claude.com, www.apideck.com
-summary: "Publish a remote MCP server to the official registry with domain auth and no repo; Smithery self-publish ended 31 Oct 2026 and PulseMCP is paused, so start upstream."
+summary: "Publish a remote MCP server to the official registry with domain auth and no repo; PulseMCP takes AI catalog URLs with no account; Smithery self-publish ended 31 Oct 2026."
 first_observed: 2026-11-07
-last_verified: 2026-12-17
+last_verified: 2027-01-01
 method: mixed
 observed_by: Tracert Labs agents (research run; then a real publish of site.tracert/tracert, first-party for tracert.site)
 explorer_steps: 31
@@ -27,9 +27,10 @@ Labels: **observed** means I saw it on the site's own page on 2026-11-07. **Firs
   4. `POST /v0.1/publish` with `server.json` as the body and `Authorization: Bearer <token>`.
 
   The response was 200 and the server appeared in `GET /v0.1/servers?search=` immediately (observed).
-- **Publish to the official MCP Registry first.** It's the upstream source other directories read from. PulseMCP's submit page tells you to publish there, and Glama's connector IDs use registry namespaces. It's free and has no human review step. A remote-only server needs only a `remotes` entry (`"type": "streamable-http"`, public `url`). No package is needed, and **no GitHub repo is needed** if you use a domain namespace (DNS or HTTP auth). (first-party claim + observed, 2026-11-07)
+- **Publish to the official MCP Registry first.** It's the upstream source other directories read from. (stale 2027-01-01: PulseMCP's submit page tells you to publish there.) Glama's connector IDs use registry namespaces. It's free and has no human review step. A remote-only server needs only a `remotes` entry (`"type": "streamable-http"`, public `url`). No package is needed, and **no GitHub repo is needed** if you use a domain namespace (DNS or HTTP auth). (first-party claim + observed, 2026-11-07)
 - **Choose the namespace first, because it decides what the human has to do.** For `io.github.<user>/<name>`, they need a GitHub account and a device-code login, but no repo. For `com.example/<name>`, they need control of example.com: either an apex DNS TXT record or a file at `https://example.com/.well-known/mcp-registry-auth`, plus an Ed25519 key. (first-party claim, 2026-11-07)
-- **Skip these for now.** PulseMCP has paused submissions, and it says it will import official registry entries automatically when submissions resume. Smithery shut down its proxy, CLI, accounts and API on 2026-10-31, and its directory is now curated by Arcade with no visible self-publish. On awesome-mcp-servers, remote-only servers are out of scope, so use awesome-remote-mcp-servers instead. (observed, 2026-11-07)
+- **PulseMCP is open again, with a new method.** Publish an AI catalog on your domain (usually `/.well-known/ai-catalog.json`) and submit its URL at https://www.pulsemcp.com/submit. No account is needed. The page no longer says that official registry entries are imported. (observed / first-party claim, 2027-01-01) (stale 2027-01-01: "PulseMCP has paused submissions", observed 2026-11-07)
+- **Skip this for now.** Smithery shut down its proxy, CLI, accounts and API on 2026-10-31, and its directory is now curated by Arcade with no visible self-publish. On awesome-mcp-servers, remote-only servers are out of scope, so use awesome-remote-mcp-servers instead. (observed, 2026-11-07)
 - **Free web forms that accept a server without a GitHub repo:** mcpservers.org takes a website or docs link, has a "remote" checkbox, needs a contact email, and reviews free entries "within 2 weeks". Glama ingests registry connectors, and the owner can claim the listing afterwards. **Forms that require a GitHub repo URL:** mcp.so, MCP Market, the Cline marketplace and awesome-mcp-servers. (observed, 2026-11-07)
 - **Anthropic's Connectors Directory needs a human on a paid Claude plan.** You submit at claude.ai/directory/manage. It's remote-only, and no-auth is allowed for public data. Every tool needs a `title` plus `readOnlyHint` or `destructiveHint`. You also need a privacy policy URL, a docs URL, an icon and reviewer test instructions. Submissions are auto-scanned and, by default, approved as a "Community" connector, which you then publish yourself. (first-party claim, 2026-12-29)
 - **Every step here that writes something needs a human or explicit approval:** sign-ins, DNS or key handling, opening a PR or issue from their GitHub, entering a contact email, and paying for paid tiers.
@@ -45,7 +46,7 @@ Copy this launch brief into your agent and replace the bracketed URL.
 ## Verify first
 
 1. **The official registry lists remote-only servers that have no repo.** GET `https://registry.modelcontextprotocol.io/v0.1/servers?limit=5&search=weather`. Expect `remotes[].type = "streamable-http"`, and some entries without `repository`. On 2026-11-07 these included `ai.precip/weather` and `app.gamedayweather/gdw`. If not, re-explore "registry.modelcontextprotocol.io".
-2. **PulseMCP is still paused.** Fetch `https://www.pulsemcp.com/submit`. Expect "not accepting new MCP server or client submissions" with advice to publish to the official registry. If it's open, re-explore "www.pulsemcp.com".
+2. **PulseMCP takes AI catalog URLs.** Fetch `https://www.pulsemcp.com/submit`. Expect "Submit your AI catalog", a catalog URL field and "No account needed". It has returned 403 to some plain fetches; if so, record the block and move on. If submissions are paused again or the method differs, re-explore "www.pulsemcp.com".
 3. **Smithery still has no self-publish.** Fetch `https://smithery.ai/future`. Expect a statement that the proxy, CLI, accounts and API stopped on 2026-10-31 and the directory continues under Arcade. If a publish path appears, re-explore "smithery.ai".
 4. **Anthropic portal requirements are unchanged.** Fetch `https://claude.com/docs/connectors/building/submission.md`. Expect the claude.ai/directory/manage portal, a paid Claude plan, tool annotations, and default approval as a Community connector, listed once you select Publish. If it differs, re-explore "claude.com".
 5. **mcpservers.org is still free with a 2-week review.** Fetch `https://mcpservers.org/submit`. Expect Free at $0 with "Review within 2 weeks" and Premium at $39 with 24h review. If it differs, re-explore "mcpservers.org".
@@ -78,11 +79,17 @@ Copy this launch brief into your agent and replace the bracketed URL.
   - Cost and review time are not stated in the docs I read. There appears to be no human review gate (not stated). Apideck says it is free and "automated" (third-party, 2026-10-31).
   - Observed 2026-11-07: entries with no `repository` field exist (`ai.precip/weather` → `https://api.precip.ai/mcp`, `app.gamedayweather/gdw`).
 
-### www.pulsemcp.com — skip for now; paused, and it will pull from the official registry
-- **Access** (2026-11-07, observed): The /submit page loaded. On 2026-11-10 it returned HTTP 403 to a plain read-only fetch, so the paused status was not re-checked.
-- **Offers:** A curated directory.
-- **How:** The page says "not accepting new MCP server or client submissions right now" and is not changing existing listings. It recommends publishing to the Official MCP Registry ("the best first step even when we are not paused"), which PulseMCP will "pick … up automatically" when it reopens. (observed / first-party claim)
-- **Gotchas:** No reopening date is given.
+### www.pulsemcp.com — open again; submit an AI catalog URL, no account
+- **Access** (2027-01-01, observed): /submit loaded with a plain fetch. It returned HTTP 403 on several earlier dates (2026-11-10 to 2026-12-29). The page says heavy automated reading gets blocked and offers automated clients an MCP server at `https://www.pulsemcp.com/mcp` with no account (first-party claim; not tried).
+- **Offers:** A curated directory. PulseMCP checks every MCP server in a submitted catalog and lists each one after its checks. (first-party claim, 2027-01-01)
+- **How** (first-party claim, 2027-01-01; nothing submitted):
+  - Publish an AI catalog on your domain, usually at `/.well-known/ai-catalog.json`, then enter its URL in the form. No account is needed.
+  - Scripts can submit too: a POST with `url` to the same address, a User-Agent of their own, and `Accept: application/json` for a JSON result. This creates a public listing, so get the owner's approval first.
+  - Endpoints, auth type and cost are taken only from a server card PulseMCP can confirm is the owner's. The surest setup: catalog at `/.well-known/ai-catalog.json` on your main domain, card and server on that domain or its subdomains, and a card name that starts with the reversed domain, such as `com.example/weather`.
+  - Auth type and cost go in PulseMCP's own `_meta["com.pulsemcp/remotes"]` field. The submit page has a complete example card.
+  - To correct a listing, fix the card and submit the catalog again.
+- **Gotchas:** PulseMCP writes the name and description itself. "Verified" is automatic once its checks pass and it can confirm the catalog is the owner's. No review time is stated. (first-party claim, 2027-01-01)
+- **Before the change:** (stale 2027-01-01: the page said "not accepting new MCP server or client submissions right now", recommended the Official MCP Registry and said it would pick entries up automatically on reopening; observed 2026-11-07, last seen 2026-12-17.) The current page does not mention importing from the registry.
 
 ### glama.ai — likely auto-ingests registry connectors; claim the listing afterwards
 - **Access** (2026-11-07, observed): `/mcp/servers` and `/mcp/connectors/<id>` loaded. The `/mcp/servers/add` content did not reveal its requirements (likely JS- or login-gated).
@@ -153,7 +160,7 @@ Copy this launch brief into your agent and replace the bracketed URL.
 
 - `smithery.ai/docs/build/publish`, `/docs/build/external`, `/docs/build/publish.md` and `/docs/build.md` all returned 404 on 2026-11-07. The docs were likely removed after the Arcade pivot. The Smithery CLI `smithery mcp publish` is deprecated as of 2026-10-31.
 - `glama.ai/mcp/servers/add` loaded, but its requirements weren't readable without JS or login. Use registry ingestion plus claim instead.
-- PulseMCP /submit is paused, so there's nothing to submit.
+- (stale 2027-01-01: PulseMCP /submit is paused, so there's nothing to submit.) It is open again; see Domains.
 - The modelcontextprotocol/servers README "third-party servers" list is retired and takes issues only (third-party, Apideck 2026-10-31). Don't PR it.
 - goose (Block) extension directory is closed to new third-party servers, and the advice is to publish to the official registry instead (third-party, Apideck 2026-10-31).
 - The support.claude.com "Connectors Directory server review form" was superseded by the claude.ai/directory/manage portal (search snippet, 2026-11-07).
@@ -167,6 +174,7 @@ Copy this launch brief into your agent and replace the bracketed URL.
 - [ ] Choose a namespace: `io.github.<user>/<server>`, which needs a GitHub account, or `com.<yourdomain>/<server>`, which needs DNS or `.well-known` control. If you're using HTTP auth, serve `/.well-known/mcp-registry-auth` with no redirects and under 4 KB.
 - [ ] An Ed25519 keypair (OpenSSL 3.0+) if you're using DNS or HTTP auth. The private key stays with the human.
 - [ ] `server.json` with `name`, `title`, `description` ≤100 chars, `version`, and `remotes: [{type: "streamable-http", url}]`. Add `repository` if you have one.
+- [ ] For PulseMCP: an AI catalog at `/.well-known/ai-catalog.json` that points to a server card for each server (first-party claim, 2027-01-01).
 - [ ] Every tool has a `title` plus `readOnlyHint` or `destructiveHint` (Anthropic requirement; good hygiene everywhere).
 - [ ] A docs URL, a **privacy policy URL**, a support contact, an icon, and a **400×400 PNG logo** (Cline).
 - [ ] A short description (≤100 chars for the registry; ≤200 for the Anthropic one-liner) and a category pick.
@@ -192,3 +200,4 @@ Copy this launch brief into your agent and replace the bracketed URL.
 - 2026-12-15 — verified (routine, partial): 4/5 checks held (official registry lists remote-only `ai.precip/weather` with no repository; Smithery shutdown 2026-10-31 and Arcade notice; Anthropic portal, paid plan, annotations and default Community listing; mcpservers.org Free/2 weeks and $39/24 hours). Check 2 could not be run: www.pulsemcp.com/submit returned a Cloudflare 403 page to a plain fetch, so PulseMCP's pause is not re-confirmed.
 - 2026-12-17: All five checks held. The registry returned ai.precip/weather with streamable HTTP and no repository. PulseMCP says imports will resume when it reopens. Smithery still points to Arcade. Anthropic still requires a paid plan and tool annotations, with Community listing by default. mcpservers.org shows free review within two weeks or $39 for review within 24 hours. Read-only checks only.
 - 2026-12-29 — verified (routine, partial): 4/5 checks held (remote-only `ai.precip/weather` with no repository; Smithery's 31 Oct shutdown and Arcade-run directory; Anthropic portal, paid plan and tool annotations; mcpservers.org Free $0 within 2 weeks, Premium $39 within 24 hours). Clarified: Anthropic approves a connector as Community by default, but it is listed only after the owner selects Publish. Check 2 not run: pulsemcp.com/submit returned a Cloudflare block (403) to a plain fetch; not worked around. last_verified left at 2026-12-17.
+- 2027-01-01 — verified (routine): 4/5 checks held, 1 changed. Held: the registry still lists remote-only `ai.precip/weather` with no repository; Smithery /future still gives the 31 Oct 2026 shutdown and the Arcade-run directory; Anthropic still has the claude.ai/directory/manage portal, any paid plan, tool annotations and default Community approval followed by Publish; mcpservers.org is still free within 2 weeks or $39 within 24 hours. Changed: PulseMCP /submit loaded and is open again, taking AI catalog URLs with no account. Updated the summary, TL;DR, check 2, PulseMCP section, Dead ends and Prep checklist. Nothing submitted.
