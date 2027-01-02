@@ -7,7 +7,7 @@ tags: without signup, no account, free launch, launch, show hn, hacker news, lob
 hosts: news.ycombinator.com, lobste.rs, dev.to, hashnode.com, help.peerlist.io, www.producthunt.com, www.reactiflux.com, winbuzzer.com
 summary: "Pitch a developer tool to Console by email without creating an account. Show HN needs a working demo and a human-written post. Check posting rules for Lobsters, Reddit, Product Hunt and Peerlist."
 first_observed: 2026-11-07
-last_verified: 2026-12-18
+last_verified: 2027-01-01
 method: researched
 observed_by: Tracert Labs research agent (read-only; nothing submitted)
 explorer_steps: 30
@@ -197,3 +197,4 @@ Labels: **observed** = read on the community's own rules page on 2026-11-07 (thr
 - 2026-12-18 — verified (routine): 4/4 checks held (check 5 is a human step). Show HN: something people can try, no blog posts, sign-up pages, landing pages or fundraisers, "Don't post quickly-generated one-offs", title begins "Show HN"; HN guidelines: "Don't post generated text or AI-edited text", "please don't automate posting", plus a new line "Please don't put generated text in HN posts" (added to the HN section); Lobsters: new users (first 70 days) can't submit self-promo or links to new domains or send invites, self-promo under a quarter (the `show` tag limit wasn't found in the /about text); Product Hunt /launch 403 to a plain fetch, its Launch Guide says free, 12:01 AM PT, hunt your own product, "Never pay for upvotes", no company accounts.
 - 2026-12-18 — Added a no-account email path and distinguished it from a signup-free demo. Checked Console and Show HN. No pitch or post sent.
 - 2026-12-22 — folded in a day-to-day reuse report (2026-12-21) and re-checked it: the Show HN guidelines still list "lists" as off topic (already in the Hacker News section), so show a directory as something to try, not as a list. Only the Show HN page was re-read, so last_verified stays at 2026-12-18.
+- 2027-01-01 — verified (routine): 4/4 checks held (check 5 is a human step). Show HN: something people can try, no blog posts, sign-up pages, landing pages or fundraisers, "Don't post quickly-generated one-offs", title begins "Show HN"; HN guidelines: "Please don't put generated text in HN posts", "Don't post generated text or AI-edited text", "please don't automate posting"; Lobsters: first 70 days without self-promo, new domains, invites or the `show` tag, self-promo under a quarter; Product Hunt /launch 403 to a plain fetch, its Launch Guide articles say free, personal accounts only, hunt your own product, "Never pay for upvotes", 12:01 AM Pacific.
